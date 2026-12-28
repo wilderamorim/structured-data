@@ -14,8 +14,8 @@ final class HtmlScanner
 {
     private const SPACE = " \t\n\f\r";
 
-    /** The elements whose content is not markup. */
-    private const TEXT_ELEMENTS = ['iframe', 'noembed', 'noframes', 'script', 'style', 'textarea', 'title', 'xmp'];
+    /** The elements whose content is not markup, with scripting enabled. */
+    private const TEXT_ELEMENTS = ['iframe', 'noembed', 'noframes', 'noscript', 'script', 'style', 'textarea', 'title', 'xmp'];
 
     /**
      * @return array{scripts: list<string>, charset: ?string} the contents of the JSON-LD scripts, and the charset
@@ -191,6 +191,7 @@ final class HtmlScanner
      */
     private static function charset(array $attributes): ?string
     {
+        $attributes = array_map(self::decoded(...), $attributes);
         $charset = $attributes['charset'] ?? null;
 
         if (
@@ -206,8 +207,13 @@ final class HtmlScanner
 
     private static function isJsonLd(string $type): bool
     {
-        $type = explode(';', html_entity_decode($type, ENT_QUOTES | ENT_HTML5))[0];
+        $type = explode(';', self::decoded($type))[0];
 
         return strtolower(trim($type)) === 'application/ld+json';
+    }
+
+    private static function decoded(string $value): string
+    {
+        return html_entity_decode($value, ENT_QUOTES | ENT_HTML5);
     }
 }

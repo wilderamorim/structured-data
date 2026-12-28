@@ -207,4 +207,13 @@ final class NodeTest extends TestCase
 
         $ana->set('knows', [$bia]);
     }
+
+    public function testAnArrayThatContainsItselfIsRejected(): void
+    {
+        $values = [];
+        $values['self'] = &$values;
+
+        $this->expectException(InvalidArgumentException::class);
+        GenericNode::of('Thing')->set('data', $values);
+    }
 }

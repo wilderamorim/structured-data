@@ -21,6 +21,9 @@ use Stringable;
  */
 abstract class Node implements Stringable
 {
+    /** Past this many levels, a value is taken for one that contains itself, as an array with a reference to it. */
+    private const MAX_DEPTH = 100;
+
     /** @var string The schema.org type, overridden by each subclass. */
     public const TYPE = '';
 
@@ -82,7 +85,7 @@ abstract class Node implements Stringable
     }
 
     /**
-     * @throws InvalidArgumentException for a reserved name or a value that contains this node
+     * @throws InvalidArgumentException for a reserved name, a value that contains this node or one nested too deeply
      */
     public function set(string $name, mixed $value): static
     {
@@ -230,7 +233,7 @@ abstract class Node implements Stringable
         return $value instanceof self || $value instanceof DateTimeInterface ? clone $value : $value;
     }
 
-    private static function contains(mixed $value, self $node): bool
+    private static function contains(mixed $value, self $node, int $depth = 0): bool
     {
         if ($value === $node) {
             return true;
@@ -244,8 +247,12 @@ abstract class Node implements Stringable
             return false;
         }
 
+        if ($depth >= self::MAX_DEPTH) {
+            throw new InvalidArgumentException('The value is nested too deeply; does it contain itself?');
+        }
+
         foreach ($value as $item) {
-            if (self::contains($item, $node)) {
+            if (self::contains($item, $node, $depth + 1)) {
                 return true;
             }
         }

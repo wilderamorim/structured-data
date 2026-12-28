@@ -469,6 +469,18 @@ final class ReaderTest extends TestCase
         ])));
     }
 
+    public function testDoesNotReadScriptsInsideNoscript(): void
+    {
+        self::assertSame([], Reader::fromHtml('<noscript>' . self::script('{"a":1}') . '</noscript>'));
+    }
+
+    public function testDecodesCharacterReferencesInTheDeclaredCharset(): void
+    {
+        $html = '<meta charset="windows&#45;1252">' . self::script("{\"a\":\"\xE9\"}");
+
+        self::assertSame([['a' => 'é']], Reader::fromHtml($html));
+    }
+
     private static function script(string $json): string
     {
         return '<script type="application/ld+json">' . $json . '</script>';

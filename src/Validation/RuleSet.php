@@ -1,0 +1,204 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ElePHPant\StructuredData\Validation;
+
+use InvalidArgumentException;
+
+/**
+ * The rules for one node. The format is described in Rules/README.md.
+ */
+final readonly class RuleSet
+{
+    public const KEYS = [
+        'required', 'recommended', 'oneOf', 'recommendedOneOf', 'minItems', 'conditional', 'nested', 'dates', 'urls',
+        'allowText',
+    ];
+
+    /**
+     * @param list<string> $types types this set is restricted to, for nested values
+     * @param list<string> $required
+     * @param list<string> $recommended
+     * @param list<list<string>> $oneOf
+     * @param list<list<string>> $recommendedOneOf
+     * @param array<string, int> $minItems
+     * @param list<array{Condition, self}> $conditional
+     * @param array<string, list<self>> $nested
+     * @param list<string> $dates
+     * @param list<string> $urls
+     */
+    private function __construct(
+        public array $types,
+        public array $required,
+        public array $recommended,
+        public array $oneOf,
+        public array $recommendedOneOf,
+        public array $minItems,
+        public array $conditional,
+        public array $nested,
+        public array $dates,
+        public array $urls,
+        public bool $allowText,
+    ) {}
+
+    /**
+     * @param array<array-key, mixed> $definition
+     *
+     * @throws InvalidArgumentException for unknown keys or values of the wrong shape
+     */
+    public static function fromArray(array $definition): self
+    {
+        $unknown = array_diff(array_keys($definition), ['types', ...self::KEYS]);
+
+        if ($unknown !== []) {
+            throw new InvalidArgumentException(sprintf('unknown key "%s"', implode('", "', $unknown)));
+        }
+
+        $minItems = [];
+
+        foreach (self::map($definition, 'minItems') as $path => $minimum) {
+            if (! is_int($minimum) || $minimum < 1) {
+                throw new InvalidArgumentException('"minItems" maps a path to a positive integer');
+            }
+
+            $minItems[$path] = $minimum;
+        }
+
+        $conditional = [];
+
+        foreach (self::values($definition, 'conditional') as $rule) {
+            if (! is_array($rule) || ! is_array($rule['then'] ?? null) || count($rule) !== 2) {
+                throw new InvalidArgumentException('"conditional" is a list of ["if" => condition, "then" => rules]');
+            }
+
+            $conditional[] = [Condition::fromArray($rule['if'] ?? null), self::fromArray($rule['then'])];
+        }
+
+        $nested = [];
+
+        foreach (self::map($definition, 'nested') as $path => $sets) {
+            if (! is_array($sets) || $sets === []) {
+                throw new InvalidArgumentException('"nested" maps a path to a rule set or to a list of rule sets');
+            }
+
+            foreach (array_is_list($sets) ? $sets : [$sets] as $set) {
+                if (! is_array($set)) {
+                    throw new InvalidArgumentException('"nested" maps a path to a rule set or to a list of rule sets');
+                }
+
+                $nested[$path][] = self::fromArray($set);
+            }
+        }
+
+        return new self(
+            types: self::types($definition['types'] ?? []),
+            required: self::strings($definition['required'] ?? [], 'required'),
+            recommended: self::strings($definition['recommended'] ?? [], 'recommended'),
+            oneOf: self::groups($definition, 'oneOf'),
+            recommendedOneOf: self::groups($definition, 'recommendedOneOf'),
+            minItems: $minItems,
+            conditional: $conditional,
+            nested: $nested,
+            dates: self::strings($definition['dates'] ?? [], 'dates'),
+            urls: self::strings($definition['urls'] ?? [], 'urls'),
+            allowText: (bool) ($definition['allowText'] ?? false),
+        );
+    }
+
+    /**
+     * How much the set and its nested sets demand, used to choose between profiles.
+     */
+    public function demand(): int
+    {
+        $demand = count($this->required) + count($this->oneOf);
+
+        foreach ($this->nested as $sets) {
+            foreach ($sets as $set) {
+                $demand += $set->demand();
+            }
+        }
+
+        return $demand;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function types(mixed $types): array
+    {
+        $types = self::strings($types, 'types');
+
+        foreach ($types as $type) {
+            if (! Types::isKnown($type)) {
+                throw new InvalidArgumentException(sprintf('unknown type "%s"', $type));
+            }
+        }
+
+        return $types;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function strings(mixed $values, string $key): array
+    {
+        $strings = is_array($values) ? array_values(array_filter($values, is_string(...))) : null;
+
+        if ($strings === null || $strings !== $values) {
+            throw new InvalidArgumentException(sprintf('"%s" is a list of strings', $key));
+        }
+
+        return $strings;
+    }
+
+    /**
+     * @param array<array-key, mixed> $definition
+     *
+     * @return list<list<string>>
+     */
+    private static function groups(array $definition, string $key): array
+    {
+        return array_map(
+            static fn(mixed $group): array => self::strings($group, $key),
+            self::values($definition, $key),
+        );
+    }
+
+    /**
+     * @param array<array-key, mixed> $definition
+     *
+     * @return list<mixed>
+     */
+    private static function values(array $definition, string $key): array
+    {
+        $values = $definition[$key] ?? [];
+
+        if (! is_array($values) || ! array_is_list($values)) {
+            throw new InvalidArgumentException(sprintf('"%s" is a list', $key));
+        }
+
+        return $values;
+    }
+
+    /**
+     * @param array<array-key, mixed> $definition
+     *
+     * @return array<string, mixed>
+     */
+    private static function map(array $definition, string $key): array
+    {
+        $values = $definition[$key] ?? [];
+        $map = [];
+
+        foreach (is_array($values) ? $values : [$values] as $path => $value) {
+            if (! is_string($path)) {
+                throw new InvalidArgumentException(sprintf('"%s" is indexed by paths', $key));
+            }
+
+            $map[$path] = $value;
+        }
+
+        return $map;
+    }
+}

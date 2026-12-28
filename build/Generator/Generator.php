@@ -22,9 +22,6 @@ final class Generator
     /** Type names that PHP cannot use as class names, or that need a clearer one. */
     private const CLASS_NAMES = ['3DModel' => 'ThreeDModel', 'Class' => 'SchemaClass'];
 
-    /** Methods that Node will have in a later release. */
-    private const FUTURE_METHODS = ['validate', 'assertValid'];
-
     private const RESERVED_WORDS = [
         'abstract', 'and', 'array', 'as', 'bool', 'break', 'callable', 'case', 'catch', 'class', 'clone', 'const',
         'continue', 'declare', 'default', 'do', 'echo', 'else', 'elseif', 'empty', 'enddeclare', 'endfor',
@@ -111,7 +108,7 @@ final class Generator
 
     private function guardProperties(): void
     {
-        $reserved = self::FUTURE_METHODS;
+        $reserved = [];
 
         foreach ((new ReflectionClass(Node::class))->getMethods(ReflectionMethod::IS_PUBLIC | ReflectionMethod::IS_PROTECTED) as $method) {
             $reserved[] = $method->getName();

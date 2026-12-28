@@ -1,0 +1,49 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ElePHPant\StructuredData\Validation;
+
+/**
+ * Value formats.
+ *
+ * @internal
+ */
+final class Format
+{
+    private const DATE = '/^(?<year>\d{4})(?:-(?<month>\d{2})(?:-(?<day>\d{2})'
+        . '(?:T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-](?:[01]\d|2[0-3])(?::?[0-5]\d)?)?)?)?)?$/D';
+
+    /**
+     * An ISO 8601 date or date-time.
+     *
+     * @param bool $partial whether "2026" and "2026-12" are accepted
+     */
+    public static function isDate(mixed $value, bool $partial = false): bool
+    {
+        if (! is_string($value) || preg_match(self::DATE, $value, $parts) !== 1) {
+            return false;
+        }
+
+        if (! isset($parts['day'])) {
+            $month = (int) ($parts['month'] ?? 1);
+
+            return $partial && $month >= 1 && $month <= 12;
+        }
+
+        return checkdate((int) ($parts['month'] ?? 0), (int) $parts['day'], (int) $parts['year']);
+    }
+
+    /**
+     * A URL with a scheme; web URLs also need a host.
+     */
+    public static function isAbsoluteUrl(string $url): bool
+    {
+        if (preg_match('~^https?:~i', $url) === 1) {
+            return preg_match('~^https?://[^/?#\s]+\S*$~iD', $url) === 1;
+        }
+
+        // At least two characters, so that a Windows drive letter is not taken for a scheme.
+        return preg_match('~^[a-z][a-z0-9+.-]+:\S~i', $url) === 1;
+    }
+}

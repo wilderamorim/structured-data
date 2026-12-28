@@ -1,0 +1,245 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ElePHPant\StructuredData\Validation;
+
+/**
+ * Applies the rules of a profile to a node.
+ *
+ * @internal
+ */
+final class RuleEvaluator
+{
+    /** @var list<Issue> */
+    private array $issues = [];
+
+    private function __construct(
+        private readonly Document $document,
+        private readonly Profile $profile,
+    ) {}
+
+    /**
+     * @param array<array-key, mixed> $node
+     *
+     * @return list<Issue>
+     */
+    public static function evaluate(Profile $profile, array $node, Document $document, string $prefix): array
+    {
+        $evaluator = new self($document, $profile);
+        $evaluator->apply($profile->rules, $node, $prefix);
+
+        foreach ($profile->notices as $notice) {
+            $evaluator->add(Level::Notice, 'notice', rtrim($prefix, '.'), $notice);
+        }
+
+        return $evaluator->issues;
+    }
+
+    /**
+     * @param array<array-key, mixed> $node
+     */
+    private function apply(RuleSet $rules, array $node, string $prefix): void
+    {
+        $this->presence($rules->required, $node, $prefix, Level::Error, 'required');
+        $this->presence($rules->recommended, $node, $prefix, Level::Warning, 'recommended');
+
+        foreach ($rules->oneOf as $group) {
+            if (! $this->hasAny($group, $node)) {
+                $this->add(Level::Error, 'missing_one_of', self::groupPath($group, $prefix), sprintf(
+                    'At least one of "%s" is required.',
+                    implode('", "', $group),
+                ));
+            }
+        }
+
+        foreach ($rules->recommendedOneOf as $group) {
+            if (! $this->hasAny($group, $node)) {
+                $this->add(Level::Warning, 'missing_recommended', self::groupPath($group, $prefix), sprintf(
+                    'At least one of "%s" is recommended.',
+                    implode('", "', $group),
+                ));
+            }
+        }
+
+        $this->minItems($rules->minItems, $node, $prefix);
+        $this->formats($rules, $node, $prefix);
+
+        foreach ($rules->conditional as [$condition, $then]) {
+            if ($condition->matches($node, $this->document)) {
+                $this->apply($then, $node, $prefix);
+            }
+        }
+
+        foreach ($rules->nested as $path => $sets) {
+            foreach ($this->document->lookup($node, $path, $prefix) as [$found, $value]) {
+                if ($value !== null) {
+                    foreach (Document::items($value, $found) as [$itemPath, $item]) {
+                        $this->nested($sets, $item, $itemPath);
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * @param list<RuleSet> $sets
+     */
+    private function nested(array $sets, mixed $value, string $path): void
+    {
+        if (! is_array($value)) {
+            // Plain text where a node is expected: everything the node would require is missing.
+            if (! $sets[0]->allowText) {
+                $this->presence($sets[0]->required, [], $path . '.', Level::Error, 'required');
+            }
+
+            return;
+        }
+
+        $value = $this->document->resolve($value);
+
+        if ($value === null) {
+            return;
+        }
+
+        foreach (self::select($sets, Types::of($value)) as $set) {
+            $this->apply($set, $value, $path . '.');
+        }
+    }
+
+    /**
+     * The sets without types, plus those for the most specific types of the value. A value without type gets the
+     * first set.
+     *
+     * @param list<RuleSet> $sets
+     * @param list<string> $types
+     *
+     * @return list<RuleSet>
+     */
+    private static function select(array $sets, array $types): array
+    {
+        if ($types === []) {
+            return [$sets[0]];
+        }
+
+        $matching = array_map(static fn(RuleSet $set): array => Types::matching($set->types, $types), $sets);
+        $selected = [];
+
+        foreach ($sets as $position => $set) {
+            if ($set->types === [] || Types::isMostSpecific($matching[$position], $matching)) {
+                $selected[] = $set;
+            }
+        }
+
+        return $selected;
+    }
+
+    /**
+     * @param list<string> $paths
+     * @param array<array-key, mixed> $node
+     */
+    private function presence(array $paths, array $node, string $prefix, Level $level, string $kind): void
+    {
+        foreach ($paths as $path) {
+            foreach ($this->document->lookup($node, $path, $prefix) as [$found, $value]) {
+                if ($value === null) {
+                    $this->add($level, 'missing_' . $kind, $found, sprintf('Missing %s property "%s".', $kind, $path));
+                }
+            }
+        }
+    }
+
+    /**
+     * @param list<string> $paths
+     * @param array<array-key, mixed> $node
+     */
+    private function hasAny(array $paths, array $node): bool
+    {
+        foreach ($paths as $path) {
+            $found = $this->document->lookup($node, $path);
+
+            // Nothing found means the value is behind an unknown reference and cannot be checked.
+            if ($found === [] || array_filter($found, static fn(array $match): bool => $match[1] !== null) !== []) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param array<string, int> $minItems
+     * @param array<array-key, mixed> $node
+     */
+    private function minItems(array $minItems, array $node, string $prefix): void
+    {
+        foreach ($minItems as $path => $minimum) {
+            foreach ($this->document->lookup($node, $path, $prefix) as [$found, $value]) {
+                $count = $value === null ? 0 : count(Document::items($value, $found));
+
+                // A missing property is the business of "required".
+                if ($count > 0 && $count < $minimum) {
+                    $this->add(Level::Error, 'min_items', $found, sprintf(
+                        '"%s" needs at least %d items, got %d.',
+                        $path,
+                        $minimum,
+                        $count,
+                    ));
+                }
+            }
+        }
+    }
+
+    /**
+     * @param array<array-key, mixed> $node
+     */
+    private function formats(RuleSet $rules, array $node, string $prefix): void
+    {
+        foreach ($rules->dates as $path) {
+            foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
+                if (! Format::isDate($value)) {
+                    $this->issues[] = NodeInspector::invalidDate($found, $value, $this->profile);
+                }
+            }
+        }
+
+        foreach ($rules->urls as $path) {
+            foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
+                if (is_string($value) && ! Format::isAbsoluteUrl($value)) {
+                    $this->issues[] = NodeInspector::invalidUrl($found, $value, $this->profile);
+                }
+            }
+        }
+    }
+
+    /**
+     * @param array<array-key, mixed> $node
+     *
+     * @return list<array{string, mixed}>
+     */
+    private function values(array $node, string $path, string $prefix): array
+    {
+        $values = [];
+
+        foreach ($this->document->lookup($node, $path, $prefix) as [$found, $value]) {
+            if ($value !== null) {
+                array_push($values, ...Document::items($value, $found));
+            }
+        }
+
+        return $values;
+    }
+
+    /**
+     * @param list<string> $group
+     */
+    private static function groupPath(array $group, string $prefix): string
+    {
+        return implode('|', array_map(static fn(string $path): string => $prefix . $path, $group));
+    }
+
+    private function add(Level $level, string $code, string $path, string $message): void
+    {
+        $this->issues[] = new Issue($level, $code, $path, $message, $this->profile->name, $this->profile->source);
+    }
+}

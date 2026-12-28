@@ -7,6 +7,9 @@ namespace ElePHPant\StructuredData;
 use DateTimeInterface;
 use ElePHPant\StructuredData\Support\Normalizer;
 use ElePHPant\StructuredData\Support\Renderer;
+use ElePHPant\StructuredData\Validation\Report;
+use ElePHPant\StructuredData\Validation\ValidationException;
+use ElePHPant\StructuredData\Validation\Validator;
 use InvalidArgumentException;
 use LogicException;
 use Stringable;
@@ -145,6 +148,28 @@ abstract class Node implements Stringable
         }
 
         return $data;
+    }
+
+    /**
+     * @param string|null $profile the rule profile to apply, instead of the one chosen by type
+     */
+    public function validate(?string $profile = null): Report
+    {
+        return (new Validator())->validate($this, $profile);
+    }
+
+    /**
+     * @throws ValidationException when the validation finds errors
+     */
+    public function assertValid(?string $profile = null): static
+    {
+        $report = $this->validate($profile);
+
+        if (! $report->passes()) {
+            throw new ValidationException($report);
+        }
+
+        return $this;
     }
 
     public function toJson(): string

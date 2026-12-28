@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace ElePHPant\StructuredData;
 
 use ElePHPant\StructuredData\Support\Renderer;
+use ElePHPant\StructuredData\Validation\Report;
+use ElePHPant\StructuredData\Validation\Validator;
 use Stringable;
 
 /**
@@ -74,6 +76,14 @@ final class Graph implements Stringable
     public function isEmpty(): bool
     {
         return $this->added === [];
+    }
+
+    /**
+     * @param string|null $profile the rule profile to apply to the nodes of its types
+     */
+    public function validate(?string $profile = null): Report
+    {
+        return (new Validator())->validate($this, $profile);
     }
 
     /**

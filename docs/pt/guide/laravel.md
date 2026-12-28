@@ -328,7 +328,8 @@ Duas coisas para saber antes de ligar:
 
 - **O Laravel tira a barra do fim** do endereço. Se os seus terminam com barra, informe o endereço com `url()`.
 - **O host vem da requisição**, e quem escolhe é o cliente. Liste os hosts do seu site, ou uma página num cache
-  compartilhado poderia ficar com o endereço de outra pessoa. No `bootstrap/app.php`:
+  compartilhado poderia ficar com o endereço de outra pessoa. No `bootstrap/app.php`, acrescente a chamada dentro do
+  `withMiddleware()` que você já tem:
 
 <!-- php
 $application = app();
@@ -339,6 +340,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Middleware;
 
 return Application::configure(basePath: dirname(__DIR__))
+    // Mantenha o withRouting() e tudo o mais que o seu arquivo já tem.
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustHosts(at: ['^example\.com$']);
     })

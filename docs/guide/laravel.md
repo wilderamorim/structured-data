@@ -330,7 +330,8 @@ Two things to know before you turn it on:
 
 - **Laravel removes the slash at the end** of an address. If yours end in a slash, give the address with `url()`.
 - **The host comes from the request**, and the client chooses it. List the hosts of your site, or a page in a shared cache
-  could have the address of someone else. In `bootstrap/app.php`:
+  could have the address of someone else. In `bootstrap/app.php`, add the call inside the `withMiddleware()` callback you
+  already have:
 
 <!-- php
 $application = app();
@@ -341,6 +342,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Middleware;
 
 return Application::configure(basePath: dirname(__DIR__))
+    // Keep withRouting() and everything else your file already has.
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustHosts(at: ['^example\.com$']);
     })

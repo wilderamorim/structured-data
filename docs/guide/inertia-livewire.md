@@ -75,6 +75,8 @@ the first page. With Inertia 2, write the title element yourself, with that attr
 @structuredData
 ```
 
+If you turned on `future.useDataInertiaHeadAttribute` in Inertia 2, write `data-inertia` instead of `inertia`.
+
 Keep a `<Head title>` in every page: without one, Inertia 2 removes the marked title.
 
 ### Update on every visit

@@ -75,6 +75,8 @@ título da primeira página. Com o Inertia 2, escreva você o elemento do títul
 @structuredData
 ```
 
+Se você ligou `future.useDataInertiaHeadAttribute` no Inertia 2, escreva `data-inertia` no lugar de `inertia`.
+
 Mantenha um `<Head title>` em todas as páginas: sem ele, o Inertia 2 remove o título marcado.
 
 ### Atualizar a cada visita

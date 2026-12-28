@@ -394,6 +394,11 @@ final class Meta implements Stringable
                     }
 
                     unset($this->robots[self::OPPOSITES[$name] ?? '']);
+
+                    if ($name === 'all') {
+                        unset($this->robots['noindex'], $this->robots['nofollow']);
+                    }
+
                     $this->robots[$name] = str_contains($directive, ':') ? $directive : $name;
                 }
             }

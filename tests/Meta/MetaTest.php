@@ -105,6 +105,15 @@ final class MetaTest extends MetaTestCase
         self::assertSame(['none'], self::values(StructuredData::meta()->robots('index', 'follow')->robots('none'), 'robots'));
     }
 
+    public function testAllTakesBackEveryRestriction(): void
+    {
+        self::assertSame(['all'], self::values(StructuredData::meta()->noindex()->nofollow()->robots('all'), 'robots'));
+        self::assertSame(
+            ['follow, all'],
+            self::values(StructuredData::meta()->robots('none')->robots('follow')->robots('all'), 'robots'),
+        );
+    }
+
     public function testTheRobotsTagSetByNameReplacesTheDirectives(): void
     {
         self::assertSame([], self::values(StructuredData::meta()->noindex()->name('robots', null), 'robots'));

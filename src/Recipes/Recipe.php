@@ -36,6 +36,9 @@ abstract class Recipe implements Stringable
     /** @var array<string, true> properties holding entities that become separate nodes when they have an id */
     private array $entities = [];
 
+    /** @var list<Recipe<covariant Node>> recipes whose node was attached; read when rendering */
+    private array $attached = [];
+
     private bool $explicitId = false;
 
     /** @var array<string, true> methods returning more top-level nodes; names, so that a recipe stays serializable */
@@ -162,7 +165,7 @@ abstract class Recipe implements Stringable
     public function graph(): Graph
     {
         $lifted = [];
-        $main = $this->lift($this->node, $lifted);
+        $main = $this->lift($this->node, $this->entityProperties(), $lifted);
         $extra = [];
 
         foreach (array_keys($this->providers) as $method) {
@@ -299,7 +302,9 @@ abstract class Recipe implements Stringable
             return $entity;
         }
 
-        $this->entities += $entity->entities;
+        if (! in_array($entity, $this->attached, true)) {
+            $this->attached[] = $entity;
+        }
 
         return $entity->node;
     }
@@ -364,19 +369,41 @@ abstract class Recipe implements Stringable
     }
 
     /**
+     * The entity properties of this recipe and of the ones attached to it, however late they were set.
+     *
+     * @param list<Recipe<covariant Node>> $seen
+     *
+     * @return array<string, true>
+     */
+    private function entityProperties(array &$seen = []): array
+    {
+        $seen[] = $this;
+        $properties = $this->entities;
+
+        foreach ($this->attached as $recipe) {
+            if (! in_array($recipe, $seen, true)) {
+                $properties += $recipe->entityProperties($seen);
+            }
+        }
+
+        return $properties;
+    }
+
+    /**
      * Replaces entities that have an id with references and collects their nodes.
      *
+     * @param array<string, true> $entities
      * @param list<Node> $lifted
      */
-    private function lift(Node $node, array &$lifted): Node
+    private function lift(Node $node, array $entities, array &$lifted): Node
     {
         $copy = clone $node;
 
-        foreach (array_keys($this->entities) as $property) {
+        foreach (array_keys($entities) as $property) {
             $value = $copy->get($property);
 
             if ($value !== null) {
-                $copy->set($property, $this->liftValue($value, $lifted));
+                $copy->set($property, $this->liftValue($value, $entities, $lifted));
             }
         }
 
@@ -384,13 +411,14 @@ abstract class Recipe implements Stringable
     }
 
     /**
+     * @param array<string, true> $entities
      * @param list<Node> $lifted
      */
-    private function liftValue(mixed $value, array &$lifted): mixed
+    private function liftValue(mixed $value, array $entities, array &$lifted): mixed
     {
         if (is_array($value)) {
             foreach ($value as $key => $item) {
-                $value[$key] = $this->liftValue($item, $lifted);
+                $value[$key] = $this->liftValue($item, $entities, $lifted);
             }
 
             return $value;
@@ -402,7 +430,7 @@ abstract class Recipe implements Stringable
 
         // Collected apart so that an entity comes before the ones it mentions.
         $nested = [];
-        $node = $this->lift($value, $nested);
+        $node = $this->lift($value, $entities, $nested);
 
         if ($node->getId() === null) {
             array_push($lifted, ...$nested);
@@ -427,7 +455,7 @@ abstract class Recipe implements Stringable
 
     /**
      * Calls the setter named by a key of from(). An array indexed by parameter names is passed as named arguments,
-     * and a list given to a Repeatable method with several parameters calls it once per item.
+     * and a list given to a Repeatable method, or to one with several parameters, calls it once per item.
      *
      * @throws InvalidArgumentException
      */
@@ -452,14 +480,14 @@ abstract class Recipe implements Stringable
             $variadic = $variadic || $parameter->isVariadic();
         }
 
-        if (is_array($value) && array_is_list($value) && ($variadic || count($parameters) > 1)) {
+        $repeatable = ($method->getAttributes(Repeatable::class)[0] ?? null)?->newInstance();
+
+        if (is_array($value) && array_is_list($value) && ($variadic || count($parameters) > 1 || $repeatable !== null)) {
             if ($variadic) {
                 $this->invoke($method, $value);
 
                 return;
             }
-
-            $repeatable = ($method->getAttributes(Repeatable::class)[0] ?? null)?->newInstance();
 
             if ($value !== [] && $repeatable === null) {
                 throw new InvalidArgumentException(sprintf(

@@ -47,6 +47,7 @@ final class Movie extends Recipe
      *
      * @param string|object|null $name the name, or a node, a reference, a person recipe or a model
      */
+    #[Repeatable]
     public function director(string|object|null $name): static
     {
         $this->links('director');

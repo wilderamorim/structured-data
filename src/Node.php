@@ -101,6 +101,27 @@ abstract class Node implements Stringable
     }
 
     /**
+     * A copy of this node with the other node's types added and its non-empty properties applied over this one's.
+     * Neither node is changed.
+     */
+    public function mergedWith(self $other): static
+    {
+        $merged = clone $this;
+
+        foreach ($other->types as $type) {
+            $merged->addType($type);
+        }
+
+        foreach ($other->properties as $name => $value) {
+            if ($other->has($name)) {
+                $merged->properties[$name] = self::copy($value);
+            }
+        }
+
+        return $merged;
+    }
+
+    /**
      * @return array<string, mixed> without "@context"
      */
     public function toArray(): array

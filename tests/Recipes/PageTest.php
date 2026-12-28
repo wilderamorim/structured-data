@@ -21,7 +21,7 @@ final class PageTest extends RecipeTestCase
             {
               "@context" : "https://schema.org",
               "@type" : "WebSite",
-              "@id" : "https://example.com/#web-site",
+              "@id" : "https://example.com/#website",
               "name" : "Example Company",
               "alternateName" : "EC",
               "url" : "https://example.com/"

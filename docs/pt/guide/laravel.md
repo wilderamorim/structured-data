@@ -165,7 +165,7 @@ echo StructuredData::toJson();
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://example.com/#web-site",
+      "@id": "https://example.com/#website",
       "name": "Example Store",
       "url": "https://example.com/",
       "inLanguage": "en-US"

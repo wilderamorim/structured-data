@@ -56,7 +56,7 @@ final class PageGraphTest extends TestCase
         self::assertSame(['https://social.test/acme'], (array) Facade::publisher()->toArray()['sameAs']);
         self::assertArrayNotHasKey('legalName', Facade::organization()->toArray());
         self::assertSame(
-            ['@type' => 'WebSite', 'url' => self::HOME, '@id' => self::HOME . '#web-site', 'name' => 'Acme Blog', 'inLanguage' => 'pt-BR'],
+            ['@type' => 'WebSite', 'url' => self::HOME, '@id' => self::HOME . '#website', 'name' => 'Acme Blog', 'inLanguage' => 'pt-BR'],
             array_replace(['@type' => null, 'url' => null], Facade::website()->toArray()),
         );
     }

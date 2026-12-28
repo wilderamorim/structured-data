@@ -389,7 +389,10 @@ abstract class Recipe implements Stringable
 
     private static function fragment(string $url, string $type): string
     {
-        $name = strtolower((string) preg_replace('/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/', '-', $type));
+        // "Web site" is one word in the address of its node; other types are split, as in "qa-page".
+        $name = $type === 'WebSite'
+            ? 'website'
+            : strtolower((string) preg_replace('/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/', '-', $type));
 
         return explode('#', $url, 2)[0] . '#' . $name;
     }

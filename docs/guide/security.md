@@ -40,7 +40,7 @@ echo StructuredData::website()->name('Example Store')->url('https://example.com/
 ```
 
 ```html
-<script type="application/ld+json" nonce="r4nd0m">{"@context":"https://schema.org","@type":"WebSite","@id":"https://example.com/#web-site","name":"Example Store","url":"https://example.com/"}</script>
+<script type="application/ld+json" nonce="r4nd0m">{"@context":"https://schema.org","@type":"WebSite","@id":"https://example.com/#website","name":"Example Store","url":"https://example.com/"}</script>
 ```
 
 In Laravel, the directive uses the nonce of Vite, when there is one.

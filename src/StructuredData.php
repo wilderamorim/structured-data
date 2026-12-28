@@ -162,4 +162,12 @@ final class StructuredData
     {
         return Recipes\Service::from($data);
     }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function event(array|object|null $data = null): Recipes\Event
+    {
+        return Recipes\Event::from($data);
+    }
 }

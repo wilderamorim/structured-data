@@ -3,6 +3,29 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - Unreleased
+
+Nothing of 1.0 changes: pages print the same as before until you ask for the new tags.
+
+### Added
+
+- Tags of the `<head>` from any recipe with `$recipe->meta()`, or by hand with `StructuredData::meta()`: title,
+  description, canonical, robots, hreflang, Open Graph and Twitter cards, with `name()`, `property()` and `link()` for
+  the others.
+- `meta()->validate()` for addresses, language codes and missing tags, and the assertions `assertValidMeta()`,
+  `assertMetaTag()` and `assertNoMetaTag()`.
+- Laravel: `StructuredData::meta()` for the tags of the page, the `@metaTags` directive, and the `meta` key of the
+  configuration for the values of the whole site. A configuration published with 1.0 works without that key.
+- `meta()->toArray()`, for Inertia and for front ends that read an API.
+- Documentation: guides about meta tags, separate front ends and AI assistants, components for Inertia in Vue and React
+  run with server-side rendering, and the comparison with `artesaos/seotools`.
+- The documentation in Markdown, with `llms.txt` and `llms-full.txt`, in English and Portuguese.
+
+### Fixed
+
+- Documentation: with `wire:navigate`, Livewire keeps the structured data of the previous page when it is in the
+  `<head>`. The guide now says so and where to put it.
+
 ## [1.0.0] - 2026-12-28
 
 A new package under the same name. The classes of 0.x were removed: see [UPGRADE.md](UPGRADE.md).

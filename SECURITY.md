@@ -20,7 +20,7 @@ be named.
 
 Examples of what this package has to prevent:
 
-- a value given to a node or recipe that closes the script element, or runs code in the page;
+- a value given to a node, a recipe or a meta tag that closes its element, or runs code in the page;
 - HTML or JSON given to `Reader`, `Validator` or the Artisan command that runs code, opens a file or an address, or
   uses memory or time without limit.
 

@@ -162,7 +162,15 @@ abstract class Recipe implements Stringable
 
     public function validate(?string $profile = null): Report
     {
-        return $this->graph()->validate($profile ?? $this->profile());
+        return $this->graph()->validate($profile ?? $this->validationProfile());
+    }
+
+    /**
+     * The profile validate() applies when none is asked for, for validating the recipe together with other nodes.
+     */
+    public function validationProfile(): ?string
+    {
+        return $this->profile();
     }
 
     /**

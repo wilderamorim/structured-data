@@ -15,6 +15,11 @@
     <testsuites>
         <testsuite name="StructuredData">
             <directory>tests</directory>
+            <exclude>tests/Laravel</exclude>
+        </testsuite>
+        <!-- Needs orchestra/testbench; without Laravel, run only the StructuredData suite. -->
+        <testsuite name="Laravel">
+            <directory>tests/Laravel</directory>
         </testsuite>
     </testsuites>
     <source>

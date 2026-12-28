@@ -5,4 +5,5 @@ parameters:
         - tests
         - build
         - bin/generate
+        - config
     tmpDir: .phpstan.cache

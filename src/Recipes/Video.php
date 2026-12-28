@@ -102,9 +102,12 @@ final class Video extends Recipe
         DateTimeInterface|Stringable|string|null $endDate = null,
         ?string $name = null,
     ): static {
-        if (((string) ($startDate instanceof DateTimeInterface ? 'x' : $startDate)) === ''
-            && ((string) ($endDate instanceof DateTimeInterface ? 'x' : $endDate)) === ''
-        ) {
+        $given = array_filter(
+            [$startDate, $endDate, $name],
+            static fn(mixed $value): bool => $value !== null && $value !== '',
+        );
+
+        if ($given === []) {
             return $this;
         }
 

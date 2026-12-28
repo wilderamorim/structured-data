@@ -79,6 +79,9 @@ without an id it stays nested. Accept models only through their `Has*` contract,
 | `Publisher` | `publisher()` |
 | `Breadcrumbs` | `breadcrumb()` |
 | `Images` | `image()` |
+| `Creators` | `creator()` |
+| `Videos` | the video nested in a recipe, step or post |
+| `Speakables` | `speakable()` and `speakableXPath()` of articles |
 | `Names` | `name()`, `alternateName()`, `description()` |
 | `SameAs` | `sameAs()` |
 | `InteractionStatistics` | `interactionStatistic()`, `agentInteractionStatistic()` |
@@ -103,3 +106,8 @@ without an id it stays nested. Accept models only through their `Has*` contract,
 To render nodes next to the main one, write a protected method returning a list of them and register it with
 `$this->provides('methodName')`, from a setter or the constructor. Every registered method runs, so a recipe can add its
 own nodes and still have a breadcrumb. `pageId()` gives such a node an id from the page URL.
+
+## Lists, posts and feeds
+
+`ListRecipe` is the base of `carousel()` and `courseList()`. `Posts` builds the answers and comments of question pages
+and forums, `Books` the editions, actions and branches of the book feed, and `Duration` the ISO 8601 durations.

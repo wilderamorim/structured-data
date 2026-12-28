@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ElePHPant\StructuredData\Tests\Recipes;
 
+use ElePHPant\StructuredData\Recipes\Books;
 use ElePHPant\StructuredData\Schema;
 use ElePHPant\StructuredData\StructuredData;
 use ElePHPant\StructuredData\Validation\Validator;
@@ -100,6 +101,12 @@ final class BookFeedTest extends RecipeTestCase
         self::assertStringContainsString('"DataFeed"', $feed->toJson());
         $this->expectException(LogicException::class);
         $feed->toScript();
+    }
+
+    public function testTargetsReplaceTheSingleAddress(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        Books::readAction('https://e.com/a', targets: [['url' => 'https://e.com/b']]);
     }
 
     public function testBooksAndLibrariesAreNotMixed(): void

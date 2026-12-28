@@ -80,6 +80,15 @@ final class VideoTest extends RecipeTestCase
         self::assertNull(self::at(StructuredData::video()->name('A')->duration(null), 'duration'));
     }
 
+    public function testABroadcastWithOnlyANameIsKeptAndReported(): void
+    {
+        $video = StructuredData::video()->liveBroadcast(name: 'First');
+
+        self::assertSame('First', self::at($video, 'publication.name'));
+        self::assertContains('missing_required publication.startDate', self::errors($video->validate()));
+        self::assertNull(self::at(StructuredData::video()->name('A')->liveBroadcast('', null), 'publication'));
+    }
+
     public function testReportsBadValues(): void
     {
         $video = StructuredData::video()

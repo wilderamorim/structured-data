@@ -229,6 +229,10 @@ final class Books
      */
     private static function targets(?string $url, array|string|null $platforms, ?array $targets): Node|array|null
     {
+        if ($targets !== null && (($url ?? '') !== '' || ($platforms !== null && $platforms !== '' && $platforms !== []))) {
+            throw new InvalidArgumentException('Give "url" and "platforms", or "targets", not both.');
+        }
+
         $nodes = [];
 
         foreach ($targets ?? [['url' => $url, 'platforms' => $platforms]] as $target) {

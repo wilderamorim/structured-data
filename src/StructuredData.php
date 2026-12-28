@@ -210,4 +210,14 @@ final class StructuredData
     {
         return Recipes\ImageMetadata::from($data);
     }
+
+    /**
+     * A cooking recipe.
+     *
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function recipe(array|object|null $data = null): Recipes\CookingRecipe
+    {
+        return Recipes\CookingRecipe::from($data);
+    }
 }

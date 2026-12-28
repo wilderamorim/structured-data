@@ -6,6 +6,7 @@ namespace ElePHPant\StructuredData\Testing;
 
 use ElePHPant\StructuredData\Graph;
 use ElePHPant\StructuredData\Node;
+use ElePHPant\StructuredData\Recipes\Recipe;
 use ElePHPant\StructuredData\Validation\Issue;
 use ElePHPant\StructuredData\Validation\Level;
 use ElePHPant\StructuredData\Validation\Validator;
@@ -19,12 +20,15 @@ trait StructuredDataAssertions
     /**
      * Passes when the data has no validation errors.
      *
-     * @param Node|Graph|string $subject a node, a graph, a JSON-LD string or HTML with JSON-LD script elements
+     * @param Node|Graph|Recipe<covariant Node>|string $subject a node, a graph, a recipe (validated with its own profile
+     *                                                        unless one is given), a JSON-LD string or HTML with
+     *                                                        JSON-LD script elements
      */
-    public static function assertValidStructuredData(Node|Graph|string $subject, ?string $profile = null): void
+    public static function assertValidStructuredData(Node|Graph|Recipe|string $subject, ?string $profile = null): void
     {
         $validator = static::structuredDataValidator();
         $report = match (true) {
+            $subject instanceof Recipe => $validator->validate($subject->graph(), $profile ?? $subject->validationProfile()),
             ! is_string($subject) => $validator->validate($subject, $profile),
             self::isHtml($subject) => $validator->validateHtml($subject, $profile),
             default => $validator->validateJson($subject, $profile),

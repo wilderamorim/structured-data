@@ -6,10 +6,13 @@ namespace ElePHPant\StructuredData\Tests\Validation;
 
 use ElePHPant\StructuredData\Graph;
 use ElePHPant\StructuredData\Schema;
+use ElePHPant\StructuredData\StructuredData;
 use ElePHPant\StructuredData\Testing\StructuredDataAssertions;
 use ElePHPant\StructuredData\Validation\Profile;
 use ElePHPant\StructuredData\Validation\Profiles;
+use ElePHPant\StructuredData\Validation\ValidationException;
 use ElePHPant\StructuredData\Validation\Validator;
+use InvalidArgumentException;
 use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\TestCase;
 
@@ -117,5 +120,38 @@ final class AssertionsTest extends TestCase
 
             self::fail('Accepted: ' . $subject);
         }
+    }
+
+    public function testARecipeIsValidatedByItsOwnProfile(): void
+    {
+        $product = StructuredData::product()->name('Lamp')->merchantListing()->review(rating: 5, author: 'Ana');
+
+        $this->expectException(AssertionFailedError::class);
+        $this->expectExceptionMessage('merchant-listing');
+
+        (new class ('recipe') extends TestCase {
+            use StructuredDataAssertions;
+        })::assertValidStructuredData($product);
+    }
+
+    public function testRecipesAndGraphsCanAssertThemselves(): void
+    {
+        $website = StructuredData::website()->name('Acme')->url('https://example.com/');
+        $graph = $website->graph();
+
+        self::assertSame($website, $website->assertValid());
+        self::assertSame($graph, $graph->assertValid());
+
+        foreach ([StructuredData::website(), StructuredData::website()->graph()->add(Schema::webSite())] as $invalid) {
+            try {
+                $invalid->assertValid();
+                self::fail('Nothing was thrown.');
+            } catch (ValidationException $exception) {
+                self::assertNotEmpty($exception->report->errors());
+            }
+        }
+
+        $this->expectException(InvalidArgumentException::class);
+        StructuredData::website(['assertValid' => null]);
     }
 }

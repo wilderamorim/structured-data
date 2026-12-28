@@ -57,7 +57,7 @@ https://developers.google.com/search/docs/appearance/structured-data/event
 
 [Códigos de problemas](./issue-codes) explica cada código e como resolver.
 
-`validate()` nunca lança exceção por causa de dados ruins. Se você prefere uma exceção, os nós têm `assertValid()`:
+`validate()` nunca lança exceção por causa de dados ruins. Se você prefere uma exceção, nós, receitas e grafos têm `assertValid()`. A receita usa as regras do próprio perfil:
 
 ```php
 use ElePHPant\StructuredData\Schema;
@@ -167,7 +167,8 @@ final class ProductPageTest extends TestCase
 (new ProductPageTest('testStructuredData'))->testStructuredData();
 -->
 
-Ela recebe HTML, um texto JSON, um nó ou um grafo. Uma página sem nenhum JSON-LD falha. No Laravel, passe o conteúdo de
+Ela recebe HTML, um texto JSON, um nó, um grafo ou uma receita, checada com o próprio perfil. Uma página sem nenhum
+JSON-LD falha. No Laravel, passe o conteúdo de
 uma resposta: `self::assertValidStructuredData($this->get('/shoes/runner-one')->getContent())`.
 
 ## O que nenhum validador consegue dizer

@@ -6,6 +6,7 @@ namespace ElePHPant\StructuredData;
 
 use ElePHPant\StructuredData\Support\Renderer;
 use ElePHPant\StructuredData\Validation\Report;
+use ElePHPant\StructuredData\Validation\ValidationException;
 use ElePHPant\StructuredData\Validation\Validator;
 use Stringable;
 
@@ -84,6 +85,20 @@ final class Graph implements Stringable
     public function validate(?string $profile = null): Report
     {
         return (new Validator())->validate($this, $profile);
+    }
+
+    /**
+     * @throws ValidationException when the validation finds errors
+     */
+    public function assertValid(?string $profile = null): static
+    {
+        $report = $this->validate($profile);
+
+        if (! $report->passes()) {
+            throw new ValidationException($report);
+        }
+
+        return $this;
     }
 
     /**

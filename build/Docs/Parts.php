@@ -154,7 +154,7 @@ final readonly class Parts
         foreach ((new ReflectionClass($class))->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
             $return = $method->getReturnType();
 
-            if (! $method->isStatic() && $method->getName() !== 'with' && $return instanceof ReflectionNamedType && $return->getName() === 'static') {
+            if (! $method->isStatic() && ! in_array($method->getName(), ['with', 'assertValid'], true) && $return instanceof ReflectionNamedType && $return->getName() === 'static') {
                 $methods[$method->getName()] = $method;
             }
         }

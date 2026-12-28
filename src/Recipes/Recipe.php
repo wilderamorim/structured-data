@@ -8,6 +8,7 @@ use ElePHPant\StructuredData\Graph;
 use ElePHPant\StructuredData\Node;
 use ElePHPant\StructuredData\Reference;
 use ElePHPant\StructuredData\Validation\Report;
+use ElePHPant\StructuredData\Validation\ValidationException;
 use InvalidArgumentException;
 use ReflectionMethod;
 use ReflectionNamedType;
@@ -17,7 +18,7 @@ use TypeError;
 /**
  * A ready-made page description: a main node with named setters, plus the nodes it brings along.
  *
- * Every public method returning static is a setter, and its name is an accepted key of from().
+ * Every public method returning static, with() and assertValid() aside, is a setter, and its name is an accepted key of from().
  * How to add a recipe is described in README.md.
  *
  * @template T of Node
@@ -43,6 +44,19 @@ abstract class Recipe implements Stringable
     public function __construct()
     {
         $this->node = $this->createNode();
+    }
+
+    /**
+     * A clone shares nothing with the original: changing one leaves the other as it was.
+     */
+    public function __clone()
+    {
+        $this->node = clone $this->node;
+
+        // Traits keep their private properties in the class that uses them, out of reach from here.
+        if (method_exists($this, 'detachTrail')) {
+            $this->detachTrail();
+        }
     }
 
     /**
@@ -163,6 +177,20 @@ abstract class Recipe implements Stringable
     public function validate(?string $profile = null): Report
     {
         return $this->graph()->validate($profile ?? $this->validationProfile());
+    }
+
+    /**
+     * @throws ValidationException when validate() finds errors
+     */
+    public function assertValid(?string $profile = null): static
+    {
+        $report = $this->validate($profile);
+
+        if (! $report->passes()) {
+            throw new ValidationException($report);
+        }
+
+        return $this;
     }
 
     /**
@@ -409,7 +437,7 @@ abstract class Recipe implements Stringable
         $return = $method?->getReturnType();
 
         if (
-            $method === null || $method->getName() !== $key || $key === 'with'
+            $method === null || $method->getName() !== $key || $key === 'with' || $key === 'assertValid'
             || ! $method->isPublic() || $method->isStatic()
             || ! $return instanceof ReflectionNamedType || $return->getName() !== 'static'
         ) {
@@ -431,11 +459,24 @@ abstract class Recipe implements Stringable
                 return;
             }
 
-            if ($value !== [] && $method->getAttributes(Repeatable::class) === []) {
+            $repeatable = ($method->getAttributes(Repeatable::class)[0] ?? null)?->newInstance();
+
+            if ($value !== [] && $repeatable === null) {
                 throw new InvalidArgumentException(sprintf(
                     '"%s" of %s takes one set of values, not a list: give them by name, as in ["%s" => ...].',
                     $key,
                     static::class,
+                    array_key_first($parameters),
+                ));
+            }
+
+            if ($repeatable?->scalarItems === false && array_filter($value, is_scalar(...)) !== []) {
+                throw new InvalidArgumentException(sprintf(
+                    'A list given to "%s" of %s has one array, node or reference per item. For a single one, give its '
+                    . 'values by name, as in ["%s" => ["%s" => ...]].',
+                    $key,
+                    static::class,
+                    $key,
                     array_key_first($parameters),
                 ));
             }

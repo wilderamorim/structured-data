@@ -26,6 +26,11 @@ trait Breadcrumbs
         return $this;
     }
 
+    protected function detachTrail(): void
+    {
+        $this->trail = $this->trail === null ? null : clone $this->trail;
+    }
+
     /**
      * @return list<Node>
      */

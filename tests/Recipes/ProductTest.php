@@ -408,4 +408,17 @@ final class ProductTest extends RecipeTestCase
 
         self::assertContains('missing_required name', self::errors($product->graph()->validate()));
     }
+
+    public function testAListOfValuesIsNotAListOfOffers(): void
+    {
+        try {
+            StructuredData::product(['offer' => [30, 'BRL']]);
+            self::fail('Nothing was thrown.');
+        } catch (InvalidArgumentException $exception) {
+            self::assertStringContainsString('"offer"', $exception->getMessage());
+        }
+
+        $product = StructuredData::product(['offer' => [['price' => 30], ['price' => 40]]]);
+        self::assertSame(40, self::at($product, 'offers.1.price'));
+    }
 }

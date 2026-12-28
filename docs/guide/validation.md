@@ -57,7 +57,8 @@ https://developers.google.com/search/docs/appearance/structured-data/event
 
 [Issue codes](./issue-codes) explains each code and how to fix it.
 
-`validate()` never throws because of bad data. When you prefer an exception, nodes have `assertValid()`:
+`validate()` never throws because of bad data. When you prefer an exception, nodes, recipes and graphs have `assertValid()`. A recipe uses the rules of its own
+profile:
 
 ```php
 use ElePHPant\StructuredData\Schema;
@@ -166,7 +167,8 @@ final class ProductPageTest extends TestCase
 (new ProductPageTest('testStructuredData'))->testStructuredData();
 -->
 
-It takes HTML, a JSON text, a node or a graph. A page without any JSON-LD fails. In Laravel, give it the content of a
+It takes HTML, a JSON text, a node, a graph or a recipe, which is checked with its own profile. A page without any
+JSON-LD fails. In Laravel, give it the content of a
 response: `self::assertValidStructuredData($this->get('/shoes/runner-one')->getContent())`.
 
 ## What no validator can tell you

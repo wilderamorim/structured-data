@@ -7,6 +7,7 @@ namespace ElePHPant\StructuredData\Tests\Recipes;
 use ElePHPant\StructuredData\Contracts\HasBlogPost;
 use ElePHPant\StructuredData\Contracts\HasOrganization;
 use ElePHPant\StructuredData\Contracts\HasPerson;
+use ElePHPant\StructuredData\Graph;
 use ElePHPant\StructuredData\Node;
 use ElePHPant\StructuredData\Recipes\Concerns\Breadcrumbs;
 use ElePHPant\StructuredData\Recipes\Recipe;
@@ -14,6 +15,8 @@ use ElePHPant\StructuredData\Reference;
 use ElePHPant\StructuredData\Schema;
 use ElePHPant\StructuredData\StructuredData;
 use InvalidArgumentException;
+use ReflectionClass;
+use ReflectionMethod;
 
 final class SharedLayerTest extends RecipeTestCase
 {
@@ -330,5 +333,38 @@ final class SharedLayerTest extends RecipeTestCase
             ['WebPage', 'WebSite', 'BreadcrumbList'],
             array_map(static fn(Node $node) => $node::TYPE, $recipe->graph()->nodes()),
         );
+    }
+
+    public function testACloneIsIndependent(): void
+    {
+        $original = StructuredData::article()->url('https://example.com/a')->headline('A')
+            ->author(StructuredData::person()->name('Ann')->url('https://example.com/ann'))
+            ->breadcrumb(['Home' => 'https://example.com/', 'A' => null]);
+        $before = $original->toJson();
+
+        $copy = (clone $original)->url('https://example.com/b')->headline('B')->breadcrumb(['B' => null]);
+
+        self::assertSame($before, $original->toJson());
+        self::assertSame('B', self::at($copy, '@graph.0.headline'));
+        self::assertNotSame($original->node(), $copy->node());
+        self::assertCount(5, Graph::make()->add(...$original->graph()->nodes(), ...$copy->graph()->nodes())->nodes());
+    }
+
+    public function testEveryContractIsNamedAfterItsRecipe(): void
+    {
+        $contracts = array_map(
+            static fn(string $file): string => basename($file, '.php'),
+            glob(__DIR__ . '/../../src/Contracts/*.php') ?: [],
+        );
+        $expected = array_map(
+            static fn(ReflectionMethod $factory): string => 'Has' . ucfirst($factory->getName()),
+            (new ReflectionClass(StructuredData::class))->getMethods(ReflectionMethod::IS_PUBLIC),
+        );
+        // "website" is one word as a method and two as a class.
+        $expected = array_map(static fn(string $name): string => $name === 'HasWebsite' ? 'HasWebSite' : $name, $expected);
+        sort($contracts);
+        sort($expected);
+
+        self::assertSame($expected, $contracts);
     }
 }

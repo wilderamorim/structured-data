@@ -36,7 +36,7 @@ trait Offers
      *                                                      reference, or a list of them
      * @param object|array<array-key, mixed>|null $returns a return policy recipe, node, reference, model or array
      */
-    #[Repeatable]
+    #[Repeatable(scalarItems: false)]
     public function offer(
         int|float|string|object|null $price = null,
         ?string $currency = null,

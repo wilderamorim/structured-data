@@ -13,4 +13,10 @@ use Attribute;
  * @internal
  */
 #[Attribute(Attribute::TARGET_METHOD)]
-final class Repeatable {}
+final class Repeatable
+{
+    /**
+     * @param bool $scalarItems whether from() may call the setter with an item that is a single value
+     */
+    public function __construct(public readonly bool $scalarItems = true) {}
+}

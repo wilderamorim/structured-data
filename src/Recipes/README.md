@@ -1,0 +1,86 @@
+# Recipes
+
+A recipe describes one kind of page: a main node with named setters, plus the nodes it brings along (publisher,
+breadcrumb). `StructuredData::blogPost()` and friends are the entry points.
+
+```php
+$page = StructuredData::blogPost()
+    ->url('https://site.com/blog/title')          // gives the node the id ".../title#blog-posting"
+    ->headline('Title')
+    ->author(name: 'Ann', url: 'https://site.com/ann')
+    ->publisher(StructuredData::organization()->name('Acme')->url('https://site.com/'))
+    ->breadcrumb(['Home' => 'https://site.com/', 'Title' => null]);
+
+echo $page;            // one script element
+$page->validate();     // Report
+```
+
+## How to add a recipe
+
+1. Open the Google page of the feature and write `src/Validation/Rules/<profile>.php` (see the README there), with
+   `source` and `checked`. Add only what the page says.
+2. Write the failing test in `tests/Recipes/`: the JSON of the page's example through `assertRenders()`, and the report
+   for missing values.
+3. Add `src/Contracts/Has<Name>.php` with `to<Name>(): array`.
+4. Add `src/Recipes/<Name>.php`:
+
+```php
+/**
+ * @extends Recipe<Schema\Event>   // gives node() and with() their type
+ */
+final class Event extends Recipe
+{
+    use Names;
+
+    public const PROFILE = 'event';
+
+    public function startDate(DateTimeInterface|Stringable|string|null $date): static
+    {
+        return $this->put('startDate', $date);
+    }
+
+    protected static function contract(): string
+    {
+        return HasEvent::class;
+    }
+
+    protected function createNode(): Node
+    {
+        return Schema::event();
+    }
+}
+```
+
+5. Add the entry point to `src/StructuredData.php`.
+
+## Rules for setters
+
+- A public, non-static method with the return type `static` is a setter, and its name is a key of `from()`. Do not give
+  that signature to anything else.
+- Accept `null` and `''` and leave them out: values come from models. `0` and `false` are values.
+- Never fill in a value the caller did not give.
+- `put()` replaces, `append()` accumulates (one value stays a value, several become a list).
+- A method with several parameters is called from an array by parameter name (`'author' => ['name' => 'Ann']`), and once
+  per item for a list. A variadic method receives the list.
+- `filled()` builds a nested node from arguments and returns `null` when all are empty.
+
+## Entities
+
+For a property holding a person, organization or other entity, call `$this->links('property')` and pass objects through
+`$this->entity()`. When rendering, every entity with an id becomes a node of its own and the property gets a reference;
+without an id it stays nested. Accept models only through their `Has*` contract, never through `__toString()`.
+
+## Shared concerns
+
+| Trait | Methods |
+|---|---|
+| `Authors` | `author()` |
+| `Publisher` | `publisher()` |
+| `Breadcrumbs` | `breadcrumb()` |
+| `Images` | `image()` |
+| `Names` | `name()`, `alternateName()`, `description()` |
+| `SameAs` | `sameAs()` |
+| `InteractionStatistics` | `interactionStatistic()`, `agentInteractionStatistic()` |
+
+`url()`, `id()`, `node()`, `with()`, `graph()`, `validate()` and the rendering methods come from `Recipe`. Override
+`extraNodes()` to add nodes next to the main one, and `pageId()` gives them an id from the page URL.

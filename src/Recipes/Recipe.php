@@ -1,0 +1,395 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ElePHPant\StructuredData\Recipes;
+
+use ElePHPant\StructuredData\Graph;
+use ElePHPant\StructuredData\Node;
+use ElePHPant\StructuredData\Reference;
+use ElePHPant\StructuredData\Validation\Report;
+use InvalidArgumentException;
+use ReflectionMethod;
+use ReflectionNamedType;
+use Stringable;
+
+/**
+ * A ready-made page description: a main node with named setters, plus the nodes it brings along.
+ *
+ * Every public method returning static is a setter, and its name is an accepted key of from().
+ * How to add a recipe is described in README.md.
+ *
+ * @template T of Node
+ *
+ * @phpstan-consistent-constructor
+ */
+abstract class Recipe implements Stringable
+{
+    /** @var string|null the rule profile used by validate() */
+    public const PROFILE = null;
+
+    /** @var T */
+    protected readonly Node $node;
+
+    /** @var array<string, true> properties holding entities that become separate nodes when they have an id */
+    private array $entities = [];
+
+    private bool $explicitId = false;
+
+    public function __construct()
+    {
+        $this->node = $this->createNode();
+    }
+
+    /**
+     * @return T
+     */
+    abstract protected function createNode(): Node;
+
+    /**
+     * The interface "Has<Name>" an object given to from() has to implement; its method is "to<Name>".
+     *
+     * @return class-string
+     */
+    abstract protected static function contract(): string;
+
+    public static function make(): static
+    {
+        // PHPStan loses the template type of "new static()".
+        return new static(); // @phpstan-ignore return.type
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data values indexed by method name, or an object with the contract
+     *                                                  of the recipe
+     *
+     * @throws InvalidArgumentException for an unknown key or an object without the contract
+     */
+    public static function from(array|object|null $data = null): static
+    {
+        if (is_object($data)) {
+            $contract = static::contract();
+
+            if (! $data instanceof $contract) {
+                throw new InvalidArgumentException(sprintf(
+                    '%s must implement %s to be used as %s.',
+                    get_debug_type($data),
+                    $contract,
+                    static::class,
+                ));
+            }
+
+            // HasPerson is described by toPerson().
+            $data = $data->{'to' . substr($contract, (int) strrpos($contract, '\\') + 4)}();
+        }
+
+        $recipe = static::make();
+
+        foreach (is_array($data) ? $data : [] as $key => $value) {
+            $recipe->call((string) $key, $value);
+        }
+
+        return $recipe;
+    }
+
+    /**
+     * Sets the identifier of the main node; it is then no longer taken from url().
+     */
+    public function id(?string $id): static
+    {
+        $this->explicitId = $id !== null && $id !== '';
+        $this->node->id($id ?? '');
+
+        return $this;
+    }
+
+    /**
+     * The address of what is described. It also gives the main node the id "url#type".
+     */
+    public function url(string|Stringable|null $url): static
+    {
+        $url = (string) $url;
+        $this->node->set('url', $url);
+
+        if (! $this->explicitId) {
+            $this->node->id($url === '' ? '' : self::fragment($url, $this->node::TYPE));
+        }
+
+        return $this;
+    }
+
+    /**
+     * The main node, for everything the recipe has no method for.
+     *
+     * @return T
+     */
+    public function node(): Node
+    {
+        return $this->node;
+    }
+
+    /**
+     * @param callable(T): mixed $configure receives the main node
+     */
+    public function with(callable $configure): static
+    {
+        $configure($this->node);
+
+        return $this;
+    }
+
+    /**
+     * The main node first, then the entities that have an id, then the other nodes of the recipe.
+     */
+    public function graph(): Graph
+    {
+        $lifted = [];
+        $main = $this->lift($this->node, $lifted);
+        $extra = $this->extraNodes($main);
+
+        return Graph::make()->add($main, ...$lifted, ...$extra);
+    }
+
+    public function validate(?string $profile = null): Report
+    {
+        return $this->graph()->validate($profile ?? static::PROFILE);
+    }
+
+    /**
+     * @return array<string, mixed> without "@context"
+     */
+    public function toArray(): array
+    {
+        return $this->graph()->toArray();
+    }
+
+    public function toJson(): string
+    {
+        return $this->graph()->toJson();
+    }
+
+    public function toScript(?string $nonce = null): string
+    {
+        return $this->graph()->toScript($nonce);
+    }
+
+    public function __toString(): string
+    {
+        return $this->toScript();
+    }
+
+    /**
+     * Nodes rendered next to the main one. The main node given is a copy that may be completed with references.
+     *
+     * @return list<Node>
+     */
+    protected function extraNodes(Node $main): array
+    {
+        return [];
+    }
+
+    /**
+     * The id of a node that belongs to this page, or null when there is no url().
+     */
+    protected function pageId(string $type): ?string
+    {
+        $url = $this->node->get('url');
+
+        return is_string($url) && $url !== '' ? self::fragment($url, $type) : null;
+    }
+
+    protected function put(string $property, mixed $value): static
+    {
+        $this->node->set($property, $value);
+
+        return $this;
+    }
+
+    /**
+     * Adds to a property: one value is kept as it is, several become a list. Empty values are ignored.
+     */
+    protected function append(string $property, mixed ...$values): static
+    {
+        foreach ($values as $value) {
+            if ($value === null || $value === '' || $value === []) {
+                continue;
+            }
+
+            $current = $this->node->get($property);
+
+            if ($current !== null && $current !== '' && $current !== []) {
+                $value = [...(is_array($current) && array_is_list($current) ? $current : [$current]), $value];
+            }
+
+            $this->node->set($property, $value);
+        }
+
+        return $this;
+    }
+
+    /**
+     * Declares that a property holds entities, which become separate nodes when they have an id.
+     */
+    protected function links(string $property): void
+    {
+        $this->entities[$property] = true;
+    }
+
+    /**
+     * The node behind what was given for an entity such as an author. A recipe is read when rendering.
+     *
+     * @param Node|Recipe<covariant Node>|Reference $entity
+     */
+    protected function entity(Node|self|Reference $entity): Node|Reference
+    {
+        if (! $entity instanceof self) {
+            return $entity;
+        }
+
+        $this->entities += $entity->entities;
+
+        return $entity->node;
+    }
+
+    /**
+     * A node built from the arguments of a method, or null when all of them are empty.
+     *
+     * @template N of Node
+     *
+     * @param N $node
+     * @param array<string, mixed> $properties
+     *
+     * @return N|null
+     */
+    protected static function filled(Node $node, array $properties): ?Node
+    {
+        $filled = false;
+
+        foreach ($properties as $name => $value) {
+            $node->set($name, $value);
+            $filled = $filled || $node->has($name);
+        }
+
+        return $filled ? $node : null;
+    }
+
+    /**
+     * Replaces entities that have an id with references and collects their nodes.
+     *
+     * @param list<Node> $lifted
+     */
+    private function lift(Node $node, array &$lifted): Node
+    {
+        $copy = clone $node;
+
+        foreach (array_keys($this->entities) as $property) {
+            $value = $copy->get($property);
+
+            if ($value !== null) {
+                $copy->set($property, $this->liftValue($value, $lifted));
+            }
+        }
+
+        return $copy;
+    }
+
+    /**
+     * @param list<Node> $lifted
+     */
+    private function liftValue(mixed $value, array &$lifted): mixed
+    {
+        if (is_array($value)) {
+            foreach ($value as $key => $item) {
+                $value[$key] = $this->liftValue($item, $lifted);
+            }
+
+            return $value;
+        }
+
+        if (! $value instanceof Node) {
+            return $value;
+        }
+
+        // Collected apart so that an entity comes before the ones it mentions.
+        $nested = [];
+        $node = $this->lift($value, $nested);
+
+        if ($node->getId() === null) {
+            array_push($lifted, ...$nested);
+
+            return $node;
+        }
+
+        array_push($lifted, $node, ...$nested);
+
+        return $node->reference();
+    }
+
+    private static function fragment(string $url, string $type): string
+    {
+        $name = strtolower((string) preg_replace('/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/', '-', $type));
+
+        return explode('#', $url, 2)[0] . '#' . $name;
+    }
+
+    /**
+     * Calls the setter named by a key of from(). An array indexed by parameter names is passed as named arguments,
+     * and a list given to a method with several parameters calls it once per item.
+     *
+     * @throws InvalidArgumentException
+     */
+    private function call(string $key, mixed $value): void
+    {
+        $method = method_exists($this, $key) ? new ReflectionMethod($this, $key) : null;
+        $return = $method?->getReturnType();
+
+        if (
+            $method === null || $method->getName() !== $key || $key === 'with'
+            || ! $method->isPublic() || $method->isStatic()
+            || ! $return instanceof ReflectionNamedType || $return->getName() !== 'static'
+        ) {
+            throw new InvalidArgumentException(sprintf('Unknown key "%s" for %s.', $key, static::class));
+        }
+
+        $parameters = [];
+        $variadic = false;
+
+        foreach ($method->getParameters() as $parameter) {
+            $parameters[$parameter->getName()] = true;
+            $variadic = $variadic || $parameter->isVariadic();
+        }
+
+        if (is_array($value) && array_is_list($value) && ($variadic || count($parameters) > 1)) {
+            if ($variadic) {
+                $method->invokeArgs($this, $value);
+
+                return;
+            }
+
+            foreach ($value as $item) {
+                $this->call($key, $item);
+            }
+
+            return;
+        }
+
+        if (is_array($value) && count($parameters) > 1) {
+            $unknown = array_diff_key($value, $parameters);
+
+            if ($unknown !== []) {
+                throw new InvalidArgumentException(sprintf(
+                    'Unknown key "%s" in "%s" for %s.',
+                    implode('", "', array_keys($unknown)),
+                    $key,
+                    static::class,
+                ));
+            }
+
+            $method->invokeArgs($this, $value);
+
+            return;
+        }
+
+        $method->invoke($this, $value);
+    }
+}

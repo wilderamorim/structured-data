@@ -74,4 +74,20 @@ final class StructuredData
     {
         return Recipes\Person::from($data);
     }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function review(array|object|null $data = null): Recipes\Review
+    {
+        return Recipes\Review::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function aggregateRating(array|object|null $data = null): Recipes\AggregateRating
+    {
+        return Recipes\AggregateRating::from($data);
+    }
 }

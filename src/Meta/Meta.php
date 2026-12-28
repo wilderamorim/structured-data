@@ -58,6 +58,12 @@ final class Meta implements Stringable
     /** @var array<string, ?string> */
     private array $defaults = [];
 
+    /** @var array<string, ?string> what the configuration of the site says, the lowest of all */
+    private array $configured = [];
+
+    /** @var list<Media> */
+    private array $configuredImages = [];
+
     /** @var list<Media> */
     private array $images = [];
 
@@ -119,21 +125,44 @@ final class Meta implements Stringable
     }
 
     /**
-     * What a whole site says and no recipe does; a call of the method with the same name wins.
+     * What a whole site says, below everything the page and its recipe say.
      *
      * @internal
      */
-    public function configure(?string $siteName, ?string $locale, ?string $titleFormat): self
-    {
-        if ($titleFormat !== null && $titleFormat !== '') {
-            // Refuses a format without "{title}".
-            $this->titleFormat($titleFormat);
-            unset($this->values['titleFormat']);
-        }
+    public function configure(
+        ?string $siteName = null,
+        ?string $locale = null,
+        ?string $titleFormat = null,
+        ?string $description = null,
+        ?string $twitterSite = null,
+        ?string $twitterCreator = null,
+    ): self {
+        $this->configured = [
+            'siteName' => self::string($siteName),
+            'locale' => $locale === null || $locale === '' ? null : self::localeCode($locale),
+            'titleFormat' => self::string($titleFormat),
+            'description' => self::string($description),
+            'twitterSite' => self::string(self::account($twitterSite)),
+            'twitterCreator' => self::string(self::account($twitterCreator)),
+        ];
 
-        $this->defaults['siteName'] = self::string($siteName);
-        $this->defaults['locale'] = $locale === null || $locale === '' ? null : self::localeCode($locale);
-        $this->defaults['titleFormat'] = self::string($titleFormat);
+        return $this;
+    }
+
+    /**
+     * The image of a site, below the defaultImage() of a page.
+     *
+     * @internal
+     */
+    public function configuredImage(
+        ?string $url,
+        int|string|null $width = null,
+        int|string|null $height = null,
+        ?string $alt = null,
+        ?string $type = null,
+        ?string $secureUrl = null,
+    ): self {
+        self::add($this->configuredImages, $url, $secureUrl, $type, $width, $height, $alt);
 
         return $this;
     }
@@ -667,12 +696,13 @@ final class Meta implements Stringable
     {
         $derived = $this->recipe === null ? new Derived() : Derived::of($this->recipe->node());
         $title = $this->values['title'] ?? $derived->title;
-        $description = $this->values['description'] ?? $derived->description ?? $this->defaults['description'] ?? null;
+        $description = $this->values['description'] ?? $derived->description
+            ?? $this->defaults['description'] ?? $this->configured['description'] ?? null;
         $url = $this->values['url'] ?? $derived->url ?? $this->defaults['url'] ?? null;
         $canonical = $this->values['canonical'] ?? $url;
         $type = $this->values['type'] ?? $derived->type;
-        $images = $this->images ?: $derived->images ?: $this->defaultImages;
-        $locale = $this->values['locale'] ?? $this->defaults['locale'] ?? null;
+        $images = $this->images ?: $derived->images ?: $this->defaultImages ?: $this->configuredImages;
+        $locale = $this->values['locale'] ?? $this->configured['locale'] ?? null;
         $isArticle = $type === 'article';
         // The author tag is of any page; article:author only of an article.
         $authors = $this->authors ?: $derived->authors;
@@ -680,7 +710,7 @@ final class Meta implements Stringable
 
         if ($this->withTitle && $title !== null) {
             // Null set by hand, as withoutTitleFormat() does, turns the configured one off.
-            $format = array_key_exists('titleFormat', $this->values) ? $this->values['titleFormat'] : $this->defaults['titleFormat'] ?? null;
+            $format = array_key_exists('titleFormat', $this->values) ? $this->values['titleFormat'] : $this->configured['titleFormat'] ?? null;
             $tags[] = [
                 'tag' => 'title',
                 'key' => 'title',
@@ -709,7 +739,7 @@ final class Meta implements Stringable
         self::push($tags, 'property', 'og:url', $url);
         self::pushMedia($tags, 'og:image', $images);
         self::push($tags, 'property', 'og:description', $description);
-        self::push($tags, 'property', 'og:site_name', $this->values['siteName'] ?? $this->defaults['siteName'] ?? null);
+        self::push($tags, 'property', 'og:site_name', $this->values['siteName'] ?? $this->configured['siteName'] ?? null);
         self::push($tags, 'property', 'og:locale', $locale);
 
         foreach ($this->localeAlternates ?: ($locale === null ? [] : $this->alternateLocales($locale)) as $alternate) {
@@ -751,6 +781,9 @@ final class Meta implements Stringable
         self::push($tags, 'name', 'twitter:description', $description);
         self::push($tags, 'name', 'twitter:image', $image);
         self::push($tags, 'name', 'twitter:image:alt', $image === null ? null : $alt);
+        // What twitter() gives takes these places; without it they are what the configuration says.
+        self::push($tags, 'name', 'twitter:site', $this->configured['twitterSite'] ?? null);
+        self::push($tags, 'name', 'twitter:creator', $this->configured['twitterCreator'] ?? null);
 
         return $tags;
     }

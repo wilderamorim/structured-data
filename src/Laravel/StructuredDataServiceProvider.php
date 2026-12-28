@@ -50,7 +50,11 @@ final class StructuredDataServiceProvider extends ServiceProvider
                 },
                 logger: static fn(): LoggerInterface => $app->make(LoggerInterface::class),
                 nonce: static fn(): ?string => $app->make(Vite::class)->cspNonce(),
-                defaults: static fn(): Meta => ConfiguredMeta::make($config, static fn(): Request => $app->make(Request::class)),
+                defaults: static fn(): Meta => ConfiguredMeta::make(
+                    $config,
+                    static fn(): Request => $app->make(Request::class),
+                    static fn(): LoggerInterface => $app->make(LoggerInterface::class),
+                ),
             );
         });
     }
@@ -63,9 +67,10 @@ final class StructuredDataServiceProvider extends ServiceProvider
                 PageGraph::class,
                 $expression,
             ));
-            $blade->directive('metaTags', static fn(): string => sprintf(
-                '<?php echo app(\%s::class)->meta()->toHtml(); ?>',
+            $blade->directive('metaTags', static fn(string $expression): string => sprintf(
+                '<?php echo app(\%s::class)->meta(%s)->toHtml(); ?>',
                 PageGraph::class,
+                $expression,
             ));
         });
 

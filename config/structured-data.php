@@ -58,7 +58,9 @@ return [
             'pinterest' => null,
             'facebook' => null,
         ],
-        // The current address as canonical and og:url, without its query, except the parameters kept.
+        // The current address as canonical and og:url, without its query, except the parameters kept. Its host is the
+        // one of the request, which the client chooses: before turning this on, list your hosts with the TrustHosts
+        // middleware ($middleware->trustHosts() in bootstrap/app.php).
         'canonical' => [
             'current_url' => false,
             'keep_query' => ['page'],

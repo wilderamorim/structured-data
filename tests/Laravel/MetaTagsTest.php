@@ -9,6 +9,7 @@ use ElePHPant\StructuredData\Laravel\PageGraph;
 use ElePHPant\StructuredData\StructuredData;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -197,6 +198,75 @@ final class MetaTagsTest extends TestCase
         Facade::meta()->url('https://acme.test/other');
 
         self::assertStringContainsString('href="https://acme.test/other"', Blade::render('@metaTags'));
+    }
+
+    public function testAConfiguredTitleFormatWithoutThePlaceholderIsLoggedAndDropped(): void
+    {
+        Log::shouldReceive('warning')->once()->withArgs(
+            static fn(string $message, array $context): bool => str_contains($message, 'title_format')
+                && ($context['title_format'] ?? null) === '%s | Acme',
+        );
+        $this->meta(['title_format' => '%s | Acme']);
+        Facade::meta()->title('Home');
+
+        self::assertStringContainsString('<title>Home</title>', Blade::render('@metaTags'));
+    }
+
+    public function testAPageStillRendersWithAWrongTitleFormat(): void
+    {
+        $this->meta(['title_format' => 'Acme', 'site_name' => 'Acme']);
+
+        $this->get('https://acme.test/about')->assertOk()->assertSee('og:site_name', false);
+    }
+
+    public function testATitleFormatGivenInCodeWithoutThePlaceholderThrows(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        Facade::meta()->titleFormat('Acme');
+    }
+
+    public function testTheDefaultImageOfThePageWinsOverTheConfiguredOne(): void
+    {
+        $this->meta(['image' => 'https://acme.test/site.png']);
+
+        self::assertStringContainsString('site.png', Blade::render('@metaTags'));
+
+        Facade::meta()->defaultImage('https://acme.test/section.png');
+        $html = Blade::render('@metaTags');
+
+        self::assertStringContainsString('<meta property="og:image" content="https://acme.test/section.png">', $html);
+        self::assertStringNotContainsString('site.png', $html);
+    }
+
+    public function testNullGivesEveryConfiguredValueBack(): void
+    {
+        $this->meta(['description' => 'Configured.', 'twitter' => ['site' => 'acme', 'creator' => 'ann']]);
+        $meta = Facade::meta()->twitterSite('@other')->twitterCreator('@bob')->defaultDescription('Section.');
+        $html = $meta->toHtml();
+
+        self::assertStringContainsString('<meta name="twitter:site" content="@other">', $html);
+        self::assertStringContainsString('<meta name="twitter:creator" content="@bob">', $html);
+        self::assertStringContainsString('content="Section."', $html);
+        self::assertStringNotContainsString('@acme', $html);
+
+        $html = $meta->twitterSite(null)->twitterCreator(null)->defaultDescription(null)->toHtml();
+
+        self::assertStringContainsString('<meta name="twitter:site" content="@acme">', $html);
+        self::assertStringContainsString('<meta name="twitter:creator" content="@ann">', $html);
+        self::assertStringContainsString('content="Configured."', $html);
+        self::assertSame(1, substr_count($html, 'twitter:site'));
+    }
+
+    public function testTheDirectiveTakesARecipeOrAnArray(): void
+    {
+        $recipe = StructuredData::article()->headline('From the view');
+
+        self::assertStringContainsString(
+            '<title>From the view</title>',
+            Blade::render('@metaTags($recipe)', ['recipe' => $recipe]),
+        );
+        self::assertStringContainsString('<title>Array</title>', Blade::render("@metaTags(['title' => 'Array'])"));
     }
 
     public function testTheMetaIsOnePerRequest(): void

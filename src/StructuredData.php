@@ -260,4 +260,28 @@ final class StructuredData
     {
         return Recipes\Dataset::from($data);
     }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function quiz(array|object|null $data = null): Recipes\Quiz
+    {
+        return Recipes\Quiz::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function qaPage(array|object|null $data = null): Recipes\QaPage
+    {
+        return Recipes\QaPage::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function discussionForum(array|object|null $data = null): Recipes\DiscussionForum
+    {
+        return Recipes\DiscussionForum::from($data);
+    }
 }

@@ -114,4 +114,20 @@ final class StructuredData
     {
         return Recipes\LoyaltyProgram::from($data);
     }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function product(array|object|null $data = null): Recipes\Product
+    {
+        return Recipes\Product::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function productGroup(array|object|null $data = null): Recipes\ProductGroup
+    {
+        return Recipes\ProductGroup::from($data);
+    }
 }

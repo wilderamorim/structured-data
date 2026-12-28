@@ -162,7 +162,7 @@ abstract class Recipe implements Stringable
 
     public function validate(?string $profile = null): Report
     {
-        return $this->graph()->validate($profile ?? static::PROFILE);
+        return $this->graph()->validate($profile ?? $this->profile());
     }
 
     /**
@@ -186,6 +186,14 @@ abstract class Recipe implements Stringable
     public function __toString(): string
     {
         return $this->toScript();
+    }
+
+    /**
+     * The profile validate() applies when none is asked for.
+     */
+    protected function profile(): ?string
+    {
+        return static::PROFILE;
     }
 
     /**

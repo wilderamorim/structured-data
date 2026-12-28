@@ -30,8 +30,10 @@ No Laravel, a página tem um nó por `@id`. Quando um nó com identificador est�
 página, a cópia de dentro vira uma referência:
 
 - a página deixa de repetir a mesma organização em cada nó, que é o objetivo;
-- o que só a cópia de dentro dizia se perde. Se a organização dentro do artigo tem `email` e a que você incluiu não tem,
-  o e-mail não sai na página. Coloque a versão completa no topo.
+- o que só a cópia de dentro dizia vai para o nó do topo. Se a organização dentro do artigo tem `email` e a que você
+  incluiu não tem, a organização da página passa a ter o e-mail;
+- onde as duas dizem coisas diferentes, vale o nó do topo e o valor da cópia de dentro se perde. Com várias cópias, a
+  primeira que tem a propriedade é a que vale. Listas não são somadas.
 
 ## As regras de merchant listing não acompanham os dados
 

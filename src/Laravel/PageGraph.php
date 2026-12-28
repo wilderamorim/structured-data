@@ -112,7 +112,8 @@ final class PageGraph implements Stringable
 
     /**
      * The graph of the page: one node per id, and a reference wherever a node that is already at the top level was
-     * nested. It is made of copies; the added objects are not changed.
+     * nested; what only the nested copy said goes to the top-level node. It is made of copies; the added objects are
+     * not changed.
      */
     public function graph(): Graph
     {
@@ -242,16 +243,24 @@ final class PageGraph implements Stringable
 
             $covered += $ids;
             $same = array_filter($page, static fn(Node $node): bool => isset($ids[$node->getId() ?? '']));
+            // After its own nodes, so that the values of the page win.
             $report = self::referencing(Graph::make()->add(...$own, ...$same))->validate($item->validationProfile());
             // Which item it is, so that the same problem in two of them is not taken for one.
             $reports[] = self::labelled($report, ($own[0] ?? null)?->getId() ?? 'item ' . ($position + 1));
         }
 
         $others = [];
+        $byId = [];
+
+        foreach ($page as $node) {
+            $byId[$node->getId() ?? ''] = $node;
+        }
 
         foreach ($this->items as $item) {
             if ($item instanceof Node && ! isset($covered[$item->getId() ?? ''])) {
-                $others[] = $item;
+                // As the page renders it.
+                $id = $item->getId();
+                $others[] = $id === null ? $item : $byId[$id];
             }
         }
 
@@ -292,7 +301,87 @@ final class PageGraph implements Stringable
             $graph->add(...($item instanceof Node ? [$item] : $item->graph()->nodes()));
         }
 
-        return $graph;
+        return self::completed($graph);
+    }
+
+    /**
+     * Gives each top-level node what only its nested copies say, before they become references. The values of the
+     * top-level node win, then those of the first copy that has one.
+     */
+    private static function completed(Graph $graph): Graph
+    {
+        $nodes = $graph->nodes();
+        $top = [];
+
+        foreach ($nodes as $position => $node) {
+            $id = $node->getId();
+
+            if ($id !== null) {
+                $top[$id] = $position;
+            }
+        }
+
+        $copies = [];
+
+        foreach ($nodes as $node) {
+            foreach (array_keys($node->toArray()) as $name) {
+                self::collect($node->get((string) $name), $top, $copies);
+            }
+        }
+
+        foreach ($copies as [$position, $types, $properties]) {
+            $node = clone $nodes[$position];
+
+            foreach ($types as $type) {
+                $node->addType($type);
+            }
+
+            foreach ($properties as $name => $value) {
+                $name = (string) $name;
+
+                if ($name !== '' && ! str_starts_with($name, '@') && ! $node->has($name)) {
+                    $node->set($name, $value);
+                }
+            }
+
+            $nodes[$position] = $node;
+        }
+
+        return Graph::make()->add(...$nodes);
+    }
+
+    /**
+     * Finds the nested copies of top-level nodes, however deep.
+     *
+     * @param array<string, int> $top the position of each top-level id
+     * @param list<array{int, list<string>, array<mixed>}> $copies the position, types and properties of each
+     */
+    private static function collect(mixed $value, array $top, array &$copies): void
+    {
+        if ($value instanceof Node) {
+            $id = $value->getId();
+            $data = $value->toArray();
+            $types = $data['@type'] ?? [];
+            $properties = [];
+
+            foreach (array_keys($data) as $name) {
+                $properties[(string) $name] = $value->get((string) $name);
+            }
+        } elseif (is_array($value)) {
+            $id = $value['@id'] ?? null;
+            $types = $value['@type'] ?? [];
+            $properties = $value;
+        } else {
+            return;
+        }
+
+        if (is_string($id) && isset($top[$id])) {
+            $copies[] = [$top[$id], array_values(array_filter((array) $types, is_string(...))), $properties];
+        }
+
+        foreach ($properties as $item) {
+            self::collect($item, $top, $copies);
+        }
     }
 
     private static function referencing(Graph $graph): Graph

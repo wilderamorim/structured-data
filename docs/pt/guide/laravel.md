@@ -211,7 +211,8 @@ regras. Um valor que não pode ser impresso de jeito nenhum lança exceção em 
 
 Quando duas coisas que você inclui descrevem o mesmo `@id`, elas viram um nó só. Quando um nó está no topo da página e
 também dentro de outro, como a organização que também publica o artigo, a cópia de dentro vira uma referência. O que só
-a cópia de dentro dizia se perde, então passe a versão completa para `add()`. Mais em [Grafos](./graph).
+a cópia de dentro dizia passa para o nó do topo; onde as duas diferem, vale o nó do topo. Os objetos que você incluiu
+não mudam. Mais em [Grafos](./graph).
 
 ## Confira uma página pelo terminal
 

@@ -212,7 +212,8 @@ rules. A value that cannot be printed at all throws in any mode.
 
 When two things you add describe the same `@id`, they become one node. When a node is at the top of the page and also
 inside another, as an organization that is also the publisher, the inner copy becomes a reference. What only the inner
-copy said is lost, so give the complete version to `add()`. More in [Graphs](./graph).
+copy said moves to the node at the top; where the two differ, the node at the top wins. The objects you added are not
+changed. More in [Graphs](./graph).
 
 ## Check a page from the terminal
 

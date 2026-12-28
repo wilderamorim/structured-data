@@ -30,8 +30,10 @@ In Laravel, the page has one node per `@id`. When a node with an identifier is n
 the top of the page, the nested copy becomes a reference:
 
 - the page no longer repeats the same organization in every node, which is the purpose;
-- anything that only the nested copy said is lost. If the publisher inside an article has an `email` and the
-  organization you added does not, the e-mail is not on the page. Put the complete version at the top.
+- what only the nested copy said is moved to the node at the top. If the publisher inside an article has an `email` and
+  the organization you added does not, the organization on the page gets the e-mail;
+- where the two say different things, the node at the top wins and the value of the nested copy is lost. With several
+  nested copies, the first one that has a property gives it. Lists are not joined.
 
 ## Merchant listing rules do not travel
 

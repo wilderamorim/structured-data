@@ -147,4 +147,74 @@ final class PageGraphTest extends TestCase
         self::assertTrue($page->isEmpty());
         self::assertSame(['', '', []], [$page->toScript(), $page->toJson(), $page->toArray()]);
     }
+
+    public function testWhatOnlyANestedCopySaidIsKeptOnTheTopLevelNode(): void
+    {
+        $organization = Schema::organization()->id(self::ORGANIZATION)->set('url', self::HOME);
+        $publisher = Schema::organization()->id(self::ORGANIZATION)->set('name', 'Acme')->set('url', 'https://other.test/')
+            ->set('founder', Schema::person()->set('name', 'Ann'));
+        $article = Schema::article()->set('publisher', $publisher)->set('sponsor', [
+            [
+                '@type' => ['Organization', 'NewsMediaOrganization'],
+                '@id' => self::ORGANIZATION,
+                'email' => 'a@acme.test',
+                'name' => 'Second',
+                'legalName' => '',
+            ],
+        ]);
+        $before = serialize([$organization, $article]);
+
+        $data = Facade::add($organization, $article)->toArray();
+        $reference = ['@id' => self::ORGANIZATION];
+
+        self::assertEquals(
+            ['@graph' => [
+                [
+                    '@type' => ['Organization', 'NewsMediaOrganization'],
+                    '@id' => self::ORGANIZATION,
+                    // The top-level value wins, then the first nested copy that has one.
+                    'url' => self::HOME,
+                    'name' => 'Acme',
+                    'founder' => ['@type' => 'Person', 'name' => 'Ann'],
+                    'email' => 'a@acme.test',
+                ],
+                ['@type' => 'Article', 'publisher' => $reference, 'sponsor' => [$reference]],
+            ]],
+            $data,
+        );
+        self::assertSame($before, serialize([$organization, $article]));
+    }
+
+    public function testACopyNestedInsideAnotherCopyIsKeptToo(): void
+    {
+        $person = Schema::person()->id(self::HOME . '#ann');
+        $organization = Schema::organization()->id(self::ORGANIZATION)->set('name', 'Acme');
+        $article = Schema::article()->set('publisher', [
+            '@id' => self::ORGANIZATION,
+            'founder' => ['@id' => self::HOME . '#ann', 'name' => 'Ann'],
+        ]);
+
+        $graph = Facade::add($organization, $person, $article)->graph();
+
+        self::assertSame(['@id' => self::HOME . '#ann'], $graph->find(self::ORGANIZATION)?->toArray()['founder']);
+        self::assertSame('Ann', $graph->find(self::HOME . '#ann')?->get('name'));
+        self::assertNull($person->get('name'));
+    }
+
+    public function testThePageIsValidatedWithWhatTheNestedCopyAdded(): void
+    {
+        config(['structured-data.validation' => 'throw']);
+        app()->forgetScopedInstances();
+        $event = Schema::event()->id(self::HOME . '#event')->set('name', 'Show')->set('startDate', '2026-12-28');
+        $page = Facade::add(
+            $event,
+            Schema::webPage()->set('mainEntity', [
+                '@type' => 'Event',
+                '@id' => self::HOME . '#event',
+                'location' => ['@type' => 'Place', 'address' => 'Main Street 1'],
+            ]),
+        );
+
+        self::assertStringContainsString('Main Street 1', $page->toScript());
+    }
 }

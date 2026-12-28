@@ -18,9 +18,9 @@ use Stringable;
  * With a recipe, what it says about the page is read when the tags are rendered; nothing it does not say is made up.
  * A value set here wins over the recipe, which wins over the default*() values. Between two calls here the last one
  * wins, so set what is for one network, with og() or twitter(), after the general value. A setter called again replaces
- * the value, and null or '' goes back to the recipe; image(), video(), audio(), alternate(), author(), tag() and link()
- * add to a list and ignore empty values, and what image(), video(), author() and tag() are given replaces the list of
- * the recipe. Everything is escaped when rendered.
+ * the value, and null or '' goes back to the recipe; image(), video(), audio(), alternate(), author(), articleTag() and
+ * link() add to a list and ignore empty values, and what image(), video(), author() and articleTag() are given replaces
+ * the list of the recipe. Everything is escaped when rendered.
  *
  * @phpstan-import-type Media from Derived
  *
@@ -102,7 +102,41 @@ final class Meta implements Stringable
     /**
      * @param Recipe<covariant \ElePHPant\StructuredData\Node>|null $recipe what the page is about
      */
-    public function __construct(private readonly ?Recipe $recipe = null) {}
+    public function __construct(private ?Recipe $recipe = null) {}
+
+    /**
+     * The recipe of a page whose tags were started without it; what was set by hand stays.
+     *
+     * @internal
+     *
+     * @param Recipe<covariant \ElePHPant\StructuredData\Node> $recipe
+     */
+    public function about(Recipe $recipe): self
+    {
+        $this->recipe = $recipe;
+
+        return $this;
+    }
+
+    /**
+     * What a whole site says and no recipe does; a call of the method with the same name wins.
+     *
+     * @internal
+     */
+    public function configure(?string $siteName, ?string $locale, ?string $titleFormat): self
+    {
+        if ($titleFormat !== null && $titleFormat !== '') {
+            // Refuses a format without "{title}".
+            $this->titleFormat($titleFormat);
+            unset($this->values['titleFormat']);
+        }
+
+        $this->defaults['siteName'] = self::string($siteName);
+        $this->defaults['locale'] = $locale === null || $locale === '' ? null : self::localeCode($locale);
+        $this->defaults['titleFormat'] = self::string($titleFormat);
+
+        return $this;
+    }
 
     public function title(string|Stringable|null $title): self
     {
@@ -638,14 +672,15 @@ final class Meta implements Stringable
         $canonical = $this->values['canonical'] ?? $url;
         $type = $this->values['type'] ?? $derived->type;
         $images = $this->images ?: $derived->images ?: $this->defaultImages;
-        $locale = $this->values['locale'] ?? null;
+        $locale = $this->values['locale'] ?? $this->defaults['locale'] ?? null;
         $isArticle = $type === 'article';
         // The author tag is of any page; article:author only of an article.
         $authors = $this->authors ?: $derived->authors;
         $tags = [];
 
         if ($this->withTitle && $title !== null) {
-            $format = $this->values['titleFormat'] ?? null;
+            // Null set by hand, as withoutTitleFormat() does, turns the configured one off.
+            $format = array_key_exists('titleFormat', $this->values) ? $this->values['titleFormat'] : $this->defaults['titleFormat'] ?? null;
             $tags[] = [
                 'tag' => 'title',
                 'key' => 'title',
@@ -674,7 +709,7 @@ final class Meta implements Stringable
         self::push($tags, 'property', 'og:url', $url);
         self::pushMedia($tags, 'og:image', $images);
         self::push($tags, 'property', 'og:description', $description);
-        self::push($tags, 'property', 'og:site_name', $this->values['siteName'] ?? null);
+        self::push($tags, 'property', 'og:site_name', $this->values['siteName'] ?? $this->defaults['siteName'] ?? null);
         self::push($tags, 'property', 'og:locale', $locale);
 
         foreach ($this->localeAlternates ?: ($locale === null ? [] : $this->alternateLocales($locale)) as $alternate) {

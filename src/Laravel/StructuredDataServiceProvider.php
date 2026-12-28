@@ -5,15 +5,18 @@ declare(strict_types=1);
 namespace ElePHPant\StructuredData\Laravel;
 
 use ElePHPant\StructuredData\Laravel\Commands\ValidateCommand;
+use ElePHPant\StructuredData\Meta\Meta;
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Foundation\Vite;
+use Illuminate\Http\Request;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\View\Compilers\BladeCompiler;
 use Psr\Log\LoggerInterface;
 
 /**
- * Registered by package discovery: the page graph, the @structuredData directive, the config and the command.
+ * Registered by package discovery: the page graph, the @structuredData and
+ * @metaTags directives, the config and the command.
  */
 final class StructuredDataServiceProvider extends ServiceProvider
 {
@@ -47,6 +50,7 @@ final class StructuredDataServiceProvider extends ServiceProvider
                 },
                 logger: static fn(): LoggerInterface => $app->make(LoggerInterface::class),
                 nonce: static fn(): ?string => $app->make(Vite::class)->cspNonce(),
+                defaults: static fn(): Meta => ConfiguredMeta::make($config, static fn(): Request => $app->make(Request::class)),
             );
         });
     }
@@ -58,6 +62,10 @@ final class StructuredDataServiceProvider extends ServiceProvider
                 '<?php echo app(\%s::class)->toScript(%s); ?>',
                 PageGraph::class,
                 $expression,
+            ));
+            $blade->directive('metaTags', static fn(): string => sprintf(
+                '<?php echo app(\%s::class)->meta()->toHtml(); ?>',
+                PageGraph::class,
             ));
         });
 

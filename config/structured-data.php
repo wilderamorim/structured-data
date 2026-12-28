@@ -32,4 +32,37 @@ return [
      */
     'validation' => env('STRUCTURED_DATA_VALIDATION'),
 
+    /*
+     * The head tags of every page, for StructuredData::meta() and @metaTags; nothing is printed without that directive
+     * or a call to meta(). The empty values are ignored, and what a page or its recipe says wins.
+     */
+    'meta' => [
+        'site_name' => null,
+        // The language of the pages, such as "en_US".
+        'locale' => null,
+        // How the title element is written, such as "{title} | Acme".
+        'title_format' => null,
+        'description' => null,
+        // An address, or ['url' => ..., 'width' => ..., 'height' => ..., 'alt' => ...]; a path gets "app.url".
+        'image' => null,
+        // X accounts, such as "@acme".
+        'twitter' => [
+            'site' => null,
+            'creator' => null,
+        ],
+        // Ownership tokens. Another key is used as the name of the meta tag.
+        'verification' => [
+            'google' => null,
+            'bing' => null,
+            'yandex' => null,
+            'pinterest' => null,
+            'facebook' => null,
+        ],
+        // The current address as canonical and og:url, without its query, except the parameters kept.
+        'canonical' => [
+            'current_url' => false,
+            'keep_query' => ['page'],
+        ],
+    ],
+
 ];

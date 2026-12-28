@@ -15,6 +15,30 @@ final class StructuredData
     /**
      * @param array<array-key, mixed>|object|null $data see Recipe::from()
      */
+    public static function article(array|object|null $data = null): Recipes\Article
+    {
+        return Recipes\Article::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function blogPost(array|object|null $data = null): Recipes\BlogPost
+    {
+        return Recipes\BlogPost::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function newsArticle(array|object|null $data = null): Recipes\NewsArticle
+    {
+        return Recipes\NewsArticle::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
     public static function breadcrumb(array|object|null $data = null): Recipes\Breadcrumb
     {
         return Recipes\Breadcrumb::from($data);

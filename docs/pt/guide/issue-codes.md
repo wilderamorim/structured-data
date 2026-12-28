@@ -51,6 +51,20 @@ Um caminho com barras, como `review|aggregateRating|offers`, lista as alternativ
 | `notice` | Observação | Algo sobre o formato, como onde o Google mostra. | Nada. |
 | `supporting_node` | Observação | As recomendações de um nó para o qual outros apontam ficaram de fora. | Nada. Valide esse nó sozinho para vê-las. |
 
+## Tags do head
+
+Estes vêm de `meta()->validate()`, nas [meta tags](./meta-tags#confira). Ele também usa `invalid_url` e
+`missing_recommended`, das tabelas acima.
+
+| Código | Nível | O que é | Como resolver |
+|---|---|---|---|
+| `missing_image_alt` | Aviso | Uma imagem não tem texto alternativo. | Diga o que ela mostra: `image(url, alt: '...')`, ou `caption` no `ImageObject` da receita. |
+| `invalid_hreflang` | Erro | O código de idioma não existe no formato que o Google lê. | Escreva `pt`, `pt-BR` ou `x-default`. O país de `en-UK` é `GB`. |
+| `duplicate_hreflang` | Erro | Um idioma tem dois endereços. | Deixe um. |
+| `missing_self_hreflang` | Aviso | A lista de idiomas não tem esta página. | Inclua: cada versão lista também a si mesma. |
+| `invalid_locale` | Aviso | `og:locale` não é um idioma e um país. | Escreva `pt_BR`. |
+| `type_mismatch` | Aviso | Há tags `article:*` ou `profile:*` numa página de outro tipo. | Mude o `type()`, ou remova as tags. |
+
 ## Leitura de páginas e arquivos
 
 | Código | Nível | O que é | Como resolver |

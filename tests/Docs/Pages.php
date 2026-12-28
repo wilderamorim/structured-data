@@ -16,8 +16,8 @@ final class Pages
 {
     public const ROOT = __DIR__ . '/../..';
 
-    /** Pages with the words "laravel" or "inertia" in their name need an application to run. */
-    private const LARAVEL = '~(laravel|inertia)[^/]*$~';
+    /** Pages with the words "laravel", "inertia" or "frontend" in their name need an application to run. */
+    private const LARAVEL = '~(laravel|inertia|frontend)[^/]*$~';
 
     /**
      * @return array<string, array{string}>

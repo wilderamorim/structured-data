@@ -27,8 +27,16 @@ features:
     details: Every type, property and enumeration of version 30.1, with autocomplete in your editor.
     link: /guide/any-type
     linkText: Use any type
+  - title: The rest of the head
+    details: Title, description, canonical, Open Graph and Twitter tags from the same data, when you ask for them.
+    link: /guide/meta-tags
+    linkText: Meta tags guide
+  - title: For Vue, React and APIs
+    details: Tested examples for Inertia with server-side rendering, and for Next.js and Nuxt with a Laravel API.
+    link: /guide/getting-started#which-path-is-yours
+    linkText: Find your path
   - title: At home in Laravel
-    details: A facade, a Blade directive and a command that validates any page. Plain PHP works just as well.
+    details: A facade, two Blade directives and a command that validates any page. Plain PHP works just as well.
     link: /guide/laravel
     linkText: Laravel guide
 ---
@@ -80,6 +88,23 @@ echo $product->validate();
 ```
 
 The package never makes up what is missing. You decide what the page can say.
+
+The tags of the `<head>` come from the same place:
+
+```php
+echo $product->meta()->title('Runner One, blue')->siteName('Example Store');
+```
+
+```html
+<title>Runner One, blue</title>
+<meta property="og:title" content="Runner One, blue">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://example.com/images/runner-one.jpg">
+<meta property="og:site_name" content="Example Store">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Runner One, blue">
+<meta name="twitter:image" content="https://example.com/images/runner-one.jpg">
+```
 
 Structured data does not change the position of a page, and Google decides when to show a rich result. The
 [recipe pages](/guide/choosing-a-recipe) say what it does with each type.

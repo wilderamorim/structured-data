@@ -25,20 +25,22 @@ php -S localhost:8000 -t examples
 | `toScript($nonce)` | The same, with a [nonce](./security#content-security-policy). |
 | `toJson()` | Only the JSON, for a file or an API. |
 | `toArray()` | A PHP array, without `@context`. |
+| `meta()` | The [tags of the `<head>`](./meta-tags): title, description, canonical, Open Graph and Twitter. Print it with `echo`. |
 
 Do not build the `<script>` element yourself with `json_encode()`. With its default options, a text with `<!--` and
 `<script` in it can break the page. [Security](./security) explains it.
 
 ## With a template engine
 
-Twig, Latte and Blade escape what they print, and that would turn the element into visible text. Tell the engine that
-this value is safe HTML:
+Twig, Latte and Blade escape what they print, and that would turn the elements into visible text. Tell the engine that
+these values are safe HTML:
 
 ```twig
+{{ page.meta|raw }}
 {{ page|raw }}
 ```
 
-It is safe because the package has already escaped the data for that place.
+It is safe because the package has already escaped the data for each place.
 
 ## Organization in every page
 

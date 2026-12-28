@@ -10,6 +10,19 @@ You need PHP 8.3 or newer. Laravel 12 and 13 are supported and optional.
 composer require elephpant/structured-data
 ```
 
+## Which path is yours?
+
+The package runs in PHP, on the server. What changes is how the result gets to the page:
+
+| Your site | What to use | Guide |
+|---|---|---|
+| Laravel with Blade or Livewire | `@structuredData` and `@metaTags` in the layout | [Laravel](./laravel) |
+| Laravel with Inertia, in Vue or React | The same directives in the root view, or props and the `Head` component | [Inertia](./inertia-livewire#inertia) |
+| Next.js, Nuxt or another front end that reads a Laravel API | The API sends the data, the front end prints it | [Separate front end](./separate-frontend) |
+| PHP without a framework, or with another one | `echo` | The page below, then [Plain PHP](./plain-php) |
+
+The recipes are the same in all of them, so the first page is a good start for everyone.
+
 ## Your first page
 
 Create a file named `index.php` in the folder where you ran Composer, next to `vendor`:
@@ -81,8 +94,8 @@ page. The examples here show the same data with line breaks.
 
 The element can be anywhere in the HTML of the page. Inside `<head>`, as above, is the usual place.
 
-- [Laravel](./laravel): there is a Blade directive, and you do not write the `require` line.
-- [Plain PHP](./plain-php): a page with data from a database, template engines and the ways to print.
+The same recipe also writes the title, the description and the tags that social networks read. Put `<?= $page->meta() ?>`
+in the place of the `<title>` line. [Meta tags](./meta-tags) explains it.
 
 ## Check it
 
@@ -114,4 +127,5 @@ is the only tool that says how Google itself reads the page.
 
 - [Choosing a recipe](./choosing-a-recipe) lists all of them.
 - [How recipes work](./recipes) shows how to fill one in from an array or a model.
+- [Meta tags](./meta-tags) writes the rest of the `<head>` from the same data.
 - [Any schema.org type](./any-type) is for what no recipe covers.

@@ -79,11 +79,11 @@ final class PartsTest extends TestCase
     {
         $code = '';
 
-        foreach (glob(self::ROOT . '/src/Validation/*.php') ?: [] as $file) {
+        foreach (glob(self::ROOT . '/src/{Validation,Meta}/*.php', GLOB_BRACE) ?: [] as $file) {
             $code .= (string) file_get_contents($file);
         }
 
-        preg_match_all("~(?:new Issue|add)\\((?:Level::\\w+|\\$\\w+), '([a-z_]+[a-z])'~", $code, $found);
+        preg_match_all("~(?:new Issue|add)\\(\\s*(?:Level::\\w+|\\$\\w+),\\s*'([a-z_]+[a-z])'~", $code, $found);
         // Built from "missing_" and the kind of the rule.
         $codes = array_unique([...$found[1], 'missing_required', 'missing_recommended']);
         sort($codes);

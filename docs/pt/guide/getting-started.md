@@ -10,6 +10,19 @@ Você precisa do PHP 8.3 ou mais novo. Laravel 12 e 13 funcionam e são opcionai
 composer require elephpant/structured-data
 ```
 
+## Qual é o seu caminho?
+
+O pacote roda em PHP, no servidor. O que muda é como o resultado chega à página:
+
+| O seu site | O que usar | Guia |
+|---|---|---|
+| Laravel com Blade ou Livewire | `@structuredData` e `@metaTags` no layout | [Laravel](./laravel) |
+| Laravel com Inertia, em Vue ou React | As mesmas diretivas na view raiz, ou props e o componente `Head` | [Inertia](./inertia-livewire#inertia) |
+| Next.js, Nuxt ou outro front-end que lê uma API em Laravel | A API envia os dados e o front-end imprime | [Front-end separado](./separate-frontend) |
+| PHP sem framework, ou com outro | `echo` | A página abaixo e depois [PHP puro](./plain-php) |
+
+As receitas são as mesmas em todos, então a primeira página é um bom começo para qualquer um.
+
 ## A primeira página
 
 Crie um arquivo chamado `index.php` na pasta em que você rodou o Composer, ao lado de `vendor`:
@@ -81,8 +94,8 @@ página. Os exemplos daqui mostram os mesmos dados com quebras de linha.
 
 O elemento pode ficar em qualquer lugar do HTML da página. Dentro do `<head>`, como acima, é o mais comum.
 
-- [Laravel](./laravel): existe uma diretiva Blade, e você não escreve a linha do `require`.
-- [PHP puro](./plain-php): uma página com dados de um banco, motores de templates e os jeitos de imprimir.
+A mesma receita também escreve o título, a descrição e as tags que as redes sociais leem. Coloque `<?= $page->meta() ?>` no
+lugar da linha do `<title>`. [Meta tags](./meta-tags) explica.
 
 ## Confira
 
@@ -114,4 +127,5 @@ do Google. É a única ferramenta que diz como o próprio Google lê a página.
 
 - [Qual receita usar](./choosing-a-recipe) lista todas.
 - [Como as receitas funcionam](./recipes) mostra como preencher a partir de um array ou de um model.
+- [Meta tags](./meta-tags) escreve o resto do `<head>` com os mesmos dados.
 - [Qualquer tipo do schema.org](./any-type) é para o que nenhuma receita cobre.

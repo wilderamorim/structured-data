@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { defineConfig, type DefaultTheme } from 'vitepress'
+import { writeMarkdown, type Edition, type Frontmatter } from './llms.mts'
 
 const repository = 'https://github.com/wilderamorim/structured-data'
 
@@ -20,6 +21,7 @@ const guide: Group[] = [
     pt: 'Usando o pacote',
     items: [
       ['recipes', 'How recipes work', 'Como as receitas funcionam'],
+      ['meta-tags', 'Meta tags', 'Meta tags'],
       ['any-type', 'Any schema.org type', 'Qualquer tipo do schema.org'],
       ['graph', 'Graphs and @id', 'Grafos e @id'],
       ['validation', 'Validation', 'Validação'],
@@ -32,7 +34,9 @@ const guide: Group[] = [
     items: [
       ['laravel', 'Laravel', 'Laravel'],
       ['inertia-livewire', 'Inertia and Livewire', 'Inertia e Livewire'],
+      ['separate-frontend', 'Separate front end', 'Front-end separado'],
       ['plain-php', 'Plain PHP', 'PHP puro'],
+      ['ai-assistants', 'Use with AI assistants', 'Usar com assistentes de IA'],
     ],
   },
   {
@@ -160,6 +164,45 @@ const structuredData: Record<string, string> = JSON.parse(
   readFileSync(new URL('../parts/site.json', import.meta.url), 'utf8'),
 )
 
+// What the Markdown copies need from the frontmatter, collected while the pages are built.
+const frontmatter = new Map<string, Frontmatter>()
+
+function edition(language: 'en' | 'pt'): Edition {
+  const folder = language === 'en' ? '' : 'pt/'
+  const sections = ([['guide', guide], ['recipes', recipes]] as const).flatMap(([section, groups]) =>
+    groups.map((group) => ({
+      text: section === 'guide' ? group[language] : `${language === 'en' ? 'Recipes' : 'Receitas'}: ${group[language]}`,
+      pages: group.items.map(([slug]) => `${folder}${section}/${slug}.md`),
+    })),
+  )
+
+  return language === 'en'
+    ? {
+        folder,
+        sections,
+        title: 'Structured Data',
+        summary:
+          'PHP package (elephpant/structured-data) that writes schema.org structured data as JSON-LD and the meta tags of a page, for Laravel or plain PHP, and checks them against the rules of Google.',
+        notes: [
+          'Requires PHP 8.3. Laravel 12 and 13 are supported and optional. Install with `composer require elephpant/structured-data`.',
+          'Use only values the page has: never make up ratings, prices or dates to silence a warning. Structured data does not improve the position of a page.',
+        ],
+        other: { heading: 'Optional', text: 'This documentation in Portuguese', path: 'pt/llms.txt' },
+      }
+    : {
+        folder,
+        sections,
+        title: 'Structured Data',
+        summary:
+          'Pacote PHP (elephpant/structured-data) que escreve dados estruturados do schema.org em JSON-LD e as meta tags da página, no Laravel ou em PHP puro, e confere com as regras do Google.',
+        notes: [
+          'Precisa do PHP 8.3. Laravel 12 e 13 funcionam e são opcionais. Instale com `composer require elephpant/structured-data`.',
+          'Use só valores que a página tem: nunca invente notas, preços ou datas para calar um aviso. Dados estruturados não melhoram a posição da página.',
+        ],
+        other: { heading: 'Optional', text: 'Esta documentação em inglês', path: 'llms.txt' },
+      }
+}
+
 export default defineConfig({
   title: 'Structured Data',
   base: '/structured-data/',
@@ -170,6 +213,17 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/structured-data/logo.svg' }],
     ['meta', { name: 'theme-color', content: '#0f766e' }],
   ],
+  transformPageData: (pageData) => {
+    frontmatter.set(pageData.relativePath, pageData.frontmatter)
+  },
+  buildEnd: ({ srcDir, outDir, pages }) =>
+    writeMarkdown({
+      source: srcDir,
+      output: outDir,
+      site,
+      frontmatter: new Map(pages.map((page) => [page, frontmatter.get(page) ?? {}])),
+      editions: [edition('en'), edition('pt')],
+    }),
   transformHead: ({ pageData, siteData, title, description }) => {
     const page = pageData.relativePath
     const json = structuredData[page]
@@ -182,6 +236,7 @@ export default defineConfig({
 
     return [
       ['link', { rel: 'canonical', href: url }],
+      ['link', { rel: 'alternate', type: 'text/markdown', href: site + page }],
       ['meta', { property: 'og:type', content: 'website' }],
       ['meta', { property: 'og:site_name', content: siteData.title }],
       ['meta', { property: 'og:url', content: url }],
@@ -205,7 +260,7 @@ export default defineConfig({
     root: {
       label: 'English',
       lang: 'en-US',
-      description: 'schema.org structured data for PHP and Laravel, with recipes for common pages and validation.',
+      description: 'schema.org structured data and meta tags for PHP and Laravel, with recipes for common pages and validation.',
       themeConfig: {
         nav: [
           { text: 'Guide', link: '/guide/what-is-structured-data', activeMatch: '^/guide/' },
@@ -227,7 +282,7 @@ export default defineConfig({
       label: 'Português',
       lang: 'pt-BR',
       link: '/pt/',
-      description: 'Dados estruturados do schema.org para PHP e Laravel, com receitas para páginas comuns e validação.',
+      description: 'Dados estruturados do schema.org e meta tags para PHP e Laravel, com receitas para páginas comuns e validação.',
       themeConfig: {
         nav: [
           { text: 'Guia', link: '/pt/guide/what-is-structured-data', activeMatch: '^/pt/guide/' },

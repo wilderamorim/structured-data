@@ -27,6 +27,16 @@ whole block. You do not need to escape anything before passing it, and should no
 The text itself is not changed or cleaned. HTML in a description is kept, because some properties accept it. If a
 program of yours reads the data back and prints it, escape it there.
 
+## Meta tags
+
+The [meta tags](./meta-tags#safe-output) are HTML, not JSON, so they are escaped in another way: `<`, `>`, `&` and quotes
+become entities in the title and in every attribute. You do not escape anything before here either. `toArray()` returns
+the values **without** escaping, for a front end that does it. [Separate front end](./separate-frontend#keep-it-safe) has
+the care to take there.
+
+`name()`, `property()` and `link()` refuse attribute names that could run code, such as `onload`. They do not check where
+an address goes: `validate()` reports the ones that are not `http` or `https`.
+
 ## Content Security Policy
 
 If your site sends a `Content-Security-Policy` header with a nonce, give the nonce to `toScript()`:

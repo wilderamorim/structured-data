@@ -27,6 +27,15 @@ seus dados.
 O texto em si não é alterado nem limpo. HTML numa descrição fica como está, porque algumas propriedades aceitam. Se um
 programa seu ler os dados de volta e imprimir, escape lá.
 
+## Meta tags
+
+As [meta tags](./meta-tags#saida-segura) são HTML, não JSON, então o escape é outro: `<`, `>`, `&` e aspas viram entidades no
+título e em todos os atributos. Aqui também você não escapa nada antes. `toArray()` devolve os valores **sem** escapar, para
+um front-end que faz isso. [Front-end separado](./separate-frontend#mantenha-seguro) mostra os cuidados.
+
+`name()`, `property()` e `link()` recusam nomes de atributo que poderiam executar código, como `onload`. Eles não conferem
+para onde um endereço vai: `validate()` aponta os que não são `http` ou `https`.
+
 ## Content Security Policy
 
 Se o seu site envia o cabeçalho `Content-Security-Policy` com um nonce, passe o nonce para `toScript()`:

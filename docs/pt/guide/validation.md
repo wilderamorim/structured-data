@@ -171,6 +171,9 @@ Ela recebe HTML, um texto JSON, um nó, um grafo ou uma receita, checada com o p
 JSON-LD falha. No Laravel, passe o conteúdo de
 uma resposta: `self::assertValidStructuredData($this->get('/shoes/runner-one')->getContent())`.
 
+As [meta tags](./meta-tags#nos-seus-testes) têm asserções próprias: `assertValidMeta()`, `assertMetaTag()` e
+`assertNoMetaTag()`.
+
 ## O que nenhum validador consegue dizer
 
 Que os dados combinam com o que a página mostra, que as avaliações são reais ou que o Google vai exibir o resultado.

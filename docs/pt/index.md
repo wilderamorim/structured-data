@@ -27,8 +27,16 @@ features:
     details: Todos os tipos, propriedades e enumerações da versão 30.1, com autocompletar no editor.
     link: /pt/guide/any-type
     linkText: Usar qualquer tipo
+  - title: O resto do head
+    details: Título, descrição, canonical, Open Graph e Twitter com os mesmos dados, quando você pede.
+    link: /pt/guide/meta-tags
+    linkText: Guia de meta tags
+  - title: Para Vue, React e APIs
+    details: Exemplos testados para Inertia com renderização no servidor, e para Next.js e Nuxt com uma API em Laravel.
+    link: /pt/guide/getting-started#qual-e-o-seu-caminho
+    linkText: Achar o seu caminho
   - title: Feito para o Laravel também
-    details: Uma facade, uma diretiva Blade e um comando que valida qualquer página. Em PHP puro funciona igual.
+    details: Uma facade, duas diretivas Blade e um comando que valida qualquer página. Em PHP puro funciona igual.
     link: /pt/guide/laravel
     linkText: Guia do Laravel
 ---
@@ -80,6 +88,23 @@ echo $product->validate();
 ```
 
 O pacote nunca inventa o que falta. Quem decide o que a página pode dizer é você.
+
+As tags do `<head>` saem do mesmo lugar:
+
+```php
+echo $product->meta()->title('Runner One, blue')->siteName('Example Store');
+```
+
+```html
+<title>Runner One, blue</title>
+<meta property="og:title" content="Runner One, blue">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://example.com/images/runner-one.jpg">
+<meta property="og:site_name" content="Example Store">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Runner One, blue">
+<meta name="twitter:image" content="https://example.com/images/runner-one.jpg">
+```
 
 Dados estruturados não mudam a posição de uma página, e é o Google que decide quando mostrar um resultado especial. As
 [páginas das receitas](/pt/guide/choosing-a-recipe) dizem o que ele faz com cada tipo.

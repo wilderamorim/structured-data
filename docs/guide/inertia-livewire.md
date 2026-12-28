@@ -1,19 +1,20 @@
 ---
-description: Where structured data goes in a site made with Inertia or Livewire.
+description: Where structured data and meta tags go in a site made with Inertia, in Vue or React, or with Livewire.
 ---
 
 # Inertia and Livewire
 
 ## Inertia
 
-The first response of an Inertia site is a complete HTML page, and that is the one search engines open. The directive
-works there. Put it in the root view:
+The first response of an Inertia site is a complete HTML page, and that is the one search engines and link previews open.
+The directives work there, with or without server-side rendering, in Vue and in React. Put them in the root view:
 
 ```blade
 <!-- resources/views/app.blade.php -->
 <head>
     @vite('resources/js/app.js')
     @inertiaHead
+    @metaTags
     @structuredData
 </head>
 ```
@@ -28,7 +29,10 @@ final class PostController
 {
     public function show(Post $post)
     {
-        StructuredData::add(StructuredData::blogPost($post));
+        $page = StructuredData::blogPost($post);
+
+        StructuredData::add($page);
+        StructuredData::meta($page);
 
         return Inertia::render('Posts/Show', ['post' => $post]);
     }
@@ -47,61 +51,99 @@ final class Post implements HasBlogPost
 $post = new Post();
 (new PostController())->show($post);
 PHPUnit\Framework\Assert::assertStringContainsString('My first marathon', StructuredData::toJson());
+PHPUnit\Framework\Assert::assertStringContainsString('<title>My first marathon</title>', (string) StructuredData::meta());
 app()->forgetScopedInstances();
 -->
 
-After that, a click on an Inertia link changes the page without a new HTML document, and the element of the first page
-stays. This does not affect search engines, which open each address on its own.
+After that, a click on an Inertia link changes the page without a new HTML document, and the tags of the first page stay.
+This does not affect search engines, which open each address on its own. The title of the browser tab does need to change,
+so keep `<Head :title="post.title" />` (Vue) or `<Head title={post.title} />` (React) in your pages.
 
-### Keep it up to date on every visit
+::: warning With server-side rendering, choose who writes the title
+Inertia and `@metaTags` would both write a `<title>` in the first response. Leave it to Inertia with
+`@metaTags(['withoutTitle' => true])`. Without server-side rendering there is nothing to change: Inertia replaces the
+title when it starts.
+:::
 
-If another tool reads the page after navigation, send the JSON as a prop and print it with the `Head` component. In this
-case leave `@structuredData` out of the root view, or the data appears twice.
+### Update on every visit
+
+If something reads the tags after a navigation, or you already use server-side rendering, send them as props and print them
+with the `Head` component. In this case take `@metaTags` and `@structuredData` out of the root view, or everything appears
+twice.
+
+::: warning This needs server-side rendering
+Without it, the tags exist only after the JavaScript runs. Google can read them like that, but most programs that make
+link previews cannot. The directives do not have this problem.
+:::
 
 ```php
 use ElePHPant\StructuredData\Laravel\Facades\StructuredData;
 use Inertia\Inertia;
 
-StructuredData::add(StructuredData::blogPost($post));
+$page = StructuredData::blogPost($post);
+
+StructuredData::add($page);
 
 return Inertia::render('Posts/Show', [
     'post' => $post,
+    'meta' => StructuredData::meta($page)->toArray(),
     'structuredData' => StructuredData::toJson(),
 ]);
 ```
 
 <!-- php
 PHPUnit\Framework\Assert::assertStringContainsString('My first marathon', $returned['structuredData']);
+PHPUnit\Framework\Assert::assertSame('My first marathon', $returned['meta'][0]['content']);
 app()->forgetScopedInstances();
 -->
 
+Create one component for the whole site:
+
 ::: code-group
 
-```vue [Vue]
+```vue [Vue: PageHead.vue]
 <script setup>
+import { computed } from 'vue'
 import { Head } from '@inertiajs/vue3'
 
-defineProps({ post: Object, structuredData: String })
+const props = defineProps({ meta: Array, structuredData: String })
+const title = computed(() => props.meta.find(({ tag }) => tag === 'title')?.content)
+const tags = computed(() => props.meta.filter(({ tag }) => tag !== 'title'))
 </script>
 
 <template>
-  <Head>
-    <component :is="'script'" type="application/ld+json" head-key="structured-data">{{ structuredData }}</component>
+  <Head :title="title">
+    <component
+      :is="tag"
+      v-for="{ tag, key, attributes } in tags"
+      :key="key"
+      :head-key="key"
+      v-bind="attributes"
+    />
+    <component :is="'script'" v-if="structuredData" type="application/ld+json" head-key="structured-data">{{ structuredData }}</component>
   </Head>
 </template>
 ```
 
-```jsx [React]
+```jsx [React: PageHead.jsx]
 import { Head } from '@inertiajs/react'
 
-export default function Show({ post, structuredData }) {
+export default function PageHead({ meta, structuredData }) {
+  const title = meta.find(({ tag }) => tag === 'title')?.content
+  const tags = meta.filter(({ tag }) => tag !== 'title')
+
   return (
-    <Head>
-      <script
-        type="application/ld+json"
-        head-key="structured-data"
-        dangerouslySetInnerHTML={{ __html: structuredData }}
-      />
+    <Head title={title}>
+      {tags.map(({ tag: Tag, key, attributes }) => (
+        <Tag key={key} head-key={key} {...attributes} />
+      ))}
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          head-key="structured-data"
+          dangerouslySetInnerHTML={{ __html: structuredData }}
+        />
+      )}
     </Head>
   )
 }
@@ -109,14 +151,57 @@ export default function Show({ post, structuredData }) {
 
 :::
 
-`toJson()` is already safe inside a script element, so this does not open the page to code in user text. Without
-server-side rendering, the element only exists after JavaScript runs. Google can read it like that, but the directive
-is the safer choice.
+And use it in the pages:
+
+::: code-group
+
+```vue [Vue]
+<script setup>
+import PageHead from '../../PageHead.vue'
+
+defineProps({ post: Object, meta: Array, structuredData: String })
+</script>
+
+<template>
+  <PageHead :meta="meta" :structured-data="structuredData" />
+  <h1>{{ post.title }}</h1>
+</template>
+```
+
+```jsx [React]
+import PageHead from '../../PageHead'
+
+export default function Show({ post, meta, structuredData }) {
+  return (
+    <>
+      <PageHead meta={meta} structuredData={structuredData} />
+      <h1>{post.title}</h1>
+    </>
+  )
+}
+```
+
+:::
+
+Three details of these components matter:
+
+- **The title goes in the `title` prop.** Inertia escapes that prop and the attributes, but writes the text inside a
+  `<title>` child as it is.
+- **The JSON goes in as the text it came.** `toJson()` is already safe inside a script element. Do not decode it and
+  encode it again in JavaScript: `JSON.stringify()` does not have that protection.
+- **`head-key` is the `key` of each tag.** That is how Inertia replaces a tag instead of adding another.
+
+If `createInertiaApp()` has a `title` callback that adds the name of the site, leave `title_format` empty in the
+configuration, or the name appears twice.
+
+These components, and the directives above, were run on 2026-12-28 with Laravel 13, server-side rendering, and Inertia 3.12
+and 2.3, in Vue 3.5 and React 19. The HTML was opened in Chromium, before and after a navigation, with quotes, `&` and
+`</script>` in the texts.
 
 ## Livewire
 
 A full page component is rendered before its layout, so data added in `mount()` is there when the layout prints
-`@structuredData`:
+`@metaTags` and `@structuredData`:
 
 ```php
 use ElePHPant\StructuredData\Laravel\Facades\StructuredData;
@@ -130,7 +215,10 @@ final class ShowPost extends Component
     {
         $this->post = $post;
 
-        StructuredData::add(StructuredData::blogPost($post));
+        $page = StructuredData::blogPost($post);
+
+        StructuredData::add($page);
+        StructuredData::meta($page);
     }
 
     public function render()
@@ -146,5 +234,16 @@ PHPUnit\Framework\Assert::assertStringContainsString('My first marathon', Struct
 -->
 
 Later requests of the component, such as a click on a button, send back only the component, not the layout. Data
-added during them does not reach the page. With `wire:navigate`, Livewire asks for the complete page of the next
-address, which brings its own structured data.
+added during them does not reach the page.
+
+With `wire:navigate`, Livewire asks for the complete page of the next address and replaces the meta tags. Script elements
+in the `<head>` are different: Livewire keeps the old ones, so the structured data of the first page stays next to the new
+one. Search engines do not navigate like that. If it matters to another tool, put `@structuredData` at the end of the
+`<body>`, which is replaced whole:
+
+```blade
+<body>
+    {{ $slot }}
+    @structuredData
+</body>
+```

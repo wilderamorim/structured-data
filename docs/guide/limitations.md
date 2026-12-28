@@ -6,7 +6,9 @@ description: What the package does not do and the cases where its result may sur
 
 ## Out of scope
 
-- Meta tags, Open Graph, Twitter Cards and sitemaps. Use another package for them. They do not conflict with this one.
+- Sitemaps, `robots.txt` and favicons. Use another package for them. They do not conflict with this one.
+- SEO fields saved in the database. The values come from your models; the package has no table.
+- Creating or measuring the image that social networks show.
 - Microdata and RDFa. The package writes and reads JSON-LD only.
 - Asking Google. The validator applies the documented rules. It does not know if a page was indexed or will have a rich
   result. The [Rich Results Test](https://search.google.com/test/rich-results) is the reference.

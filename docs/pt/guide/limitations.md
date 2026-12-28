@@ -6,7 +6,9 @@ description: O que o pacote não faz e os casos em que o resultado pode surpreen
 
 ## Fora do escopo
 
-- Meta tags, Open Graph, Twitter Cards e sitemaps. Use outro pacote para isso. Eles não conflitam com este.
+- Sitemap, `robots.txt` e favicon. Use outro pacote para isso. Eles não conflitam com este.
+- Campos de SEO salvos no banco. Os valores vêm dos seus models; o pacote não tem tabela.
+- Criar ou medir a imagem que as redes sociais mostram.
 - Microdata e RDFa. O pacote escreve e lê só JSON-LD.
 - Consultar o Google. O validador aplica as regras documentadas. Ele não sabe se a página foi indexada nem se vai ter
   resultado especial. A referência é o [Teste de pesquisa aprimorada](https://search.google.com/test/rich-results).

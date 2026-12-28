@@ -19,6 +19,13 @@ final class ValidationTest extends MetaTestCase
         self::assertSame($meta, $meta->assertValid());
     }
 
+    public function testATagWithANumberAsItsNameCanBeChecked(): void
+    {
+        $meta = StructuredData::meta()->name('0', 'x')->property('12', 'y');
+
+        self::assertTrue($meta->validate()->passes());
+    }
+
     public function testMissingValuesAreWarnings(): void
     {
         $report = StructuredData::meta()->validate();

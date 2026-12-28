@@ -80,6 +80,15 @@ final class MetaTagsTest extends TestCase
         self::assertStringNotContainsString('yandex', $html);
     }
 
+    public function testAVerificationListWritesNoTagNamedByNumber(): void
+    {
+        $this->meta(['verification' => ['loose-token', 'google' => 'g-token']]);
+        $html = Blade::render('@metaTags');
+
+        self::assertStringContainsString('<meta name="google-site-verification" content="g-token">', $html);
+        self::assertStringNotContainsString('loose-token', $html);
+    }
+
     public function testThePageWinsOverTheConfig(): void
     {
         $this->meta(['site_name' => 'Acme', 'title_format' => '{title} | Acme', 'description' => 'Default.']);

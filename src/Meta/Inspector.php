@@ -105,6 +105,9 @@ final class Inspector
 
         foreach (['article', 'profile'] as $type) {
             foreach (array_keys($present) as $name) {
+                // PHP turns a numeric name into an integer key.
+                $name = (string) $name;
+
                 if (str_starts_with($name, $type . ':') && ($present['og:type'] ?? null) !== $type) {
                     $issues[] = new Issue(Level::Warning, 'type_mismatch', $name, sprintf(
                         '%s:* properties belong to a page of type "%s".',

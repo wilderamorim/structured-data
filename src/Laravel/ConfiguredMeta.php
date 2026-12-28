@@ -45,8 +45,13 @@ final class ConfiguredMeta
         self::image($meta, $config);
 
         foreach (self::list($config->get('structured-data.meta.verification')) as $service => $tokens) {
+            // A list has no names to write the tags with.
+            if (is_int($service)) {
+                continue;
+            }
+
             $tokens = array_filter(array_map(self::text(...), is_array($tokens) ? $tokens : [$tokens]));
-            $meta->name(self::VERIFICATION[$service] ?? (string) $service, $tokens);
+            $meta->name(self::VERIFICATION[$service] ?? $service, $tokens);
         }
 
         if (filter_var($config->get('structured-data.meta.canonical.current_url'), FILTER_VALIDATE_BOOL)) {

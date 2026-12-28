@@ -13,7 +13,7 @@ final readonly class RuleSet
 {
     public const KEYS = [
         'required', 'requiredExceptLast', 'recommended', 'oneOf', 'recommendedOneOf', 'minItems', 'conditional', 'nested', 'dates', 'urls',
-        'patterns',
+        'patterns', 'forbidden', 'greaterThan',
         'allowText',
     ];
 
@@ -30,6 +30,8 @@ final readonly class RuleSet
      * @param list<string> $dates
      * @param list<string> $urls
      * @param array<string, string> $patterns
+     * @param list<string> $forbidden
+     * @param array<string, int|float> $greaterThan
      */
     private function __construct(
         public array $types,
@@ -45,6 +47,8 @@ final readonly class RuleSet
         public array $urls,
         public bool $allowText,
         public array $patterns,
+        public array $forbidden,
+        public array $greaterThan,
     ) {}
 
     /**
@@ -78,6 +82,16 @@ final readonly class RuleSet
             }
 
             $patterns[$path] = $pattern;
+        }
+
+        $greaterThan = [];
+
+        foreach (self::map($definition, 'greaterThan') as $path => $limit) {
+            if (! is_int($limit) && ! is_float($limit)) {
+                throw new InvalidArgumentException('"greaterThan" maps a path to a number');
+            }
+
+            $greaterThan[$path] = $limit;
         }
 
         $conditional = [];
@@ -120,6 +134,8 @@ final readonly class RuleSet
             urls: self::strings($definition['urls'] ?? [], 'urls'),
             allowText: (bool) ($definition['allowText'] ?? false),
             patterns: $patterns,
+            forbidden: self::strings($definition['forbidden'] ?? [], 'forbidden'),
+            greaterThan: $greaterThan,
         );
     }
 

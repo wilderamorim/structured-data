@@ -12,7 +12,7 @@ use InvalidArgumentException;
 final readonly class Condition
 {
     /**
-     * @param 'present'|'equals'|'type'|'greaterThan' $operator
+     * @param 'present'|'equals'|'only'|'type'|'greaterThan' $operator
      * @param list<mixed> $expected
      */
     private function __construct(
@@ -32,9 +32,9 @@ final readonly class Condition
 
         if (
             ! is_string($path) || $path === '' || count($rest) !== 1
-            || ! in_array($operator, ['present', 'equals', 'type', 'greaterThan'], true)
+            || ! in_array($operator, ['present', 'equals', 'only', 'type', 'greaterThan'], true)
         ) {
-            throw new InvalidArgumentException('a condition needs "path" and one of "present", "equals", "type" or "greaterThan"');
+            throw new InvalidArgumentException('a condition needs "path" and one of "present", "equals", "only", "type" or "greaterThan"');
         }
 
         $expected = $rest[$operator];
@@ -71,6 +71,11 @@ final readonly class Condition
 
         if ($this->operator === 'present') {
             return ($values !== []) === $this->expected[0];
+        }
+
+        if ($this->operator === 'only') {
+            return $values !== []
+                && array_filter($values, fn(mixed $value): bool => ! in_array($value, $this->expected, true)) === [];
         }
 
         foreach ($values as $value) {

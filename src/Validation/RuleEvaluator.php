@@ -225,6 +225,25 @@ final class RuleEvaluator
             }
         }
 
+        foreach ($rules->forbidden as $path) {
+            foreach ($this->values($node, $path, $prefix) as [$found]) {
+                $this->add(Level::Error, 'not_allowed', $found, sprintf('"%s" must not be used here.', $found));
+            }
+        }
+
+        foreach ($rules->greaterThan as $path => $limit) {
+            foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
+                if (! is_numeric($value) || $value <= $limit) {
+                    $this->add(Level::Error, 'invalid_value', $found, sprintf(
+                        '"%s" has to be a number greater than %s: "%s".',
+                        $found,
+                        $limit,
+                        is_scalar($value) ? (string) $value : get_debug_type($value),
+                    ));
+                }
+            }
+        }
+
         foreach ($rules->dates as $path) {
             foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
                 if (! Format::isDate($value)) {

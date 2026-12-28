@@ -77,6 +77,8 @@ These keys work at the top of a file, inside `then` and inside `nested`.
 | `dates` | list of paths | error unless the value is a full ISO 8601 date or date-time |
 | `urls` | list of paths | error for a text value that is not an absolute URL |
 | `patterns` | path => regular expression | error for a value that is not text matching it |
+| `forbidden` | list of paths | error for each one that is there |
+| `greaterThan` | path => number | error for a value that is not a number above it |
 | `conditional` | list of `['if' => condition, 'then' => rules]` | the rules apply when the condition holds |
 | `nested` | path => rules, or a list of rules | applies to each value of the path, only when it is there |
 | `allowText` | `true`, only inside `nested` | plain text is accepted instead of a node |
@@ -120,6 +122,7 @@ path starts at the nested node.
 |---|---|
 | `'present' => true` / `false` | the path has a value / has none |
 | `'equals' => 'x'` or `['x', 'y']` | a value is identical to one of these |
+| `'only' => ['x', 'y']` | there are values and all are among these (`@type` only `VideoGame`) |
 | `'type' => 'Course'` or a list | a value is a node of one of these types, or a subtype |
 | `'greaterThan' => 0` | a value is a number, or numeric text, above this one |
 

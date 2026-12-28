@@ -9,6 +9,43 @@ use ElePHPant\StructuredData\Validation\Level;
 
 final class RuleTest extends ValidatorTestCase
 {
+    public function testForbiddenPropertiesAreErrors(): void
+    {
+        $report = self::check(
+            Schema::product()->set('name', 'Widget')->set('sku', 'W1')->set('mpn', ''),
+            ['widget' => ['types' => ['Product'], 'forbidden' => ['sku', 'mpn']]],
+        );
+
+        self::assertSame(['not_allowed sku'], self::summary($report->errors()));
+    }
+
+    public function testGreaterThanRejectsOtherValues(): void
+    {
+        $rules = ['widget' => ['types' => ['Offer'], 'greaterThan' => ['price' => 0]]];
+
+        foreach ([0, -1, '0.00', 'free'] as $price) {
+            self::assertSame(
+                ['invalid_value price'],
+                self::summary(self::check(Schema::offer()->set('price', $price), $rules)->errors()),
+            );
+        }
+
+        foreach ([0.01, '39.99', null] as $price) {
+            self::assertTrue(self::check(Schema::offer()->set('price', $price), $rules)->passes());
+        }
+    }
+
+    public function testOnlyConditionHoldsWhenNoOtherValueIsThere(): void
+    {
+        $rules = ['widget' => [
+            'types' => ['VideoGame'],
+            'conditional' => [['if' => ['path' => '@type', 'only' => ['VideoGame']], 'then' => ['required' => ['name']]]],
+        ]];
+
+        self::assertFalse(self::check(['@type' => 'VideoGame'], $rules)->passes());
+        self::assertTrue(self::check(['@type' => ['VideoGame', 'MobileApplication']], $rules)->passes());
+    }
+
     public function testMissingRequiredIsAnError(): void
     {
         $report = self::check(

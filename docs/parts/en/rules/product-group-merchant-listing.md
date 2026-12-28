@@ -88,6 +88,8 @@ Generated from the rules of the `product-group-merchant-listing` profile, which 
 | `hasCertification.name` | **Required** | Name | Text |
 | `hasCertification.certificationIdentification` | Recommended | Code of the certification | `DefinedTerm` or text |
 | `hasCertification.certificationRating` | Recommended | Grade given by the certification | `Rating` |
+| `hasCertification.certificationRating.bestRating` | **Required** when `name` is `eprel` and `certificationIdentification` is missing | Top of the rating scale, 5 when left out | Number or text |
+| `hasCertification.certificationRating.worstRating` | **Required** when `name` is `eprel` and `certificationIdentification` is missing | Bottom of the rating scale, 1 when left out | Number or text |
 | `hasCertification.issuedBy.name` | **Required** | Name | Text |
 | `hasCertification.certificationRating.ratingValue` | **Required** | The rating | Number or text |
 | `subjectOf.encoding` | **Required** | The 3D file | `MediaObject` |
@@ -125,8 +127,8 @@ Generated from the rules of the `product-group-merchant-listing` profile, which 
 | `hasMerchantReturnPolicy.applicableCountry` | **Required** | Countries where the policy is valid | Two-letter country code, such as `BR` |
 | `hasMerchantReturnPolicy.returnPolicyCategory` | **Required** | Whether returns are accepted and for how long | One of `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
 | `hasMerchantReturnPolicy.itemCondition` | Optional | New, used or refurbished | One of `DamagedCondition`, `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
-| `hasMerchantReturnPolicy.returnMethod` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | By mail, in the store or at a kiosk | One of `ReturnAtKiosk`, `ReturnByMail`, `ReturnInStore` |
-| `hasMerchantReturnPolicy.returnFees` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | Who pays for the return | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `hasMerchantReturnPolicy.returnMethod` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `merchantreturnfinitereturnwindow` or `MerchantReturnUnlimitedWindow` or `merchantreturnunlimitedwindow` | By mail, in the store or at a kiosk | One of `ReturnAtKiosk`, `ReturnByMail`, `ReturnInStore` |
+| `hasMerchantReturnPolicy.returnFees` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `merchantreturnfinitereturnwindow` or `MerchantReturnUnlimitedWindow` or `merchantreturnunlimitedwindow` | Who pays for the return | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
 | `hasMerchantReturnPolicy.refundType` | Optional | Refund, credit or exchange | One of `ExchangeRefund`, `FullRefund`, `StoreCreditRefund` |
 | `hasMerchantReturnPolicy.returnLabelSource` | Optional | Where the return label comes from | One of `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
 | `hasMerchantReturnPolicy.customerRemorseReturnFees` | Optional | Who pays when the customer changes their mind | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
@@ -134,20 +136,20 @@ Generated from the rules of the `product-group-merchant-listing` profile, which 
 | `hasMerchantReturnPolicy.itemDefectReturnFees` | Optional | Who pays when the product is defective | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
 | `hasMerchantReturnPolicy.itemDefectReturnLabelSource` | Optional | Where the label comes from in that case | One of `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
 | `hasMerchantReturnPolicy.returnPolicySeasonalOverride.returnPolicyCategory` | Optional | Whether returns are accepted and for how long | One of `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
-| `hasMerchantReturnPolicy.merchantReturnDays` | **Required** when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` | Days to return the product | Date, date with time or whole number |
-| `hasMerchantReturnPolicy.returnShippingFeesAmount` | **Required** when `returnFees` is `ReturnShippingFees`<br>**Not allowed** when `returnFees` is `FreeReturn` or `ReturnFeesCustomerResponsibility` | Shipping the customer pays | `MonetaryAmount` |
-| `hasMerchantReturnPolicy.customerRemorseReturnShippingFeesAmount` | **Required** when `customerRemorseReturnFees` is `ReturnShippingFees`<br>**Not allowed** when `customerRemorseReturnFees` is `FreeReturn` or `ReturnFeesCustomerResponsibility` | Shipping charged in that case | `MonetaryAmount` |
-| `hasMerchantReturnPolicy.itemDefectReturnShippingFeesAmount` | **Required** when `itemDefectReturnFees` is `ReturnShippingFees`<br>**Not allowed** when `itemDefectReturnFees` is `FreeReturn` or `ReturnFeesCustomerResponsibility` | Shipping charged in that case | `MonetaryAmount` |
+| `hasMerchantReturnPolicy.merchantReturnDays` | **Required** when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `merchantreturnfinitereturnwindow` | Days to return the product | Date, date with time or whole number |
+| `hasMerchantReturnPolicy.returnShippingFeesAmount` | **Required** when `returnFees` is `ReturnShippingFees` or `returnshippingfees`<br>**Not allowed** when `returnFees` is missing<br>**Not allowed** when `returnFees` is `FreeReturn` or `freereturn` or `ReturnFeesCustomerResponsibility` or `returnfeescustomerresponsibility` | Shipping the customer pays | `MonetaryAmount` |
+| `hasMerchantReturnPolicy.customerRemorseReturnShippingFeesAmount` | **Required** when `customerRemorseReturnFees` is `ReturnShippingFees` or `returnshippingfees`<br>**Not allowed** when `customerRemorseReturnFees` is missing<br>**Not allowed** when `customerRemorseReturnFees` is `FreeReturn` or `freereturn` or `ReturnFeesCustomerResponsibility` or `returnfeescustomerresponsibility` | Shipping charged in that case | `MonetaryAmount` |
+| `hasMerchantReturnPolicy.itemDefectReturnShippingFeesAmount` | **Required** when `itemDefectReturnFees` is `ReturnShippingFees` or `returnshippingfees`<br>**Not allowed** when `itemDefectReturnFees` is missing<br>**Not allowed** when `itemDefectReturnFees` is `FreeReturn` or `freereturn` or `ReturnFeesCustomerResponsibility` or `returnfeescustomerresponsibility` | Shipping charged in that case | `MonetaryAmount` |
 | `shippingDetails.deliveryTime` | **Required** when `hasShippingService` is missing | How long delivery takes | `ShippingDeliveryTime` |
 | `shippingDetails.shippingDestination` | **Required** when `hasShippingService` is missing | Where it is delivered | `DefinedRegion` |
 | `shippingDetails.shippingRate` | **Required** when `hasShippingService` is missing | Cost of shipping | `MonetaryAmount` or `ShippingRateSettings` |
 | `shippingDetails.deliveryTime.handlingTime` | Recommended | Time to prepare the parcel | `QuantitativeValue` or `ServicePeriod` |
 | `shippingDetails.deliveryTime.transitTime` | Recommended | Time on the way | `QuantitativeValue` or `ServicePeriod` |
-| `shippingDetails.deliveryTime.handlingTime.minValue` | **Required** | Lowest value | Number |
-| `shippingDetails.deliveryTime.handlingTime.maxValue` | **Required** | Highest value | Number |
+| `shippingDetails.deliveryTime.handlingTime.minValue` | **Required** | Lowest value | Whole number, zero or more |
+| `shippingDetails.deliveryTime.handlingTime.maxValue` | **Required** | Highest value | Whole number, zero or more |
 | `shippingDetails.deliveryTime.handlingTime.unitCode` | **Required** | Unit of the value | One of `DAY`, `d` |
-| `shippingDetails.deliveryTime.transitTime.minValue` | **Required** | Lowest value | Number |
-| `shippingDetails.deliveryTime.transitTime.maxValue` | **Required** | Highest value | Number |
+| `shippingDetails.deliveryTime.transitTime.minValue` | **Required** | Lowest value | Whole number, zero or more |
+| `shippingDetails.deliveryTime.transitTime.maxValue` | **Required** | Highest value | Whole number, zero or more |
 | `shippingDetails.deliveryTime.transitTime.unitCode` | **Required** | Unit of the value | One of `DAY`, `d` |
 | `shippingDetails.shippingDestination.addressCountry` | **Required** | Country | Two-letter country code, such as `BR` |
 | `shippingDetails.shippingDestination.postalCode` | **Not allowed** when `addressRegion` is given | Postal code | Text |
@@ -163,6 +165,7 @@ Generated from the rules of the `product-group-merchant-listing` profile, which 
 |---|---|---|---|
 | `price` | **Required** | Price | Number or text |
 | `priceCurrency` | **Required** | Currency of the price | Text |
+| `@type` | Optional | The schema.org type | Only `Offer` |
 
 :::
 

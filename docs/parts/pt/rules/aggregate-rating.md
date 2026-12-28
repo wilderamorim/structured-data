@@ -6,7 +6,7 @@ Gerado das regras do perfil `aggregate-rating`, que seguem [esta página do Goog
 |---|---|---|---|
 | `itemReviewed` | **Obrigatória** | O que foi avaliado | `Thing` |
 | `itemReviewed.name` | **Obrigatória** | Nome | Texto |
-| `itemReviewed.@type` | **Obrigatória** | O tipo do schema.org | Nome de um tipo do schema.org |
+| `itemReviewed.@type` | **Obrigatória** | O tipo do schema.org | Um destes: `Book`, `Course`, `CreativeWorkSeason`, `CreativeWorkSeries`, `Episode`, `Event`, `Game`, `HowTo`, `LocalBusiness`, `MediaObject`, `Movie`, `MusicPlaylist`, `MusicRecording`, `Organization`, `Product`, `Recipe`, `SoftwareApplication` |
 | `ratingValue` | **Obrigatória** | A nota | Número ou texto |
 | `bestRating` | Recomendada | Nota máxima da escala, 5 quando não informada | Número ou texto |
 | `worstRating` | Recomendada | Nota mínima da escala, 1 quando não informada | Número ou texto |

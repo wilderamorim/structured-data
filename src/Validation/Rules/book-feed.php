@@ -17,7 +17,7 @@ $offer = [
     'patterns' => ['category' => '~^(nologinrequired|free|subscription|rental|purchase)$~iD'],
     'numbers' => ['price'],
     'conditional' => [[
-        'if' => ['path' => 'category', 'equals' => ['purchase', 'rental']],
+        'if' => ['path' => 'category', 'equals' => ['purchase', 'rental', 'Purchase', 'Rental']],
         'then' => ['required' => ['price'], 'recommended' => ['priceCurrency']],
     ]],
     'nested' => ['eligibleRegion' => ['required' => ['name']]],

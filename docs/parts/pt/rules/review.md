@@ -6,7 +6,7 @@ Gerado das regras do perfil `review`, que seguem [esta página do Google](https:
 | `reviewRating` | **Obrigatória** | A nota dada | `Rating` |
 | `itemReviewed` | **Obrigatória** | O que foi avaliado | `Thing` |
 | `itemReviewed.name` | **Obrigatória** | Nome | Texto |
-| `itemReviewed.@type` | **Obrigatória** | O tipo do schema.org | Nome de um tipo do schema.org |
+| `itemReviewed.@type` | **Obrigatória** | O tipo do schema.org | Um destes: `Book`, `Course`, `CreativeWorkSeason`, `CreativeWorkSeries`, `Episode`, `Event`, `Game`, `HowTo`, `LocalBusiness`, `MediaObject`, `Movie`, `MusicPlaylist`, `MusicRecording`, `Organization`, `Product`, `Recipe`, `SoftwareApplication` |
 | `datePublished` | Recomendada | Quando foi publicado | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
 | `author.name` | Opcional | Nome | Menos de 100 caracteres |
 

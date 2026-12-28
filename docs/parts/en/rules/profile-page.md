@@ -5,6 +5,7 @@ Generated from the rules of the `profile-page` profile, which follow [this Googl
 | `mainEntity` | **Required** | The person or organization of the profile | `Thing` |
 | `dateCreated` | Recommended | When it was created | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
 | `dateModified` | Recommended | Last change | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `mainEntity.@type` | Optional | The schema.org type | One of `Person`, `Organization` |
 
 ::: details Inside `mainEntity`
 

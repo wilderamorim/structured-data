@@ -7,6 +7,7 @@ $days = [
     'oneOf' => [['value', 'maxValue']],
     'required' => ['unitCode'],
     'patterns' => ['unitCode' => '~^(DAY|d)$~D'],
+    'wholeNumbers' => ['value', 'minValue', 'maxValue'],
     'conditional' => [['if' => ['path' => 'value', 'present' => true], 'then' => ['forbidden' => ['minValue', 'maxValue']]]],
 ];
 
@@ -44,7 +45,12 @@ return [
                         'oneOf' => [['value', 'maxValue']],
                         'conditional' => [['if' => ['path' => 'value', 'present' => true], 'then' => ['forbidden' => ['maxValue']]]],
                     ],
-                    ['types' => ['ShippingRateSettings'], 'oneOf' => [['orderPercentage', 'weightPercentage']]],
+                    [
+                        'types' => ['ShippingRateSettings'],
+                        'oneOf' => [['orderPercentage', 'weightPercentage']],
+                        // Fractions: 0.1 is 10%.
+                        'between' => ['orderPercentage' => [0, 1], 'weightPercentage' => [0, 1]],
+                    ],
                 ],
                 'transitTime' => [
                     'recommended' => ['businessDays', 'duration'],

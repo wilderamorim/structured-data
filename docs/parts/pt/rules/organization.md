@@ -57,26 +57,26 @@ Texto simples também é aceito. Quando é um nó:
 |---|---|---|---|
 | `merchantReturnLink` | Opcional | Página com a política de devolução | URL absoluta |
 | `applicableCountry` | **Obrigatória** quando `merchantReturnLink` não é informada | Países em que a política vale | Código do país com duas letras, como `BR` |
-| `returnPolicyCountry` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | País para onde o produto volta | Código do país com duas letras, como `BR` |
+| `returnPolicyCountry` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` ou `MerchantReturnUnlimitedWindow` ou `merchantreturnunlimitedwindow` | País para onde o produto volta | Código do país com duas letras, como `BR` |
 | `returnPolicyCategory` | **Obrigatória** quando `merchantReturnLink` não é informada | Se aceita devolução e por quanto tempo | Um destes: `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
-| `itemCondition` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Novo, usado ou recondicionado | Um destes: `DamagedCondition`, `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
-| `returnMethod` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Pelo correio, na loja ou em quiosque | Um destes: `ReturnAtKiosk`, `ReturnByMail`, `ReturnInStore` |
-| `returnFees` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Quem paga a devolução | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
-| `refundType` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Reembolso, crédito ou troca | Um destes: `ExchangeRefund`, `FullRefund`, `StoreCreditRefund` |
-| `returnLabelSource` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | De onde vem a etiqueta de devolução | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
-| `customerRemorseReturnFees` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Quem paga quando o cliente se arrepende | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
-| `customerRemorseReturnLabelSource` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | De onde vem a etiqueta nesse caso | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
-| `itemDefectReturnFees` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Quem paga quando o produto tem defeito | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
-| `itemDefectReturnLabelSource` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | De onde vem a etiqueta nesse caso | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
+| `itemCondition` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` ou `MerchantReturnUnlimitedWindow` ou `merchantreturnunlimitedwindow` | Novo, usado ou recondicionado | Um destes: `DamagedCondition`, `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
+| `returnMethod` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` ou `MerchantReturnUnlimitedWindow` ou `merchantreturnunlimitedwindow` | Pelo correio, na loja ou em quiosque | Um destes: `ReturnAtKiosk`, `ReturnByMail`, `ReturnInStore` |
+| `returnFees` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` ou `MerchantReturnUnlimitedWindow` ou `merchantreturnunlimitedwindow` | Quem paga a devolução | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `refundType` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` ou `MerchantReturnUnlimitedWindow` ou `merchantreturnunlimitedwindow` | Reembolso, crédito ou troca | Um destes: `ExchangeRefund`, `FullRefund`, `StoreCreditRefund` |
+| `returnLabelSource` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` ou `MerchantReturnUnlimitedWindow` ou `merchantreturnunlimitedwindow` | De onde vem a etiqueta de devolução | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
+| `customerRemorseReturnFees` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` ou `MerchantReturnUnlimitedWindow` ou `merchantreturnunlimitedwindow` | Quem paga quando o cliente se arrepende | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `customerRemorseReturnLabelSource` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` ou `MerchantReturnUnlimitedWindow` ou `merchantreturnunlimitedwindow` | De onde vem a etiqueta nesse caso | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
+| `itemDefectReturnFees` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` ou `MerchantReturnUnlimitedWindow` ou `merchantreturnunlimitedwindow` | Quem paga quando o produto tem defeito | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `itemDefectReturnLabelSource` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` ou `MerchantReturnUnlimitedWindow` ou `merchantreturnunlimitedwindow` | De onde vem a etiqueta nesse caso | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
 | `returnPolicySeasonalOverride.returnPolicyCategory` | **Obrigatória** | Se aceita devolução e por quanto tempo | Um destes: `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
-| `merchantReturnDays` | **Obrigatória** quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` | Dias para devolver o produto | Data, data com hora ou número inteiro |
-| `restockingFee` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Taxa descontada do reembolso | `MonetaryAmount` ou número |
-| `returnShippingFeesAmount` | **Obrigatória** quando `returnFees` é `ReturnShippingFees`<br>**Não permitida** quando `returnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` | Frete que o cliente paga | `MonetaryAmount` |
-| `customerRemorseReturnShippingFeesAmount` | **Obrigatória** quando `customerRemorseReturnFees` é `ReturnShippingFees`<br>**Não permitida** quando `customerRemorseReturnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` | Frete cobrado nesse caso | `MonetaryAmount` |
-| `itemDefectReturnShippingFeesAmount` | **Obrigatória** quando `itemDefectReturnFees` é `ReturnShippingFees`<br>**Não permitida** quando `itemDefectReturnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` | Frete cobrado nesse caso | `MonetaryAmount` |
+| `merchantReturnDays` | **Obrigatória** quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` | Dias para devolver o produto | Data, data com hora ou número inteiro |
+| `restockingFee` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` ou `MerchantReturnUnlimitedWindow` ou `merchantreturnunlimitedwindow` | Taxa descontada do reembolso | `MonetaryAmount` ou número |
+| `returnShippingFeesAmount` | **Obrigatória** quando `returnFees` é `ReturnShippingFees` ou `returnshippingfees`<br>**Não permitida** quando `returnFees` não é informada<br>**Não permitida** quando `returnFees` é `FreeReturn` ou `freereturn` ou `ReturnFeesCustomerResponsibility` ou `returnfeescustomerresponsibility` | Frete que o cliente paga | `MonetaryAmount` |
+| `customerRemorseReturnShippingFeesAmount` | **Obrigatória** quando `customerRemorseReturnFees` é `ReturnShippingFees` ou `returnshippingfees`<br>**Não permitida** quando `customerRemorseReturnFees` não é informada<br>**Não permitida** quando `customerRemorseReturnFees` é `FreeReturn` ou `freereturn` ou `ReturnFeesCustomerResponsibility` ou `returnfeescustomerresponsibility` | Frete cobrado nesse caso | `MonetaryAmount` |
+| `itemDefectReturnShippingFeesAmount` | **Obrigatória** quando `itemDefectReturnFees` é `ReturnShippingFees` ou `returnshippingfees`<br>**Não permitida** quando `itemDefectReturnFees` não é informada<br>**Não permitida** quando `itemDefectReturnFees` é `FreeReturn` ou `freereturn` ou `ReturnFeesCustomerResponsibility` ou `returnfeescustomerresponsibility` | Frete cobrado nesse caso | `MonetaryAmount` |
 | `returnPolicySeasonalOverride.startDate` | Recomendada | Quando começa | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
 | `returnPolicySeasonalOverride.endDate` | Recomendada | Quando termina | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
-| `returnPolicySeasonalOverride.merchantReturnDays` | **Obrigatória** quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` | Dias para devolver o produto | Data, data com hora ou número inteiro |
+| `returnPolicySeasonalOverride.merchantReturnDays` | **Obrigatória** quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` | Dias para devolver o produto | Data, data com hora ou número inteiro |
 
 :::
 
@@ -100,9 +100,9 @@ Texto simples também é aceito. Quando é um nó:
 | `handlingTime.cutoffTime` | Recomendada | Pedidos depois desse horário contam para o dia seguinte | Horário |
 | `handlingTime.duration` | Recomendada | Quanto tempo dura | `Duration` ou `QuantitativeValue` |
 | `handlingTime.duration.unitCode` | **Obrigatória** | Unidade do valor | Um destes: `DAY`, `d` |
-| `handlingTime.duration.value` | **Pelo menos uma**, veja acima | O valor | Verdadeiro ou falso, número, `QualitativeValue`, `StructuredValue` ou texto |
-| `handlingTime.duration.maxValue` | **Pelo menos uma**, veja acima<br>**Não permitida** quando `value` é informada | Valor máximo | Número |
-| `handlingTime.duration.minValue` | **Não permitida** quando `value` é informada | Valor mínimo | Número |
+| `handlingTime.duration.value` | **Pelo menos uma**, veja acima | O valor | Número inteiro, zero ou mais |
+| `handlingTime.duration.maxValue` | **Pelo menos uma**, veja acima<br>**Não permitida** quando `value` é informada | Valor máximo | Número inteiro, zero ou mais |
+| `handlingTime.duration.minValue` | **Não permitida** quando `value` é informada | Valor mínimo | Número inteiro, zero ou mais |
 | `shippingConditions.shippingRate` | **Não permitida** quando `doesNotShip` é `true` | Custo do frete | `MonetaryAmount` ou `ShippingRateSettings` |
 | `shippingConditions.transitTime` | **Não permitida** quando `doesNotShip` é `true` | Tempo de transporte | `QuantitativeValue` ou `ServicePeriod` |
 | `shippingConditions.shippingDestination.addressCountry` | **Obrigatória** | País | Código do país com duas letras, como `BR` |
@@ -142,8 +142,8 @@ Texto simples também é aceito. Quando é um nó:
 
 | Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `orderPercentage` | **Pelo menos uma**, veja acima | Frete como fração do valor do pedido | Número |
-| `weightPercentage` | **Pelo menos uma**, veja acima | Frete como fração do peso | Número |
+| `orderPercentage` | **Pelo menos uma**, veja acima | Frete como fração do valor do pedido | Número de 0 a 1 |
+| `weightPercentage` | **Pelo menos uma**, veja acima | Frete como fração do peso | Número de 0 a 1 |
 
 :::
 
@@ -161,6 +161,6 @@ Dentro de `hasShippingService.shippingConditions.transitTime.duration`: as mesma
 | `hasTiers.hasTierBenefit` | **Obrigatória** | O que o nível dá aos membros | Um destes: `TierBenefitLoyaltyPoints`, `TierBenefitLoyaltyPrice` |
 | `hasTiers.hasTierRequirement` | Recomendada | O que é preciso para entrar no nível | `CreditCard`, `MonetaryAmount`, texto ou `UnitPriceSpecification` |
 | `hasTiers.url` | Recomendada | Endereço da página | URL absoluta |
-| `hasTiers.membershipPointsEarned` | Recomendada quando `hasTierBenefit` é `TierBenefitLoyaltyPoints` | Pontos que o membro ganha | Número ou `QuantitativeValue` |
+| `hasTiers.membershipPointsEarned` | Recomendada quando `hasTierBenefit` é `TierBenefitLoyaltyPoints` ou `tierbenefitloyaltypoints` | Pontos que o membro ganha | Número ou `QuantitativeValue` |
 
 :::

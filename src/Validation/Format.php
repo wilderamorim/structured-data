@@ -61,10 +61,11 @@ final class Format
     public static function isAbsoluteUrl(string $url): bool
     {
         if (preg_match('~^https?:~i', $url) === 1) {
-            return preg_match('~^https?://[^/?#\s]+\S*$~iD', $url) === 1;
+            // The host comes after any user and before any port, and cannot be empty.
+            return preg_match('~^https?://(?:[^/?#\s]*@)?(?:\[[0-9a-f:.]+\]|[^/?#\s@:\[\]]+)(?::\d*)?(?:[/?#]\S*)?$~iD', $url) === 1;
         }
 
         // At least two characters, so that a Windows drive letter is not taken for a scheme.
-        return preg_match('~^[a-z][a-z0-9+.-]+:\S~i', $url) === 1;
+        return preg_match('~^[a-z][a-z0-9+.-]+:\S+$~iD', $url) === 1;
     }
 }

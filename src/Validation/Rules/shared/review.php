@@ -8,7 +8,7 @@ return [
     'recommended' => ['datePublished'],
     'dates' => ['datePublished'],
     // "This field must be shorter than 100 characters."
-    'patterns' => ['author.name' => '~^.{1,99}$~su'],
+    'patterns' => ['author.name' => '~^.{1,99}$~Dsu'],
     'nested' => [
         'author' => ['required' => ['name']],
         'reviewRating' => ['required' => ['ratingValue'], 'recommended' => ['bestRating', 'worstRating']],

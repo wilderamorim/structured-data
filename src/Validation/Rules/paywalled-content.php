@@ -15,7 +15,7 @@ return [
             'types' => ['WebPageElement'],
             'recommended' => ['@type', 'isAccessibleForFree', 'cssSelector'],
             // Only class selectors are accepted.
-            'patterns' => ['cssSelector' => '/^(\.-?[_a-zA-Z\x{80}-\x{10FFFF}][-_a-zA-Z0-9\x{80}-\x{10FFFF}]*)+$/Du'],
+            'patterns' => ['cssSelector' => '/^(\.(?:--|-?[_a-zA-Z\x{80}-\x{10FFFF}])[-_a-zA-Z0-9\x{80}-\x{10FFFF}]*)+$/Du'],
         ],
     ],
 ];

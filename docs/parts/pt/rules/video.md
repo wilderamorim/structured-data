@@ -56,7 +56,7 @@ Gerado das regras do perfil `video`, que seguem [esta página do Google](https:/
 |---|---|---|---|
 | `isLiveBroadcast` | **Obrigatória** | Se é, foi ou será ao vivo | Verdadeiro ou falso |
 | `startDate` | **Obrigatória** | Quando começa | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
-| `endDate` | **Obrigatória** | Quando termina | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `endDate` | Recomendada | Quando termina | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
 
 :::
 
@@ -76,6 +76,7 @@ Gerado das regras do perfil `video`, que seguem [esta página do Google](https:/
 | Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
 | `target` | **Obrigatória** | O endereço da ação | URL com `{seek_to_second_number}` no meio quando `target` não é um `EntryPoint` |
-| `startOffset-input` | **Obrigatória** | Descreve o segundo que o Google envia | Texto |
+| `startOffset-input` | **Obrigatória** | Descreve o segundo que o Google envia | Só `required name=seek_to_second_number` |
+| `target.urlTemplate` | Opcional | Endereço que a ação abre | URL com `{seek_to_second_number}` no meio quando `target` é um `EntryPoint` |
 
 :::

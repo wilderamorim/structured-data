@@ -3,13 +3,15 @@ Gerado das regras do perfil `carousel-beta`, que seguem [esta página do Google]
 | Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
 | `itemListElement` | **Obrigatória** | Os itens, em ordem | Pelo menos 3 itens |
+| `itemListElement.item.url` | Opcional | Endereço da página | URL absoluta<br>Sem valores repetidos |
 
 ::: details Dentro de `itemListElement`
 
 | Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
 | `item` | **Obrigatória** | A página ou coisa nesta posição | `Thing` |
-| `position` | **Obrigatória** | Posição na lista, começando em 1 | Número |
+| `position` | **Obrigatória** | Posição na lista, começando em 1 | Número inteiro, zero ou mais<br>Maior que 0 |
+| `item.@type` | Opcional | O tipo do schema.org | Um destes: `LocalBusiness`, `Product`, `Event` |
 
 :::
 

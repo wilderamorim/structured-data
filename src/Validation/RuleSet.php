@@ -12,9 +12,9 @@ use InvalidArgumentException;
 final readonly class RuleSet
 {
     public const KEYS = [
-        'required', 'requiredExceptLast', 'recommended', 'oneOf', 'recommendedOneOf', 'minItems', 'conditional', 'nested', 'dates', 'urls',
-        'patterns', 'recommendedPatterns', 'forbidden', 'greaterThan', 'numbers',
-        'allowText',
+        'required', 'requiredExceptLast', 'recommended', 'oneOf', 'recommendedOneOf', 'minItems', 'maxItems', 'conditional',
+        'nested', 'dates', 'urls', 'unique', 'patterns', 'recommendedPatterns', 'forbidden', 'greaterThan', 'between',
+        'numbers', 'wholeNumbers', 'sameType', 'allowText',
     ];
 
     /**
@@ -34,6 +34,11 @@ final readonly class RuleSet
      * @param list<string> $forbidden
      * @param array<string, int|float> $greaterThan
      * @param list<string> $numbers
+     * @param array<string, int> $maxItems
+     * @param list<string> $unique
+     * @param array<string, array{int|float, int|float}> $between
+     * @param list<string> $wholeNumbers
+     * @param array<string, list<string>> $sameType
      */
     private function __construct(
         public array $types,
@@ -53,6 +58,11 @@ final readonly class RuleSet
         public array $forbidden,
         public array $greaterThan,
         public array $numbers,
+        public array $maxItems,
+        public array $unique,
+        public array $between,
+        public array $wholeNumbers,
+        public array $sameType,
     ) {}
 
     /**
@@ -68,14 +78,23 @@ final readonly class RuleSet
             throw new InvalidArgumentException(sprintf('unknown key "%s"', implode('", "', $unknown)));
         }
 
-        $minItems = [];
+        $between = [];
 
-        foreach (self::map($definition, 'minItems') as $path => $minimum) {
-            if (! is_int($minimum) || $minimum < 1) {
-                throw new InvalidArgumentException('"minItems" maps a path to a positive integer');
+        foreach (self::map($definition, 'between') as $path => $range) {
+            if (
+                ! is_array($range) || ! array_is_list($range) || count($range) !== 2
+                || (! is_int($range[0]) && ! is_float($range[0])) || (! is_int($range[1]) && ! is_float($range[1]))
+            ) {
+                throw new InvalidArgumentException('"between" maps a path to [lowest, highest]');
             }
 
-            $minItems[$path] = $minimum;
+            $between[$path] = [$range[0], $range[1]];
+        }
+
+        $sameType = [];
+
+        foreach (self::map($definition, 'sameType') as $path => $types) {
+            $sameType[$path] = self::types($types);
         }
 
         $greaterThan = [];
@@ -121,7 +140,7 @@ final readonly class RuleSet
             recommended: self::strings($definition['recommended'] ?? [], 'recommended'),
             oneOf: self::groups($definition, 'oneOf'),
             recommendedOneOf: self::groups($definition, 'recommendedOneOf'),
-            minItems: $minItems,
+            minItems: self::counts($definition, 'minItems'),
             conditional: $conditional,
             nested: $nested,
             dates: self::strings($definition['dates'] ?? [], 'dates'),
@@ -132,6 +151,11 @@ final readonly class RuleSet
             forbidden: self::strings($definition['forbidden'] ?? [], 'forbidden'),
             greaterThan: $greaterThan,
             numbers: self::strings($definition['numbers'] ?? [], 'numbers'),
+            maxItems: self::counts($definition, 'maxItems'),
+            unique: self::strings($definition['unique'] ?? [], 'unique'),
+            between: $between,
+            wholeNumbers: self::strings($definition['wholeNumbers'] ?? [], 'wholeNumbers'),
+            sameType: $sameType,
         );
     }
 
@@ -149,6 +173,26 @@ final readonly class RuleSet
         }
 
         return $demand;
+    }
+
+    /**
+     * @param array<array-key, mixed> $definition
+     *
+     * @return array<string, int>
+     */
+    private static function counts(array $definition, string $key): array
+    {
+        $counts = [];
+
+        foreach (self::map($definition, $key) as $path => $count) {
+            if (! is_int($count) || $count < 1) {
+                throw new InvalidArgumentException(sprintf('"%s" maps a path to a positive integer', $key));
+            }
+
+            $counts[$path] = $count;
+        }
+
+        return $counts;
     }
 
     /**

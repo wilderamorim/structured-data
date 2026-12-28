@@ -10,6 +10,7 @@ Generated from the rules of the `employer-rating` profile, which follow [this Go
 | `worstRating` | Recommended | Bottom of the rating scale, 1 when left out | Number |
 | `ratingCount` | **At least one**, see above | How many ratings there are | Number |
 | `reviewCount` | **At least one**, see above | How many written reviews there are | Number |
+| `itemReviewed.@type` | Optional | The schema.org type | Only `Organization` |
 
 ::: details Inside `itemReviewed`
 

@@ -15,6 +15,7 @@ confiar nele.
 | `missing_one_of` | Erro | Pelo menos uma das propriedades do caminho é obrigatória. | Informe uma delas. |
 | `missing_recommended` | Aviso | O Google recomenda esta propriedade. | Informe se a página mostra. Se não, ignore o aviso. |
 | `min_items` | Erro | A lista tem menos itens do que o Google pede. | Inclua os que estão na página, ou não use a marcação. |
+| `max_items` | Erro | A lista tem mais itens do que o Google aceita. | Deixe um deles. |
 
 Um caminho com barras, como `review|aggregateRating|offers`, lista as alternativas.
 
@@ -25,7 +26,9 @@ Um caminho com barras, como `review|aggregateRating|offers`, lista as alternativ
 | `invalid_date` | Erro | A data não está em ISO 8601. | Escreva `2026-12-28` ou `2026-12-28T09:30:00-03:00`, ou passe um `DateTimeInterface`. |
 | `invalid_url` | Erro | O endereço não é absoluto. | Comece com `https://`. |
 | `invalid_format` | Erro ou aviso | O valor não é um dos que o Google aceita, ou não está no formato esperado. | Veja a coluna Valor na página da receita. |
-| `invalid_value` | Erro | O valor precisa ser um número, ou um número acima de um limite. | Escreva `399.90`, não `R$ 399,90`. |
+| `invalid_value` | Erro | O valor precisa ser um número, um número inteiro, ou um número acima de um limite ou dentro de uma faixa. | Escreva `399.90`, não `R$ 399,90`. |
+| `duplicate_value` | Erro | Um valor que precisa ser único está repetido, como o endereço de dois itens de um carrossel. | Dê a cada item o seu. |
+| `mixed_types` | Erro | Os itens de um carrossel são de tipos diferentes. | Deixe um tipo em cada lista. |
 | `not_allowed` | Erro | A propriedade não pode ser usada aqui. | Remova, ou remova a que está em conflito com ela. |
 | `unsupported_value` | Erro | O valor não tem forma em JSON, como um objeto qualquer ou um número infinito. | Passe textos, números, booleanos, datas, nós ou listas deles. |
 
@@ -37,6 +40,7 @@ Um caminho com barras, como `review|aggregateRating|offers`, lista as alternativ
 | `unknown_type` | Aviso | O tipo não existe no schema.org. | Procure um erro de digitação. Maiúsculas contam: `BlogPosting`. |
 | `unknown_property` | Aviso | O schema.org não tem esta propriedade para este tipo. | Procure um erro de digitação, ou veja a página do tipo no schema.org. |
 | `prefixed_property` | Observação | Uma propriedade foi escrita como `schema:name` ou com o endereço completo. | O validador não interpreta essas formas. Use o nome simples. |
+| `types_omitted` | Aviso informativo | Um nó tem mais tipos do que são checados. | Deixe os que o descrevem. |
 
 ## Perfis
 

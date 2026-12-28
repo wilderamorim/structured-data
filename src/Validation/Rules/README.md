@@ -79,6 +79,8 @@ These keys work at the top of a file, inside `then` and inside `nested`.
 | `oneOf` | list of groups of paths | error when a whole group is missing |
 | `recommendedOneOf` | list of groups of paths | warning when a whole group is missing |
 | `minItems` | path => minimum | error when the property is there with fewer items; add it to `required` if it must exist |
+| `maxItems` | path => maximum | error when the property has more items |
+| `unique` | list of paths | error for each value that repeats one found before at the same path |
 | `dates` | list of paths | error unless the value is a full ISO 8601 date or date-time |
 | `urls` | list of paths | error for a text value that is not an absolute URL |
 | `patterns` | path => regular expression | error for a value that is not text matching it |
@@ -86,6 +88,9 @@ These keys work at the top of a file, inside `then` and inside `nested`.
 | `forbidden` | list of paths | error for each one that is there |
 | `greaterThan` | path => number | error for a value that is not a number above it |
 | `numbers` | list of paths | error for a value that is not a number |
+| `wholeNumbers` | list of paths | error for a value that is not a whole number, zero or more |
+| `between` | path => [lowest, highest] | error for a value that is not a number in the range |
+| `sameType` | path => list of types | error when the values of the path are not all of the same one of these types (subtypes count) |
 | `conditional` | list of `['if' => condition, 'then' => rules]` | the rules apply when the condition holds |
 | `nested` | path => rules, or a list of rules | applies to each value of the path, only when it is there |
 | `allowText` | `true`, only inside `nested` | plain text is accepted instead of a node |
@@ -122,13 +127,14 @@ checked.
 
 ### Conditions
 
-A condition has a `path` and exactly one test. It holds when any value found at the path passes. Inside `nested`, the
-path starts at the nested node.
+A condition has a `path` and exactly one test. It holds when any value found at the path passes. A list of paths looks
+at the values of all of them. Inside `nested`, the path starts at the nested node.
 
 | Test | Holds when |
 |---|---|
 | `'present' => true` / `false` | the path has a value / has none |
 | `'equals' => 'x'` or `['x', 'y']` | a value is identical to one of these |
+| `'lacks' => 'x'` or a list | no value is identical to one of these, or there is no value |
 | `'only' => ['x', 'y']` | there are values and all are among these (`@type` only `VideoGame`) |
 | `'lacksItem' => ['with' => [...], 'without' => [...]]` | no item has all the `with` properties and none of the `without` ones |
 | `'type' => 'Course'` or a list | a value is a node of one of these types, or a subtype |

@@ -29,7 +29,9 @@ $section = [
     'nested' => ['itemListElement' => [$step]],
 ];
 
-// A section may hold sections.
-$section['nested']['itemListElement'][] = $section;
+// Sections may hold sections; three levels are checked.
+$inner = $section;
+$inner['nested']['itemListElement'][] = $section;
+$section['nested']['itemListElement'][] = $inner;
 
 return [$step, $section];

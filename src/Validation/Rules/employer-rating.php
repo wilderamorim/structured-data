@@ -10,5 +10,9 @@ return [
     'oneOf' => [['ratingCount', 'reviewCount']],
     'recommended' => ['bestRating', 'worstRating'],
     'numbers' => ['ratingCount', 'reviewCount', 'bestRating', 'worstRating'],
+    'conditional' => [[
+        'if' => ['path' => 'itemReviewed', 'lacksType' => 'Organization'],
+        'then' => ['patterns' => ['itemReviewed.@type' => '~^Organization$~D']],
+    ]],
     'nested' => ['itemReviewed' => ['required' => ['name']]],
 ];

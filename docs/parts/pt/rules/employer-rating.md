@@ -10,6 +10,7 @@ Gerado das regras do perfil `employer-rating`, que seguem [esta página do Googl
 | `worstRating` | Recomendada | Nota mínima da escala, 1 quando não informada | Número |
 | `ratingCount` | **Pelo menos uma**, veja acima | Quantas notas existem | Número |
 | `reviewCount` | **Pelo menos uma**, veja acima | Quantas avaliações escritas existem | Número |
+| `itemReviewed.@type` | Opcional | O tipo do schema.org | Só `Organization` |
 
 ::: details Dentro de `itemReviewed`
 

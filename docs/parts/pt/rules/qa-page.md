@@ -11,7 +11,7 @@ Gerado das regras do perfil `qa-page`, que seguem [esta página do Google](https
 | Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
 | `name` | **Obrigatória** | A pergunta, resumida | Texto |
-| `answerCount` | **Obrigatória** | Quantas respostas existem | Número |
+| `answerCount` | **Obrigatória** | Quantas respostas existem | Número inteiro, zero ou mais |
 | `author` | Recomendada | Quem escreveu | Texto simples também é aceito |
 | `datePublished` | Recomendada | Quando foi publicado | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
 | `text` | Recomendada | O texto | Texto |

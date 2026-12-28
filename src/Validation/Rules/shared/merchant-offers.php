@@ -59,5 +59,5 @@ return [
         ],
     ],
     // Only an Offer will do: the merchant has to be the seller.
-    ['types' => ['AggregateOffer'], 'required' => ['price', 'priceCurrency']],
+    ['types' => ['AggregateOffer'], 'required' => ['price', 'priceCurrency'], 'patterns' => ['@type' => '~^Offer$~D']],
 ];

@@ -98,6 +98,13 @@ final readonly class Validator
             ));
         }
 
+        if ($document->typesDropped) {
+            $issues[] = new Issue(Level::Notice, 'types_omitted', '', sprintf(
+                'A node has more than %d types; the others were not checked.',
+                Document::MAX_TYPES,
+            ));
+        }
+
         if ($document->prefixedProperties) {
             $issues[] = new Issue(Level::Notice, 'prefixed_property', '', 'Properties written with a "schema:" or '
                 . '"schema.org/" prefix are not interpreted: they are read as unknown ones.');

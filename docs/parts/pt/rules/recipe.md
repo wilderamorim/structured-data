@@ -98,13 +98,14 @@ Texto simples também é aceito. Quando é um nó:
 | `interactionStatistic.userInteractionCount` | Recomendada | O número | Número |
 | `publication.isLiveBroadcast` | **Obrigatória** | Se é, foi ou será ao vivo | Verdadeiro ou falso |
 | `publication.startDate` | **Obrigatória** | Quando começa | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
-| `publication.endDate` | **Obrigatória** | Quando termina | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `publication.endDate` | Recomendada | Quando termina | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
 | `hasPart.name` | **Obrigatória** | Nome | Texto |
 | `hasPart.startOffset` | **Obrigatória** | Segundo em que o trecho começa | Número |
 | `hasPart.url` | **Obrigatória** | Endereço da página | URL absoluta |
 | `hasPart.endOffset` | Recomendada | Segundo em que o trecho termina | Número |
 | `potentialAction.target` | **Obrigatória** | O endereço da ação | URL com `{seek_to_second_number}` no meio quando `target` não é um `EntryPoint` |
-| `potentialAction.startOffset-input` | **Obrigatória** | Descreve o segundo que o Google envia | Texto |
+| `potentialAction.startOffset-input` | **Obrigatória** | Descreve o segundo que o Google envia | Só `required name=seek_to_second_number` |
+| `potentialAction.target.urlTemplate` | Opcional | Endereço que a ação abre | URL com `{seek_to_second_number}` no meio quando `target` é um `EntryPoint` |
 
 :::
 

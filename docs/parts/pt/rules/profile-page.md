@@ -5,6 +5,7 @@ Gerado das regras do perfil `profile-page`, que seguem [esta página do Google](
 | `mainEntity` | **Obrigatória** | A pessoa ou organização do perfil | `Thing` |
 | `dateCreated` | Recomendada | Quando foi criado | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
 | `dateModified` | Recomendada | Última alteração | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `mainEntity.@type` | Opcional | O tipo do schema.org | Um destes: `Person`, `Organization` |
 
 ::: details Dentro de `mainEntity`
 

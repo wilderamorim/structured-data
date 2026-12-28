@@ -7,16 +7,18 @@ namespace ElePHPant\StructuredData\Validation;
 use InvalidArgumentException;
 
 /**
- * A test on one path of a node, used by "when" and "conditional". The format is described in Rules/README.md.
+ * A test on one path of a node, or on any of several, used by "when" and "conditional". The format is described in
+ * Rules/README.md.
  */
 final readonly class Condition
 {
     /**
-     * @param 'present'|'equals'|'only'|'type'|'lacksType'|'greaterThan'|'lacksItem' $operator
+     * @param non-empty-list<string> $paths
+     * @param 'present'|'equals'|'lacks'|'only'|'type'|'lacksType'|'greaterThan'|'lacksItem' $operator
      * @param list<mixed> $expected
      */
     private function __construct(
-        private string $path,
+        private array $paths,
         private string $operator,
         private array $expected,
     ) {}
@@ -29,12 +31,13 @@ final readonly class Condition
         $path = is_array($definition) ? $definition['path'] ?? null : null;
         $rest = is_array($definition) ? array_diff_key($definition, ['path' => true]) : [];
         $operator = array_key_first($rest);
+        $paths = is_array($path) ? $path : [$path];
 
         if (
-            ! is_string($path) || $path === '' || count($rest) !== 1
-            || ! in_array($operator, ['present', 'equals', 'only', 'type', 'lacksType', 'greaterThan', 'lacksItem'], true)
+            $paths === [] || ! self::isListOfNames($paths) || count($rest) !== 1
+            || ! in_array($operator, ['present', 'equals', 'lacks', 'only', 'type', 'lacksType', 'greaterThan', 'lacksItem'], true)
         ) {
-            throw new InvalidArgumentException('a condition needs "path" and one of "present", "equals", "only", "type", "lacksType", "greaterThan" or "lacksItem"');
+            throw new InvalidArgumentException('a condition needs "path" and one of "present", "equals", "lacks", "only", "type", "lacksType", "greaterThan" or "lacksItem"');
         }
 
         $expected = $rest[$operator];
@@ -50,15 +53,24 @@ final readonly class Condition
         if ($operator === 'lacksItem') {
             if (
                 ! is_array($expected) || array_diff(array_keys($expected), ['with', 'without']) !== []
-                || ! is_array($expected['with'] ?? null) || ! is_array($expected['without'] ?? null)
+                || ! self::isListOfNames($expected['with'] ?? null) || ! self::isListOfNames($expected['without'] ?? null)
             ) {
                 throw new InvalidArgumentException('"lacksItem" takes "with" and "without" lists of properties');
             }
 
-            return new self($path, $operator, [$expected]);
+            return new self($paths, $operator, [$expected]);
         }
 
-        return new self($path, $operator, is_array($expected) ? array_values($expected) : [$expected]);
+        return new self($paths, $operator, is_array($expected) ? array_values($expected) : [$expected]);
+    }
+
+    /**
+     * @phpstan-assert-if-true list<non-empty-string> $names
+     */
+    private static function isListOfNames(mixed $names): bool
+    {
+        return is_array($names) && array_is_list($names)
+            && array_filter($names, static fn(mixed $name): bool => is_string($name) && $name !== '') === $names;
     }
 
     /**
@@ -72,10 +84,12 @@ final readonly class Condition
     {
         $values = [];
 
-        foreach ($document->lookup($node, $this->path) as [$path, $value]) {
-            foreach (Document::items($value, $path) as [, $item]) {
-                if ($item !== null) {
-                    $values[] = $item;
+        foreach ($this->paths as $name) {
+            foreach ($document->lookup($node, $name) as [$path, $value]) {
+                foreach (Document::items($value, $path) as [, $item]) {
+                    if ($item !== null) {
+                        $values[] = $item;
+                    }
                 }
             }
         }
@@ -92,6 +106,10 @@ final readonly class Condition
 
         if ($this->operator === 'present') {
             return ($values !== []) === $this->expected[0];
+        }
+
+        if ($this->operator === 'lacks') {
+            return array_filter($values, fn(mixed $value): bool => in_array($value, $this->expected, true)) === [];
         }
 
         if ($this->operator === 'only') {

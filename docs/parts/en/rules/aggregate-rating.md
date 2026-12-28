@@ -6,7 +6,7 @@ Generated from the rules of the `aggregate-rating` profile, which follow [this G
 |---|---|---|---|
 | `itemReviewed` | **Required** | What was rated | `Thing` |
 | `itemReviewed.name` | **Required** | Name | Text |
-| `itemReviewed.@type` | **Required** | The schema.org type | Name of a schema.org type |
+| `itemReviewed.@type` | **Required** | The schema.org type | One of `Book`, `Course`, `CreativeWorkSeason`, `CreativeWorkSeries`, `Episode`, `Event`, `Game`, `HowTo`, `LocalBusiness`, `MediaObject`, `Movie`, `MusicPlaylist`, `MusicRecording`, `Organization`, `Product`, `Recipe`, `SoftwareApplication` |
 | `ratingValue` | **Required** | The rating | Number or text |
 | `bestRating` | Recommended | Top of the rating scale, 5 when left out | Number or text |
 | `worstRating` | Recommended | Bottom of the rating scale, 1 when left out | Number or text |

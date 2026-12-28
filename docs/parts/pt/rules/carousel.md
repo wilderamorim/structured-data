@@ -2,7 +2,10 @@ Gerado das regras do perfil `carousel`, que seguem [esta página do Google](http
 
 | Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `itemListElement` | **Obrigatória** | Os itens, em ordem | Pelo menos 2 itens |
+| `itemListElement` | **Obrigatória** | Os itens, em ordem | Pelo menos 2 itens<br>Pelo menos 3 itens quando `itemListElement.item` é um `Course` |
+| `itemListElement.url` | Opcional | Endereço da página | URL absoluta<br>Sem valores repetidos |
+| `itemListElement.item.url` | Opcional | Endereço da página | URL absoluta<br>Sem valores repetidos |
+| `itemListElement.item` | Opcional | A página ou coisa nesta posição | Todos os itens do mesmo tipo |
 
 ::: details Dentro de `itemListElement`
 
@@ -10,9 +13,10 @@ Gerado das regras do perfil `carousel`, que seguem [esta página do Google](http
 
 | Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `position` | **Obrigatória** | Posição na lista, começando em 1 | Número |
+| `position` | **Obrigatória** | Posição na lista, começando em 1 | Número inteiro, zero ou mais<br>Maior que 0 |
 | `url` | **Pelo menos uma**, veja acima | Endereço da página | URL absoluta |
 | `item` | **Pelo menos uma**, veja acima | A página ou coisa nesta posição | `Thing` |
+| `item.@type` | Opcional | O tipo do schema.org | Um destes: `Course`, `Movie`, `Recipe`, `Restaurant` |
 
 :::
 
@@ -164,13 +168,14 @@ Texto simples também é aceito. Quando é um nó:
 | `interactionStatistic.userInteractionCount` | Recomendada | O número | Número |
 | `publication.isLiveBroadcast` | **Obrigatória** | Se é, foi ou será ao vivo | Verdadeiro ou falso |
 | `publication.startDate` | **Obrigatória** | Quando começa | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
-| `publication.endDate` | **Obrigatória** | Quando termina | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `publication.endDate` | Recomendada | Quando termina | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
 | `hasPart.name` | **Obrigatória** | Nome | Texto |
 | `hasPart.startOffset` | **Obrigatória** | Segundo em que o trecho começa | Número |
 | `hasPart.url` | **Obrigatória** | Endereço da página | URL absoluta |
 | `hasPart.endOffset` | Recomendada | Segundo em que o trecho termina | Número |
 | `potentialAction.target` | **Obrigatória** | O endereço da ação | URL com `{seek_to_second_number}` no meio quando `target` não é um `EntryPoint` |
-| `potentialAction.startOffset-input` | **Obrigatória** | Descreve o segundo que o Google envia | Texto |
+| `potentialAction.startOffset-input` | **Obrigatória** | Descreve o segundo que o Google envia | Só `required name=seek_to_second_number` |
+| `potentialAction.target.urlTemplate` | Opcional | Endereço que a ação abre | URL com `{seek_to_second_number}` no meio quando `target` é um `EntryPoint` |
 
 :::
 

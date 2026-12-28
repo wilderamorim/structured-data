@@ -11,7 +11,7 @@ Generated from the rules of the `qa-page` profile, which follow [this Google pag
 | Property | Level | What it is | Value |
 |---|---|---|---|
 | `name` | **Required** | The question, in short | Text |
-| `answerCount` | **Required** | How many answers there are | Number |
+| `answerCount` | **Required** | How many answers there are | Whole number, zero or more |
 | `author` | Recommended | Who wrote it | Plain text is accepted too |
 | `datePublished` | Recommended | When it was published | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
 | `text` | Recommended | The text | Text |

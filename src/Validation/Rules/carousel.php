@@ -13,6 +13,13 @@ $restaurant = require __DIR__ . '/restaurant-carousel.php';
 
 $metadata = ['source' => 0, 'checked' => 0, 'auto' => 0];
 
+// The supported types; "Restaurant" is read as any food establishment.
+$types = ['Course', 'Movie', 'Recipe', 'FoodEstablishment'];
+$only = static fn(array $type, string $name): array => [
+    'if' => ['path' => 'item', 'lacksType' => $type],
+    'then' => ['patterns' => ['item.@type' => '~^' . $name . '$~D']],
+];
+
 return [
     'types' => ['ItemList'],
     'source' => 'https://developers.google.com/search/docs/appearance/structured-data/carousel',
@@ -21,13 +28,22 @@ return [
     'auto' => false,
     'required' => ['itemListElement'],
     'minItems' => ['itemListElement' => 2],
+    'unique' => ['itemListElement.url', 'itemListElement.item.url'],
+    'conditional' => [
+        // The course list page asks for at least three courses.
+        ['if' => ['path' => 'itemListElement.item', 'type' => 'Course'], 'then' => ['minItems' => ['itemListElement' => 3]]],
+    ],
+    // "All items in the list must be of the same type."
+    'sameType' => ['itemListElement.item' => $types],
     'nested' => [
         'itemListElement' => [
             'required' => ['position'],
             // "url" on a summary page, "item" on an all-in-one page.
             'oneOf' => [['url', 'item']],
-            'numbers' => ['position'],
+            'wholeNumbers' => ['position'],
+            'greaterThan' => ['position' => 0],
             'urls' => ['url'],
+            'conditional' => [$only($types, '(Course|Movie|Recipe|Restaurant)')],
             'nested' => [
                 'item' => [
                     // Every item, whatever its type.

@@ -15,6 +15,7 @@ $business = ['types' => ['LocalBusiness'], 'recommended' => ['priceRange']];
 
 return [
     'types' => ['ItemList'],
+    'unique' => ['itemListElement.item.url'],
     'source' => 'https://developers.google.com/search/docs/appearance/structured-data/carousels-beta',
     'checked' => '2026-12-28',
     'auto' => false,
@@ -24,7 +25,13 @@ return [
     'nested' => [
         'itemListElement' => [
             'required' => ['item', 'position'],
-            'numbers' => ['position'],
+            'wholeNumbers' => ['position'],
+            'greaterThan' => ['position' => 0],
+            // The page supports these types and their subtypes; they may be mixed.
+            'conditional' => [[
+                'if' => ['path' => 'item', 'lacksType' => ['LocalBusiness', 'Product', 'Event']],
+                'then' => ['patterns' => ['item.@type' => '~^(LocalBusiness|Product|Event)$~D']],
+            ]],
             'nested' => [
                 'item' => [
                     [

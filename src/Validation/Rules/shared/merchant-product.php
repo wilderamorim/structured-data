@@ -19,6 +19,14 @@ return [
                 'issuedBy' => ['required' => ['name']],
                 'certificationRating' => ['required' => ['ratingValue']],
             ],
+            // The EU energy rating needs its scale; with an identification code the rating is ignored.
+            'conditional' => [[
+                'if' => ['path' => 'name', 'equals' => 'EPREL'],
+                'then' => ['conditional' => [[
+                    'if' => ['path' => 'certificationIdentification', 'present' => false],
+                    'then' => ['nested' => ['certificationRating' => ['required' => ['bestRating', 'worstRating']]]],
+                ]]],
+            ]],
         ],
         'subjectOf' => ['types' => ['3DModel'], 'required' => ['encoding', 'encoding.contentUrl']],
     ],

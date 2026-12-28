@@ -61,8 +61,8 @@ Gerado das regras do perfil `merchant-listing`, que seguem [esta página do Goog
 | `hasMerchantReturnPolicy.applicableCountry` | **Obrigatória** | Países em que a política vale | Código do país com duas letras, como `BR` |
 | `hasMerchantReturnPolicy.returnPolicyCategory` | **Obrigatória** | Se aceita devolução e por quanto tempo | Um destes: `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
 | `hasMerchantReturnPolicy.itemCondition` | Opcional | Novo, usado ou recondicionado | Um destes: `DamagedCondition`, `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
-| `hasMerchantReturnPolicy.returnMethod` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Pelo correio, na loja ou em quiosque | Um destes: `ReturnAtKiosk`, `ReturnByMail`, `ReturnInStore` |
-| `hasMerchantReturnPolicy.returnFees` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Quem paga a devolução | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `hasMerchantReturnPolicy.returnMethod` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` ou `MerchantReturnUnlimitedWindow` ou `merchantreturnunlimitedwindow` | Pelo correio, na loja ou em quiosque | Um destes: `ReturnAtKiosk`, `ReturnByMail`, `ReturnInStore` |
+| `hasMerchantReturnPolicy.returnFees` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` ou `MerchantReturnUnlimitedWindow` ou `merchantreturnunlimitedwindow` | Quem paga a devolução | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
 | `hasMerchantReturnPolicy.refundType` | Opcional | Reembolso, crédito ou troca | Um destes: `ExchangeRefund`, `FullRefund`, `StoreCreditRefund` |
 | `hasMerchantReturnPolicy.returnLabelSource` | Opcional | De onde vem a etiqueta de devolução | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
 | `hasMerchantReturnPolicy.customerRemorseReturnFees` | Opcional | Quem paga quando o cliente se arrepende | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
@@ -70,20 +70,20 @@ Gerado das regras do perfil `merchant-listing`, que seguem [esta página do Goog
 | `hasMerchantReturnPolicy.itemDefectReturnFees` | Opcional | Quem paga quando o produto tem defeito | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
 | `hasMerchantReturnPolicy.itemDefectReturnLabelSource` | Opcional | De onde vem a etiqueta nesse caso | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
 | `hasMerchantReturnPolicy.returnPolicySeasonalOverride.returnPolicyCategory` | Opcional | Se aceita devolução e por quanto tempo | Um destes: `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
-| `hasMerchantReturnPolicy.merchantReturnDays` | **Obrigatória** quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` | Dias para devolver o produto | Data, data com hora ou número inteiro |
-| `hasMerchantReturnPolicy.returnShippingFeesAmount` | **Obrigatória** quando `returnFees` é `ReturnShippingFees`<br>**Não permitida** quando `returnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` | Frete que o cliente paga | `MonetaryAmount` |
-| `hasMerchantReturnPolicy.customerRemorseReturnShippingFeesAmount` | **Obrigatória** quando `customerRemorseReturnFees` é `ReturnShippingFees`<br>**Não permitida** quando `customerRemorseReturnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` | Frete cobrado nesse caso | `MonetaryAmount` |
-| `hasMerchantReturnPolicy.itemDefectReturnShippingFeesAmount` | **Obrigatória** quando `itemDefectReturnFees` é `ReturnShippingFees`<br>**Não permitida** quando `itemDefectReturnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` | Frete cobrado nesse caso | `MonetaryAmount` |
+| `hasMerchantReturnPolicy.merchantReturnDays` | **Obrigatória** quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `merchantreturnfinitereturnwindow` | Dias para devolver o produto | Data, data com hora ou número inteiro |
+| `hasMerchantReturnPolicy.returnShippingFeesAmount` | **Obrigatória** quando `returnFees` é `ReturnShippingFees` ou `returnshippingfees`<br>**Não permitida** quando `returnFees` não é informada<br>**Não permitida** quando `returnFees` é `FreeReturn` ou `freereturn` ou `ReturnFeesCustomerResponsibility` ou `returnfeescustomerresponsibility` | Frete que o cliente paga | `MonetaryAmount` |
+| `hasMerchantReturnPolicy.customerRemorseReturnShippingFeesAmount` | **Obrigatória** quando `customerRemorseReturnFees` é `ReturnShippingFees` ou `returnshippingfees`<br>**Não permitida** quando `customerRemorseReturnFees` não é informada<br>**Não permitida** quando `customerRemorseReturnFees` é `FreeReturn` ou `freereturn` ou `ReturnFeesCustomerResponsibility` ou `returnfeescustomerresponsibility` | Frete cobrado nesse caso | `MonetaryAmount` |
+| `hasMerchantReturnPolicy.itemDefectReturnShippingFeesAmount` | **Obrigatória** quando `itemDefectReturnFees` é `ReturnShippingFees` ou `returnshippingfees`<br>**Não permitida** quando `itemDefectReturnFees` não é informada<br>**Não permitida** quando `itemDefectReturnFees` é `FreeReturn` ou `freereturn` ou `ReturnFeesCustomerResponsibility` ou `returnfeescustomerresponsibility` | Frete cobrado nesse caso | `MonetaryAmount` |
 | `shippingDetails.deliveryTime` | **Obrigatória** quando `hasShippingService` não é informada | Quanto tempo leva a entrega | `ShippingDeliveryTime` |
 | `shippingDetails.shippingDestination` | **Obrigatória** quando `hasShippingService` não é informada | Onde é entregue | `DefinedRegion` |
 | `shippingDetails.shippingRate` | **Obrigatória** quando `hasShippingService` não é informada | Custo do frete | `MonetaryAmount` ou `ShippingRateSettings` |
 | `shippingDetails.deliveryTime.handlingTime` | Recomendada | Tempo para preparar o pacote | `QuantitativeValue` ou `ServicePeriod` |
 | `shippingDetails.deliveryTime.transitTime` | Recomendada | Tempo de transporte | `QuantitativeValue` ou `ServicePeriod` |
-| `shippingDetails.deliveryTime.handlingTime.minValue` | **Obrigatória** | Valor mínimo | Número |
-| `shippingDetails.deliveryTime.handlingTime.maxValue` | **Obrigatória** | Valor máximo | Número |
+| `shippingDetails.deliveryTime.handlingTime.minValue` | **Obrigatória** | Valor mínimo | Número inteiro, zero ou mais |
+| `shippingDetails.deliveryTime.handlingTime.maxValue` | **Obrigatória** | Valor máximo | Número inteiro, zero ou mais |
 | `shippingDetails.deliveryTime.handlingTime.unitCode` | **Obrigatória** | Unidade do valor | Um destes: `DAY`, `d` |
-| `shippingDetails.deliveryTime.transitTime.minValue` | **Obrigatória** | Valor mínimo | Número |
-| `shippingDetails.deliveryTime.transitTime.maxValue` | **Obrigatória** | Valor máximo | Número |
+| `shippingDetails.deliveryTime.transitTime.minValue` | **Obrigatória** | Valor mínimo | Número inteiro, zero ou mais |
+| `shippingDetails.deliveryTime.transitTime.maxValue` | **Obrigatória** | Valor máximo | Número inteiro, zero ou mais |
 | `shippingDetails.deliveryTime.transitTime.unitCode` | **Obrigatória** | Unidade do valor | Um destes: `DAY`, `d` |
 | `shippingDetails.shippingDestination.addressCountry` | **Obrigatória** | País | Código do país com duas letras, como `BR` |
 | `shippingDetails.shippingDestination.postalCode` | **Não permitida** quando `addressRegion` é informada | CEP | Texto |
@@ -99,6 +99,7 @@ Gerado das regras do perfil `merchant-listing`, que seguem [esta página do Goog
 |---|---|---|---|
 | `price` | **Obrigatória** | Preço | Número ou texto |
 | `priceCurrency` | **Obrigatória** | Moeda do preço | Texto |
+| `@type` | Opcional | O tipo do schema.org | Só `Offer` |
 
 :::
 
@@ -176,6 +177,8 @@ Texto simples também é aceito. Quando é um nó:
 | `name` | **Obrigatória** | Nome | Texto |
 | `certificationIdentification` | Recomendada | Código da certificação | `DefinedTerm` ou texto |
 | `certificationRating` | Recomendada | Nota dada pela certificação | `Rating` |
+| `certificationRating.bestRating` | **Obrigatória** quando `name` é `eprel` e `certificationIdentification` não é informada | Nota máxima da escala, 5 quando não informada | Número ou texto |
+| `certificationRating.worstRating` | **Obrigatória** quando `name` é `eprel` e `certificationIdentification` não é informada | Nota mínima da escala, 1 quando não informada | Número ou texto |
 | `issuedBy.name` | **Obrigatória** | Nome | Texto |
 | `certificationRating.ratingValue` | **Obrigatória** | A nota | Número ou texto |
 

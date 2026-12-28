@@ -15,6 +15,6 @@ Gerado das regras do perfil `loyalty-program`, que seguem [esta página do Googl
 | `hasTierBenefit` | **Obrigatória** | O que o nível dá aos membros | Um destes: `TierBenefitLoyaltyPoints`, `TierBenefitLoyaltyPrice` |
 | `hasTierRequirement` | Recomendada | O que é preciso para entrar no nível | `CreditCard`, `MonetaryAmount`, texto ou `UnitPriceSpecification` |
 | `url` | Recomendada | Endereço da página | URL absoluta |
-| `membershipPointsEarned` | Recomendada quando `hasTierBenefit` é `TierBenefitLoyaltyPoints` | Pontos que o membro ganha | Número ou `QuantitativeValue` |
+| `membershipPointsEarned` | Recomendada quando `hasTierBenefit` é `TierBenefitLoyaltyPoints` ou `tierbenefitloyaltypoints` | Pontos que o membro ganha | Número ou `QuantitativeValue` |
 
 :::

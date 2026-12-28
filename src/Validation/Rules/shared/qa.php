@@ -14,7 +14,14 @@ $comment = [
     'recommendedPatterns' => ['digitalSourceType' => $source],
     'nested' => ['author' => $author],
 ];
-$comment['nested']['comment'] = $comment;
+// Comments may be answered by comments; three levels are checked.
+$thread = $comment;
+
+for ($level = 0; $level < 2; $level++) {
+    $thread = array_replace_recursive($comment, ['nested' => ['comment' => $thread]]);
+}
+
+$comment = $thread;
 
 $answer = [
     'required' => ['text'],

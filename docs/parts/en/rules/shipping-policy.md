@@ -19,9 +19,9 @@ Generated from the rules of the `shipping-policy` profile, which follow [this Go
 | `cutoffTime` | Recommended | Orders after this time count for the next day | Time |
 | `duration` | Recommended | How long it lasts | `Duration` or `QuantitativeValue` |
 | `duration.unitCode` | **Required** | Unit of the value | One of `DAY`, `d` |
-| `duration.value` | **At least one**, see above | The value | True or false, number, `QualitativeValue`, `StructuredValue` or text |
-| `duration.maxValue` | **At least one**, see above<br>**Not allowed** when `value` is given | Highest value | Number |
-| `duration.minValue` | **Not allowed** when `value` is given | Lowest value | Number |
+| `duration.value` | **At least one**, see above | The value | Whole number, zero or more |
+| `duration.maxValue` | **At least one**, see above<br>**Not allowed** when `value` is given | Highest value | Whole number, zero or more |
+| `duration.minValue` | **Not allowed** when `value` is given | Lowest value | Whole number, zero or more |
 
 :::
 
@@ -73,8 +73,8 @@ Generated from the rules of the `shipping-policy` profile, which follow [this Go
 
 | Property | Level | What it is | Value |
 |---|---|---|---|
-| `orderPercentage` | **At least one**, see above | Shipping as a fraction of the order value | Number |
-| `weightPercentage` | **At least one**, see above | Shipping as a fraction of the weight | Number |
+| `orderPercentage` | **At least one**, see above | Shipping as a fraction of the order value | Number from 0 to 1 |
+| `weightPercentage` | **At least one**, see above | Shipping as a fraction of the weight | Number from 0 to 1 |
 
 :::
 

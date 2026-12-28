@@ -9,6 +9,10 @@ return [
     'required' => ['mainEntity'],
     'recommended' => ['dateCreated', 'dateModified'],
     'dates' => ['dateCreated', 'dateModified'],
+    'conditional' => [[
+        'if' => ['path' => 'mainEntity', 'lacksType' => ['Person', 'Organization']],
+        'then' => ['patterns' => ['mainEntity.@type' => '~^(Person|Organization)$~D']],
+    ]],
     'nested' => [
         'mainEntity' => [
             // "alternateName" fulfils the requirement when there is no name.

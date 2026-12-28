@@ -132,16 +132,25 @@ final class RuleTable
             }
         }
 
-        foreach (['dates' => 'full_date', 'urls' => 'url', 'numbers' => 'number'] as $key => $text) {
+        foreach (['dates' => 'full_date', 'urls' => 'url', 'numbers' => 'number', 'wholeNumbers' => 'whole_number', 'unique' => 'unique'] as $key => $text) {
             foreach (self::strings($rules[$key] ?? []) as $path) {
                 $this->note($base . $path, $qualified($path, $this->language->text($text)));
             }
         }
 
-        foreach (['minItems' => 'min_items', 'greaterThan' => 'greater_than'] as $key => $text) {
+        foreach (self::map($rules['between'] ?? []) as $path => $range) {
+            $this->note($base . $path, $qualified($path, $this->language->text('between', ...self::limits($range))));
+        }
+
+        foreach (['minItems' => 'min_items', 'maxItems' => 'max_items', 'greaterThan' => 'greater_than'] as $key => $text) {
             foreach (self::map($rules[$key] ?? []) as $path => $limit) {
-                $this->note($base . $path, $qualified($path, $this->language->text($text, is_scalar($limit) ? (string) $limit : '')));
+                $words = $key === 'maxItems' && $limit === 1 ? 'one_item' : $text;
+                $this->note($base . $path, $qualified($path, $this->language->text($words, is_scalar($limit) ? (string) $limit : '')));
             }
+        }
+
+        foreach (array_keys(self::map($rules['sameType'] ?? [])) as $path) {
+            $this->note($base . $path, $qualified($path, $this->language->text('same_type')));
         }
 
         foreach (['patterns', 'recommendedPatterns'] as $key) {
@@ -153,6 +162,14 @@ final class RuleTable
         foreach (self::sets($rules['conditional'] ?? []) as $rule) {
             $if = self::map($rule['if'] ?? []);
             $then = self::map($rule['then'] ?? []);
+
+            // "Only these types, when it is of none of them" is said by the types alone.
+            if (self::restrictsType($if, $then)) {
+                $this->collect($then, $base, $when);
+
+                continue;
+            }
+
             $both = [...$when, [
                 'path' => ($if['present'] ?? null) === false && is_string($if['path'] ?? null) ? $base . $if['path'] : null,
                 'text' => $this->condition($if),
@@ -163,6 +180,18 @@ final class RuleTable
                 $this->collect(self::map($set), $base . $path . '.', $both);
             }
         }
+    }
+
+    /**
+     * @param array<string, mixed> $if
+     * @param array<string, mixed> $then
+     */
+    private static function restrictsType(array $if, array $then): bool
+    {
+        $path = $if['path'] ?? null;
+
+        return isset($if['lacksType']) && is_string($path)
+            && array_keys($then) === ['patterns'] && array_keys(self::map($then['patterns'])) === [$path . '.@type'];
     }
 
     /**
@@ -361,7 +390,10 @@ final class RuleTable
 
         $values = array_values(array_unique(array_map(
             static fn(mixed $value): string => '`' . (is_string($value)
-                ? preg_replace('~^https?://schema\.org/~', '', $value)
+                // Another spelling of the same value is not worth listing.
+                ? strtolower(preg_replace('~^https?://schema\.org/~', '', $value) ?? '') === strtolower($value) && $operator === 'equals'
+                    ? strtolower($value)
+                    : preg_replace('~^https?://schema\.org/~', '', $value)
                 : json_encode($value, JSON_THROW_ON_ERROR)) . '`',
             is_array($expected) ? $expected : [$expected],
         )));
@@ -391,6 +423,17 @@ final class RuleTable
         }
 
         return $this->language->text(count($values) === 1 ? 'value' : 'values', '`' . implode('`, `', $values) . '`');
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function limits(mixed $range): array
+    {
+        return array_values(array_map(
+            static fn(mixed $limit): string => is_scalar($limit) ? (string) $limit : '',
+            is_array($range) ? $range : [],
+        ));
     }
 
     /**

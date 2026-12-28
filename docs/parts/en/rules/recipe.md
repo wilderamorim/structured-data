@@ -98,13 +98,14 @@ Plain text is accepted too. When it is a node:
 | `interactionStatistic.userInteractionCount` | Recommended | The number | Number |
 | `publication.isLiveBroadcast` | **Required** | Whether it is, was or will be live | True or false |
 | `publication.startDate` | **Required** | When it starts | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
-| `publication.endDate` | **Required** | When it ends | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `publication.endDate` | Recommended | When it ends | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
 | `hasPart.name` | **Required** | Name | Text |
 | `hasPart.startOffset` | **Required** | Second where the clip starts | Number |
 | `hasPart.url` | **Required** | Address of the page | Absolute URL |
 | `hasPart.endOffset` | Recommended | Second where the clip ends | Number |
 | `potentialAction.target` | **Required** | The address of the action | URL with `{seek_to_second_number}` in it when `target` is not a `EntryPoint` |
-| `potentialAction.startOffset-input` | **Required** | Describes the second Google sends | Text |
+| `potentialAction.startOffset-input` | **Required** | Describes the second Google sends | Only `required name=seek_to_second_number` |
+| `potentialAction.target.urlTemplate` | Optional | Address the action opens | URL with `{seek_to_second_number}` in it when `target` is a `EntryPoint` |
 
 :::
 

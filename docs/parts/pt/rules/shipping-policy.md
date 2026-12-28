@@ -19,9 +19,9 @@ Gerado das regras do perfil `shipping-policy`, que seguem [esta página do Googl
 | `cutoffTime` | Recomendada | Pedidos depois desse horário contam para o dia seguinte | Horário |
 | `duration` | Recomendada | Quanto tempo dura | `Duration` ou `QuantitativeValue` |
 | `duration.unitCode` | **Obrigatória** | Unidade do valor | Um destes: `DAY`, `d` |
-| `duration.value` | **Pelo menos uma**, veja acima | O valor | Verdadeiro ou falso, número, `QualitativeValue`, `StructuredValue` ou texto |
-| `duration.maxValue` | **Pelo menos uma**, veja acima<br>**Não permitida** quando `value` é informada | Valor máximo | Número |
-| `duration.minValue` | **Não permitida** quando `value` é informada | Valor mínimo | Número |
+| `duration.value` | **Pelo menos uma**, veja acima | O valor | Número inteiro, zero ou mais |
+| `duration.maxValue` | **Pelo menos uma**, veja acima<br>**Não permitida** quando `value` é informada | Valor máximo | Número inteiro, zero ou mais |
+| `duration.minValue` | **Não permitida** quando `value` é informada | Valor mínimo | Número inteiro, zero ou mais |
 
 :::
 
@@ -73,8 +73,8 @@ Gerado das regras do perfil `shipping-policy`, que seguem [esta página do Googl
 
 | Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `orderPercentage` | **Pelo menos uma**, veja acima | Frete como fração do valor do pedido | Número |
-| `weightPercentage` | **Pelo menos uma**, veja acima | Frete como fração do peso | Número |
+| `orderPercentage` | **Pelo menos uma**, veja acima | Frete como fração do valor do pedido | Número de 0 a 1 |
+| `weightPercentage` | **Pelo menos uma**, veja acima | Frete como fração do peso | Número de 0 a 1 |
 
 :::
 

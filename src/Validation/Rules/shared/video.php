@@ -6,6 +6,8 @@ declare(strict_types=1);
 /** @var string $duration */
 $duration = require __DIR__ . '/duration.php';
 
+$seek = '~^https?://\S*\{seek_to_second_number\}\S*$~D';
+
 return [
     'required' => ['name', 'thumbnailUrl', 'uploadDate'],
     'recommended' => ['description', 'duration', 'interactionStatistic'],
@@ -24,7 +26,9 @@ return [
         // The LIVE badge.
         'publication' => [
             'types' => ['BroadcastEvent'],
-            'required' => ['isLiveBroadcast', 'startDate', 'endDate'],
+            'required' => ['isLiveBroadcast', 'startDate'],
+            // "endDate" is only required once the stream is over, which the data does not say.
+            'recommended' => ['endDate'],
             'dates' => ['startDate', 'endDate'],
         ],
         // Key moments.
@@ -38,10 +42,12 @@ return [
         'potentialAction' => [
             'types' => ['SeekToAction'],
             'required' => ['target', 'startOffset-input'],
-            'conditional' => [[
-                'if' => ['path' => 'target', 'lacksType' => 'EntryPoint'],
-                'then' => ['patterns' => ['target' => '~^https?://\S*\{seek_to_second_number\}\S*$~D']],
-            ]],
+            // A warning: the same may be written as a PropertyValueSpecification.
+            'recommendedPatterns' => ['startOffset-input' => '~^required name=seek_to_second_number$~D'],
+            'conditional' => [
+                ['if' => ['path' => 'target', 'lacksType' => 'EntryPoint'], 'then' => ['patterns' => ['target' => $seek]]],
+                ['if' => ['path' => 'target', 'type' => 'EntryPoint'], 'then' => ['patterns' => ['target.urlTemplate' => $seek]]],
+            ],
         ],
     ],
 ];

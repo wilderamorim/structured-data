@@ -20,10 +20,13 @@ final class Document
     public const MAX_ISSUES = 20_000;
 
     /** No node has this many types; past it, each rule would take too long. */
-    private const MAX_TYPES = 50;
+    public const MAX_TYPES = 50;
 
     /** Whether a property was written with the schema.org prefix, which is not interpreted. */
     public bool $prefixedProperties = false;
+
+    /** Whether a node had more than MAX_TYPES types, and the others were left out. */
+    public readonly bool $typesDropped;
 
     /** Whether not everything was checked. */
     private bool $truncated = false;
@@ -47,7 +50,9 @@ final class Document
      */
     public function __construct(array $data)
     {
-        $data = self::withoutTypePrefix($data);
+        $dropped = false;
+        $data = self::withoutTypePrefix($data, $dropped);
+        $this->typesDropped = $dropped;
         $nodes = [];
 
         foreach ($data !== [] && array_is_list($data) ? $data : [$data] as $item) {
@@ -73,7 +78,14 @@ final class Document
         }
 
         $this->nodes = $nodes;
-        $this->indexIds($nodes);
+        $stubs = [];
+        $this->indexIds($nodes, $stubs);
+
+        // What a reference says, such as a type, only fills what the description of the node does not.
+        foreach ($stubs as $id => $stub) {
+            $this->index[$id] ??= [];
+            $this->index[$id] += $stub;
+        }
     }
 
     public function isTruncated(): bool
@@ -222,15 +234,21 @@ final class Document
      *
      * @return array<array-key, mixed>
      */
-    private static function withoutTypePrefix(array $values): array
+    private static function withoutTypePrefix(array $values, bool &$dropped): array
     {
         foreach ($values as $key => $value) {
             if ($key === '@type') {
-                $value = preg_replace('~^(?:https?://schema\.org/|schema:)~', '', is_array($value)
-                    ? array_slice(array_values(array_unique(array_filter($value, is_string(...)))), 0, self::MAX_TYPES)
-                    : (is_string($value) ? $value : ''));
+                if (is_array($value)) {
+                    $value = array_values(array_unique(array_filter($value, is_string(...))));
+                    $dropped = $dropped || count($value) > self::MAX_TYPES;
+                    $value = array_slice($value, 0, self::MAX_TYPES);
+                } elseif (! is_string($value)) {
+                    $value = '';
+                }
+
+                $value = preg_replace('~^(?:https?://schema\.org/|schema:)~', '', $value);
             } elseif (is_array($value)) {
-                $value = self::withoutTypePrefix($value);
+                $value = self::withoutTypePrefix($value, $dropped);
             }
 
             $values[$key] = $value;
@@ -241,20 +259,25 @@ final class Document
 
     /**
      * @param array<array-key, mixed> $values
+     * @param array<string, array<array-key, mixed>> $stubs filled with the ids that only come with a type
      */
-    private function indexIds(array $values): void
+    private function indexIds(array $values, array &$stubs): void
     {
         $id = $values['@id'] ?? null;
 
-        if (is_string($id) && array_diff(array_keys($values), ['@id']) !== []) {
-            // Added in place: a copy for each repetition of an id would take quadratic time.
-            $this->index[$id] ??= [];
-            $this->index[$id] += $values;
+        if (is_string($id)) {
+            if (array_diff(array_keys($values), ['@id', '@type']) !== []) {
+                // Added in place: a copy for each repetition of an id would take quadratic time.
+                $this->index[$id] ??= [];
+                $this->index[$id] += $values;
+            } elseif (isset($values['@type'])) {
+                $stubs[$id] ??= $values;
+            }
         }
 
         foreach ($values as $value) {
             if (is_array($value)) {
-                $this->indexIds($value);
+                $this->indexIds($value, $stubs);
             }
         }
     }

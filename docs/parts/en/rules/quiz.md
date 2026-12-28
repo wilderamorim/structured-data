@@ -10,9 +10,10 @@ Generated from the rules of the `quiz` profile, which follow [this Google page](
 
 | Property | Level | What it is | Value |
 |---|---|---|---|
-| `acceptedAnswer` | **Required** | The right or accepted answer | `Answer` or `ItemList` |
+| `acceptedAnswer` | **Required** | The right or accepted answer | Only one when `eduQuestionType` is `flashcard` |
 | `eduQuestionType` | **Required** | Kind of question | Only `Flashcard` |
 | `text` | **Required** | The text | Text |
+| `acceptedAnswer.@type` | Optional | The schema.org type | Only `Answer` |
 | `acceptedAnswer.text` | **Required** | The text | Text |
 
 :::

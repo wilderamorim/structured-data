@@ -33,7 +33,7 @@ Generated from the rules of the `vacation-rental` profile, which follow [this Go
 | `geo.longitude` | **At least one**, see above | Longitude | Number |
 | `containsPlace.amenityFeature.name` | Optional | Name | One of `ac`, `airportShuttle`, `balcony`, `beachAccess`, `childFriendly`, `crib`, `elevator`, `fireplace`, `freeBreakfast`, `gymFitnessEquipment`, `heating`, `hotTub`, `instantBookable`, `ironingBoard`, `kitchen`, `microwave`, `outdoorGrill`, `ovenStove`, `patio`, `petsAllowed`, `pool`, `privateBeachAccess`, `selfCheckinCheckout`, `smokingAllowed`, `tv`, `washerDryer`, `wheelchairAccessible`, `wifi`, `internetType`, `parkingType`, `poolType`, `licenseNum` |
 | `containsPlace.floorSize.unitCode` | Optional | Unit of the value | One of `FTK`, `SQFT`, `MTK`, `SQM` |
-| `review.contentReferenceTime` | **Required** when `address.addressCountry` is `FR` | When the reviewed stay started | Date with time |
+| `review.contentReferenceTime` | **Required** when `address.addressCountry` is `fr` | When the reviewed stay started | Date with time |
 
 ::: details Inside `address`
 

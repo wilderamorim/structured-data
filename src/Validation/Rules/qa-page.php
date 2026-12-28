@@ -15,7 +15,8 @@ return [
             'types' => ['Question'],
             'required' => ['name', 'answerCount'],
             'recommended' => ['author', 'datePublished', 'text', 'upvoteCount'],
-            'numbers' => ['answerCount', 'upvoteCount', 'commentCount'],
+            'numbers' => ['upvoteCount', 'commentCount'],
+            'wholeNumbers' => ['answerCount'],
             'dates' => ['datePublished', 'dateModified'],
             'recommendedPatterns' => ['digitalSourceType' => $qa['source']],
             // A question nobody answered yet says so with a count of 0.

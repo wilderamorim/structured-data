@@ -15,11 +15,14 @@ return [
     'required' => ['itemListElement'],
     // "You must mark up at least three courses."
     'minItems' => ['itemListElement' => 3],
+    // "Every item must have a unique URL."
+    'unique' => ['itemListElement.url', 'itemListElement.item.url'],
     'nested' => [
         'itemListElement' => [
             'required' => ['position'],
             'oneOf' => [['url', 'item']],
-            'numbers' => ['position'],
+            'wholeNumbers' => ['position'],
+            'greaterThan' => ['position' => 0],
             'urls' => ['url'],
             // Only courses. A second type next to Course is fine.
             'conditional' => [[

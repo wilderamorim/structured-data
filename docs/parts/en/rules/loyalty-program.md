@@ -15,6 +15,6 @@ Generated from the rules of the `loyalty-program` profile, which follow [this Go
 | `hasTierBenefit` | **Required** | What members of the tier get | One of `TierBenefitLoyaltyPoints`, `TierBenefitLoyaltyPrice` |
 | `hasTierRequirement` | Recommended | What it takes to join the tier | `CreditCard`, `MonetaryAmount`, text or `UnitPriceSpecification` |
 | `url` | Recommended | Address of the page | Absolute URL |
-| `membershipPointsEarned` | Recommended when `hasTierBenefit` is `TierBenefitLoyaltyPoints` | Points a member earns | Number or `QuantitativeValue` |
+| `membershipPointsEarned` | Recommended when `hasTierBenefit` is `TierBenefitLoyaltyPoints` or `tierbenefitloyaltypoints` | Points a member earns | Number or `QuantitativeValue` |
 
 :::

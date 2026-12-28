@@ -33,7 +33,7 @@ Gerado das regras do perfil `vacation-rental`, que seguem [esta página do Googl
 | `geo.longitude` | **Pelo menos uma**, veja acima | Longitude | Número |
 | `containsPlace.amenityFeature.name` | Opcional | Nome | Um destes: `ac`, `airportShuttle`, `balcony`, `beachAccess`, `childFriendly`, `crib`, `elevator`, `fireplace`, `freeBreakfast`, `gymFitnessEquipment`, `heating`, `hotTub`, `instantBookable`, `ironingBoard`, `kitchen`, `microwave`, `outdoorGrill`, `ovenStove`, `patio`, `petsAllowed`, `pool`, `privateBeachAccess`, `selfCheckinCheckout`, `smokingAllowed`, `tv`, `washerDryer`, `wheelchairAccessible`, `wifi`, `internetType`, `parkingType`, `poolType`, `licenseNum` |
 | `containsPlace.floorSize.unitCode` | Opcional | Unidade do valor | Um destes: `FTK`, `SQFT`, `MTK`, `SQM` |
-| `review.contentReferenceTime` | **Obrigatória** quando `address.addressCountry` é `FR` | Quando começou a estadia avaliada | Data com hora |
+| `review.contentReferenceTime` | **Obrigatória** quando `address.addressCountry` é `fr` | Quando começou a estadia avaliada | Data com hora |
 
 ::: details Dentro de `address`
 

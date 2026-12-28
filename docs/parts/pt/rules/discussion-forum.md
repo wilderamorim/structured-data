@@ -36,7 +36,7 @@ Gerado das regras do perfil `discussion-forum`, que seguem [esta página do Goog
 
 ::: details Dentro de `comment`
 
-- Pelo menos uma destas é **obrigatória**: `text`, `image` ou `video` quando `creativeWorkStatus` não é informada.
+- Pelo menos uma destas é **obrigatória**: `text`, `image` ou `video` quando `creativeWorkStatus` não é `Deleted`.
 
 | Propriedade | Nível | O que é | Valor |
 |---|---|---|---|

@@ -14,6 +14,15 @@ return [
             'types' => ['Question'],
             'required' => ['acceptedAnswer', 'eduQuestionType', 'text'],
             'patterns' => ['eduQuestionType' => '~^Flashcard$~D'],
+            // "There must only be one acceptedAnswer property per Question type."
+            // Practice problems are quizzes too, and may have several.
+            'conditional' => [[
+                'if' => ['path' => 'eduQuestionType', 'equals' => 'Flashcard'],
+                'then' => ['maxItems' => ['acceptedAnswer' => 1]],
+            ], [
+                'if' => ['path' => 'acceptedAnswer', 'lacksType' => 'Answer'],
+                'then' => ['patterns' => ['acceptedAnswer.@type' => '~^Answer$~D']],
+            ]],
             'nested' => ['acceptedAnswer' => ['required' => ['text']]],
         ],
         'educationalAlignment' => ['recommended' => ['alignmentType', 'targetName']],

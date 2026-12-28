@@ -3,13 +3,15 @@ Generated from the rules of the `carousel-beta` profile, which follow [this Goog
 | Property | Level | What it is | Value |
 |---|---|---|---|
 | `itemListElement` | **Required** | The items, in order | At least 3 items |
+| `itemListElement.item.url` | Optional | Address of the page | Absolute URL<br>No repeated values |
 
 ::: details Inside `itemListElement`
 
 | Property | Level | What it is | Value |
 |---|---|---|---|
 | `item` | **Required** | The page or thing in this position | `Thing` |
-| `position` | **Required** | Place in the list, starting at 1 | Number |
+| `position` | **Required** | Place in the list, starting at 1 | Whole number, zero or more<br>Greater than 0 |
+| `item.@type` | Optional | The schema.org type | One of `LocalBusiness`, `Product`, `Event` |
 
 :::
 

@@ -46,6 +46,12 @@ enum Language: string
         'number' => ['en' => 'Number', 'pt' => 'Número'],
         'min_items' => ['en' => 'At least %s items', 'pt' => 'Pelo menos %s itens'],
         'greater_than' => ['en' => 'Greater than %s', 'pt' => 'Maior que %s'],
+        'max_items' => ['en' => 'At most %s items', 'pt' => 'No máximo %s itens'],
+        'one_item' => ['en' => 'Only one', 'pt' => 'Só um'],
+        'same_type' => ['en' => 'All items of the same type', 'pt' => 'Todos os itens do mesmo tipo'],
+        'unique' => ['en' => 'No repeated values', 'pt' => 'Sem valores repetidos'],
+        'whole_number' => ['en' => 'Whole number, zero or more', 'pt' => 'Número inteiro, zero ou mais'],
+        'between' => ['en' => 'Number from %1$s to %2$s', 'pt' => 'Número de %1$s a %2$s'],
         'value' => ['en' => 'Only %s', 'pt' => 'Só %s'],
         'values' => ['en' => 'One of %s', 'pt' => 'Um destes: %s'],
         'inside' => ['en' => 'Inside `%s`', 'pt' => 'Dentro de `%s`'],
@@ -62,6 +68,7 @@ enum Language: string
         'present' => ['en' => '`%s` is given', 'pt' => '`%s` é informada'],
         'absent' => ['en' => '`%s` is missing', 'pt' => '`%s` não é informada'],
         'is_equals' => ['en' => '`%1$s` is %2$s', 'pt' => '`%1$s` é %2$s'],
+        'is_lacks' => ['en' => '`%1$s` is not %2$s', 'pt' => '`%1$s` não é %2$s'],
         'is_only' => ['en' => '`%1$s` is only %2$s', 'pt' => '`%1$s` é só %2$s'],
         'is_type' => ['en' => '`%1$s` is a %2$s', 'pt' => '`%1$s` é um %2$s'],
         'is_lacksType' => ['en' => '`%1$s` is not a %2$s', 'pt' => '`%1$s` não é um %2$s'],
@@ -88,11 +95,15 @@ enum Language: string
         '~^[a-z]{2}$~D' => ['en' => 'Two-letter language code, such as `en`', 'pt' => 'Código do idioma com duas letras, como `pt`'],
         '~^\d{13}$~D' => ['en' => 'ISBN of 13 digits', 'pt' => 'ISBN de 13 dígitos'],
         '~^\S+$~uD' => ['en' => 'No spaces', 'pt' => 'Sem espaços'],
-        '~^.{1,99}$~su' => ['en' => 'Shorter than 100 characters', 'pt' => 'Menos de 100 caracteres'],
-        '~^.{50,5000}$~su' => ['en' => '50 to 5000 characters', 'pt' => 'De 50 a 5000 caracteres'],
+        '~^.{1,99}$~Dsu' => ['en' => 'Shorter than 100 characters', 'pt' => 'Menos de 100 caracteres'],
+        '~^.{50,5000}$~Dsu' => ['en' => '50 to 5000 characters', 'pt' => 'De 50 a 5000 caracteres'],
         '~^(?!VideoGame$)~' => [
             'en' => 'Needs a second type, such as `MobileApplication`',
             'pt' => 'Precisa de um segundo tipo, como `MobileApplication`',
+        ],
+        '~^required name=seek_to_second_number$~D' => [
+            'en' => 'Only `required name=seek_to_second_number`',
+            'pt' => 'Só `required name=seek_to_second_number`',
         ],
         '~^math solver$~iD' => ['en' => 'Only `Math solver`', 'pt' => 'Só `Math solver`'],
         '~\{math_expression_string\}~' => [
@@ -103,7 +114,7 @@ enum Language: string
             'en' => 'URL with `{seek_to_second_number}` in it',
             'pt' => 'URL com `{seek_to_second_number}` no meio',
         ],
-        '~^P(?!$)(\d+Y)?(\d+M)?(\d+W)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+(\.\d+)?S)?)?$~D' => [
+        '~^P(?!$)(?!.*\d[.,]\d+[YMWDHS].)(\d+([.,]\d+)?Y)?(\d+([.,]\d+)?M)?(\d+([.,]\d+)?W)?(\d+([.,]\d+)?D)?(T(?=\d)(\d+([.,]\d+)?H)?(\d+([.,]\d+)?M)?(\d+([.,]\d+)?S)?)?$~D' => [
             'en' => 'ISO 8601 duration, such as `PT1H30M`',
             'pt' => 'Duração ISO 8601, como `PT1H30M`',
         ],
@@ -111,7 +122,7 @@ enum Language: string
             'en' => 'Time, such as `08:00`',
             'pt' => 'Horário, como `08:00`',
         ],
-        '/^(\.-?[_a-zA-Z\x{80}-\x{10FFFF}][-_a-zA-Z0-9\x{80}-\x{10FFFF}]*)+$/Du' => [
+        '/^(\.(?:--|-?[_a-zA-Z\x{80}-\x{10FFFF}])[-_a-zA-Z0-9\x{80}-\x{10FFFF}]*)+$/Du' => [
             'en' => 'Class selector, such as `.paywall`',
             'pt' => 'Seletor de classe, como `.paywall`',
         ],

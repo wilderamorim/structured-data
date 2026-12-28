@@ -6,6 +6,7 @@ declare(strict_types=1);
 $days = [
     'required' => ['minValue', 'maxValue', 'unitCode'],
     'patterns' => ['unitCode' => '~^(DAY|d)$~D'],
+    'wholeNumbers' => ['minValue', 'maxValue'],
 ];
 
 return [

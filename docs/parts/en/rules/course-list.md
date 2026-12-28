@@ -3,6 +3,8 @@ Generated from the rules of the `course-list` profile, which follow [this Google
 | Property | Level | What it is | Value |
 |---|---|---|---|
 | `itemListElement` | **Required** | The items, in order | At least 3 items |
+| `itemListElement.url` | Optional | Address of the page | Absolute URL<br>No repeated values |
+| `itemListElement.item.url` | Optional | Address of the page | Absolute URL<br>No repeated values |
 
 ::: details Inside `itemListElement`
 
@@ -10,10 +12,10 @@ Generated from the rules of the `course-list` profile, which follow [this Google
 
 | Property | Level | What it is | Value |
 |---|---|---|---|
-| `position` | **Required** | Place in the list, starting at 1 | Number |
+| `position` | **Required** | Place in the list, starting at 1 | Whole number, zero or more<br>Greater than 0 |
 | `url` | **At least one**, see above | Address of the page | Absolute URL |
 | `item` | **At least one**, see above | The page or thing in this position | `Thing` |
-| `item.@type` | Optional | The schema.org type | Only `Course` when `item` is not a `Course` |
+| `item.@type` | Optional | The schema.org type | Only `Course` |
 
 :::
 

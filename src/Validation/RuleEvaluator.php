@@ -69,6 +69,9 @@ final class RuleEvaluator
         }
 
         $this->minItems($rules->minItems, $node, $prefix);
+        $this->maxItems($rules->maxItems, $node, $prefix);
+        $this->unique($rules->unique, $node, $prefix);
+        $this->sameType($rules->sameType, $node, $prefix);
         $this->formats($rules, $node, $prefix);
 
         foreach ($rules->conditional as [$condition, $then]) {
@@ -221,6 +224,88 @@ final class RuleEvaluator
     }
 
     /**
+     * @param array<string, int> $maxItems
+     * @param array<array-key, mixed> $node
+     */
+    private function maxItems(array $maxItems, array $node, string $prefix): void
+    {
+        foreach ($maxItems as $path => $maximum) {
+            foreach ($this->document->lookup($node, $path, $prefix) as [$found, $value]) {
+                $count = $value === null ? 0 : count(Document::items($value, $found));
+
+                if ($count > $maximum) {
+                    $this->add(Level::Error, 'max_items', $found, sprintf(
+                        '"%s" takes at most %d items, got %d.',
+                        $path,
+                        $maximum,
+                        $count,
+                    ));
+                }
+            }
+        }
+    }
+
+    /**
+     * @param list<string> $paths
+     * @param array<array-key, mixed> $node
+     */
+    private function unique(array $paths, array $node, string $prefix): void
+    {
+        foreach ($paths as $path) {
+            $seen = [];
+
+            foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
+                if (! is_string($value)) {
+                    continue;
+                }
+
+                if (isset($seen[$value])) {
+                    $this->add(Level::Error, 'duplicate_value', $found, sprintf(
+                        '"%s" repeats a value that has to be unique: "%s".',
+                        $found,
+                        Format::excerpt($value),
+                    ));
+                }
+
+                $seen[$value] = true;
+            }
+        }
+    }
+
+    /**
+     * The values of a path have to be of the same one of the listed types; subtypes count as their type.
+     *
+     * @param array<string, list<string>> $sameType
+     * @param array<array-key, mixed> $node
+     */
+    private function sameType(array $sameType, array $node, string $prefix): void
+    {
+        foreach ($sameType as $path => $types) {
+            $typed = [];
+            $seen = [];
+
+            foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
+                $value = is_array($value) ? $this->document->resolve($value) : null;
+                $matching = $value === null ? [] : Types::matching($types, Types::of($value));
+
+                if ($matching !== []) {
+                    $typed[] = $found;
+                    $seen[implode(' ', $matching)] = true;
+                }
+            }
+
+            if (count($seen) > 1) {
+                foreach ($typed as $found) {
+                    $this->add(Level::Error, 'mixed_types', $found . '.@type', sprintf(
+                        'All items of "%s" have to be of the same type.',
+                        $path,
+                    ));
+                }
+            }
+        }
+    }
+
+    /**
      * @param array<array-key, mixed> $node
      */
     private function formats(RuleSet $rules, array $node, string $prefix): void
@@ -253,6 +338,32 @@ final class RuleEvaluator
                     $this->add(Level::Error, 'invalid_value', $found, sprintf(
                         '"%s" has to be a number: "%s".',
                         $found,
+                        Format::excerpt(is_scalar($value) ? (string) $value : get_debug_type($value)),
+                    ));
+                }
+            }
+        }
+
+        foreach ($rules->wholeNumbers as $path) {
+            foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
+                if (! is_numeric($value) || $value < 0 || (float) $value !== floor((float) $value)) {
+                    $this->add(Level::Error, 'invalid_value', $found, sprintf(
+                        '"%s" has to be a whole number, zero or more: "%s".',
+                        $found,
+                        Format::excerpt(is_scalar($value) ? (string) $value : get_debug_type($value)),
+                    ));
+                }
+            }
+        }
+
+        foreach ($rules->between as $path => [$lowest, $highest]) {
+            foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
+                if (! is_numeric($value) || $value < $lowest || $value > $highest) {
+                    $this->add(Level::Error, 'invalid_value', $found, sprintf(
+                        '"%s" has to be a number from %s to %s: "%s".',
+                        $found,
+                        $lowest,
+                        $highest,
                         Format::excerpt(is_scalar($value) ? (string) $value : get_debug_type($value)),
                     ));
                 }

@@ -36,7 +36,7 @@ Generated from the rules of the `discussion-forum` profile, which follow [this G
 
 ::: details Inside `comment`
 
-- At least one of these is **required**: `text`, `image` or `video` when `creativeWorkStatus` is missing.
+- At least one of these is **required**: `text`, `image` or `video` when `creativeWorkStatus` is not `Deleted`.
 
 | Property | Level | What it is | Value |
 |---|---|---|---|

@@ -13,7 +13,7 @@ $comment = [
     'required' => ['author', 'datePublished'],
     // A deleted comment stays in the thread without its content.
     'conditional' => [[
-        'if' => ['path' => 'creativeWorkStatus', 'present' => false],
+        'if' => ['path' => 'creativeWorkStatus', 'lacks' => 'Deleted'],
         'then' => ['oneOf' => [['text', 'image', 'video']]],
     ]],
     'dates' => ['datePublished', 'dateModified'],

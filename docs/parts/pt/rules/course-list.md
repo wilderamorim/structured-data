@@ -3,6 +3,8 @@ Gerado das regras do perfil `course-list`, que seguem [esta página do Google](h
 | Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
 | `itemListElement` | **Obrigatória** | Os itens, em ordem | Pelo menos 3 itens |
+| `itemListElement.url` | Opcional | Endereço da página | URL absoluta<br>Sem valores repetidos |
+| `itemListElement.item.url` | Opcional | Endereço da página | URL absoluta<br>Sem valores repetidos |
 
 ::: details Dentro de `itemListElement`
 
@@ -10,10 +12,10 @@ Gerado das regras do perfil `course-list`, que seguem [esta página do Google](h
 
 | Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `position` | **Obrigatória** | Posição na lista, começando em 1 | Número |
+| `position` | **Obrigatória** | Posição na lista, começando em 1 | Número inteiro, zero ou mais<br>Maior que 0 |
 | `url` | **Pelo menos uma**, veja acima | Endereço da página | URL absoluta |
 | `item` | **Pelo menos uma**, veja acima | A página ou coisa nesta posição | `Thing` |
-| `item.@type` | Opcional | O tipo do schema.org | Só `Course` quando `item` não é um `Course` |
+| `item.@type` | Opcional | O tipo do schema.org | Só `Course` |
 
 :::
 

@@ -220,4 +220,36 @@ final class StructuredData
     {
         return Recipes\CookingRecipe::from($data);
     }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function movie(array|object|null $data = null): Recipes\Movie
+    {
+        return Recipes\Movie::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function carousel(array|object|null $data = null): Recipes\Carousel
+    {
+        return Recipes\Carousel::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function course(array|object|null $data = null): Recipes\Course
+    {
+        return Recipes\Course::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function courseList(array|object|null $data = null): Recipes\CourseList
+    {
+        return Recipes\CourseList::from($data);
+    }
 }

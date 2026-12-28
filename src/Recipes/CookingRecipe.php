@@ -52,7 +52,8 @@ final class CookingRecipe extends Recipe
     public function keywords(string|Stringable|null ...$keywords): static
     {
         $current = $this->node->get('keywords');
-        $words = array_filter(array_map(strval(...), [$current, ...$keywords]), static fn(string $word): bool => $word !== '');
+        $words = [is_string($current) ? $current : '', ...array_map(strval(...), $keywords)];
+        $words = array_filter($words, static fn(string $word): bool => $word !== '');
 
         return $this->put('keywords', implode(', ', $words));
     }
@@ -150,6 +151,7 @@ final class CookingRecipe extends Recipe
                     throw new InvalidArgumentException(sprintf('Unknown key "%s" in a step.', implode('", "', $unknown)));
                 }
 
+                /** @var array{text?: string|null, name?: string|null, url?: string|null, image?: string|null, video?: object|array<array-key, mixed>|null} $step */
                 $step = $this->howToStep(...$step);
             } elseif (! $step instanceof Node) {
                 $step = $this->howToStep(is_scalar($step) || $step instanceof Stringable ? (string) $step : throw new InvalidArgumentException(

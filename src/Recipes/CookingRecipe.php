@@ -151,12 +151,15 @@ final class CookingRecipe extends Recipe
                     throw new InvalidArgumentException(sprintf('Unknown key "%s" in a step.', implode('", "', $unknown)));
                 }
 
-                /** @var array{text?: string|null, name?: string|null, url?: string|null, image?: string|null, video?: object|array<array-key, mixed>|null} $step */
-                $step = $this->howToStep(...$step);
+                $step = $this->howToStep(
+                    self::text($step['text'] ?? null),
+                    self::text($step['name'] ?? null),
+                    self::text($step['url'] ?? null),
+                    self::text($step['image'] ?? null),
+                    is_array($step['video'] ?? null) || is_object($step['video'] ?? null) ? $step['video'] : null,
+                );
             } elseif (! $step instanceof Node) {
-                $step = $this->howToStep(is_scalar($step) || $step instanceof Stringable ? (string) $step : throw new InvalidArgumentException(
-                    'A step is a text, an array or a node.',
-                ));
+                $step = $this->howToStep(self::text($step));
             }
 
             if ($step !== null) {
@@ -190,6 +193,15 @@ final class CookingRecipe extends Recipe
     protected function createNode(): Node
     {
         return Schema::recipe();
+    }
+
+    private static function text(mixed $value): ?string
+    {
+        if ($value === null || is_scalar($value) || $value instanceof Stringable) {
+            return $value === null ? null : (string) $value;
+        }
+
+        throw new InvalidArgumentException('A step is a text, an array or a node; its parts are text.');
     }
 
     /**

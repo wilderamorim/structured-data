@@ -194,4 +194,12 @@ final class StructuredData
     {
         return Recipes\VacationRental::from($data);
     }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function video(array|object|null $data = null): Recipes\Video
+    {
+        return Recipes\Video::from($data);
+    }
 }

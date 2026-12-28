@@ -6,7 +6,9 @@ namespace ElePHPant\StructuredData\Tests\Validation;
 
 use ElePHPant\StructuredData\Validation\Format;
 use ElePHPant\StructuredData\Validation\Issue;
+use ElePHPant\StructuredData\Validation\Profile;
 use ElePHPant\StructuredData\Validation\Validator;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -256,6 +258,27 @@ final class GoogleRulesTest extends TestCase
         $report = (new Validator())->validate(['@type' => $types]);
 
         self::assertContains('types_omitted', array_map(static fn(Issue $issue): string => $issue->code, $report->notices()));
+    }
+
+    public function testAnotherSpellingOfTheSeekPlaceholderIsAWarning(): void
+    {
+        $report = (new Validator())->validate(['@type' => 'VideoObject', 'potentialAction' => [
+            '@type' => 'SeekToAction', 'target' => self::URL . '?t={seek_to_second_number}', 'startOffset-input' => 'invalid',
+        ]]);
+
+        self::assertContains('potentialAction.startOffset-input', array_map(static fn(Issue $issue): string => $issue->path, $report->warnings()));
+    }
+
+    public function testTheListsOfAConditionHoldPropertyNames(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        Profile::fromArray('x', [
+            'types' => ['Thing'],
+            'source' => self::URL,
+            'checked' => '2026-12-28',
+            'when' => [['path' => 'name', 'lacksItem' => ['with' => [[]], 'without' => []]]],
+        ]);
     }
 
     #[DataProvider('urls')]

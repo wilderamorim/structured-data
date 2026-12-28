@@ -87,6 +87,30 @@ final class MetaTest extends MetaTestCase
         );
     }
 
+    public function testTheLastOfOppositeRobotsDirectivesWins(): void
+    {
+        self::assertSame(['index'], self::values(StructuredData::meta()->noindex()->robots('index'), 'robots'));
+        self::assertSame(['noindex'], self::values(StructuredData::meta()->robots('index')->noindex(), 'robots'));
+        self::assertSame(['follow'], self::values(StructuredData::meta()->nofollow()->robots('follow'), 'robots'));
+        self::assertSame(['nofollow'], self::values(StructuredData::meta()->robots('follow')->nofollow(), 'robots'));
+        self::assertSame(['all'], self::values(StructuredData::meta()->robots('none')->robots('all'), 'robots'));
+        self::assertSame(['none'], self::values(StructuredData::meta()->robots('all')->robots('none'), 'robots'));
+    }
+
+    public function testTheRobotsTagSetByNameReplacesTheDirectives(): void
+    {
+        self::assertSame([], self::values(StructuredData::meta()->noindex()->name('robots', null), 'robots'));
+        self::assertSame(
+            ['nofollow'],
+            self::values(StructuredData::meta()->noindex()->name('robots', 'index')->nofollow(), 'robots'),
+        );
+        // A variant with attributes is one more tag and leaves the directives.
+        self::assertSame(
+            ['noindex'],
+            self::values(StructuredData::meta()->noindex()->name('robots', null, ['data-bot' => 'a']), 'robots'),
+        );
+    }
+
     public function testAnUnknownImagePreviewSizeIsRefused(): void
     {
         $this->expectException(InvalidArgumentException::class);

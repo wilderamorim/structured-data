@@ -185,6 +185,9 @@ echo StructuredData::meta()->maxImagePreview('large')->maxSnippet(-1);
 <meta name="robots" content="max-image-preview:large, max-snippet:-1">
 ```
 
+Entre duas diretivas opostas, vale a última: `noindex()->robots('index')` imprime `index`. O `name('robots', ...)`
+substitui todas, e `name('robots', null)` remove a tag.
+
 Existem também `nofollow()`, `maxVideoPreview()` e `robots()`, que aceita qualquer diretiva.
 
 ## Outros idiomas

@@ -186,6 +186,9 @@ echo StructuredData::meta()->maxImagePreview('large')->maxSnippet(-1);
 <meta name="robots" content="max-image-preview:large, max-snippet:-1">
 ```
 
+The last of two opposite directives wins: `noindex()->robots('index')` prints `index`. `name('robots', ...)` replaces
+all of them, and `name('robots', null)` removes the tag.
+
 There are also `nofollow()`, `maxVideoPreview()` and `robots()`, which takes any directive.
 
 ## Other languages

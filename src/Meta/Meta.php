@@ -33,6 +33,16 @@ final class Meta implements Stringable
     /** Tags written with property rather than name, whichever method is used. */
     private const PROPERTIES = '~^(?:og|article|profile|book|video|music|payment|fb):~';
 
+    /** The robots directives that each one takes back. */
+    private const OPPOSITES = [
+        'index' => 'noindex',
+        'noindex' => 'index',
+        'follow' => 'nofollow',
+        'nofollow' => 'follow',
+        'all' => 'none',
+        'none' => 'all',
+    ];
+
     /** Tags followed by others that describe them, which leave with them. */
     private const ROOTS = ['og:image', 'og:video', 'og:audio', 'twitter:image'];
 
@@ -361,7 +371,8 @@ final class Meta implements Stringable
     }
 
     /**
-     * Directives of the robots tag. One with a value, such as "max-snippet:20", replaces the earlier value.
+     * Directives of the robots tag. One with a value, such as "max-snippet:20", replaces the earlier value, and one
+     * such as "index" takes back its opposite, "noindex". name('robots', ...) replaces them all.
      */
     public function robots(string ...$directives): self
     {
@@ -372,6 +383,7 @@ final class Meta implements Stringable
                 if ($directive !== '') {
                     $name = strtolower(trim(explode(':', $directive, 2)[0]));
                     $this->forget('robots');
+                    unset($this->robots[self::OPPOSITES[$name] ?? '']);
                     $this->robots[$name] = str_contains($directive, ':') ? $directive : $name;
                 }
             }
@@ -902,6 +914,10 @@ final class Meta implements Stringable
         }
 
         $key = $attributes === [] ? $name : $name . "\0" . serialize($attributes);
+
+        if ($name === 'robots' && $attributes === []) {
+            $this->robots = [];
+        }
 
         if ($contents !== []) {
             $this->custom[$key] = ['name' => $name, 'kind' => $kind, 'contents' => $contents, 'attributes' => $attributes];

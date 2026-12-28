@@ -165,9 +165,12 @@ echo $meta;
 
 - `og()` and `twitter()` change the tag of one network. Call them after the general method, because `title()` called later
   replaces what they set.
-- `null` or an empty text goes back to the recipe.
+- `null` or an empty text goes back to the recipe. The exception is `titleFormat(null)`, which turns off the format of the
+  Laravel configuration, as `withoutTitleFormat()` does.
 - `image()`, `video()`, `audio()`, `alternate()`, `author()`, `articleTag()` and `link()` add to a list. The first image
   is the main one, and images set by hand take the place of the one in the recipe.
+- With several images, give each text in `image($url, alt: '...')`. `og('image:alt', '...')` replaces all of them with a
+  single text, written after the first image.
 
 ## Robots
 

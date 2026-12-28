@@ -17,9 +17,9 @@ use Stringable;
  * With a recipe, what it says about the page is read when the tags are rendered; nothing it does not say is made up.
  * A value set here wins over the recipe, which wins over the default*() values. Between two calls here the last one
  * wins, so set what is for one network, with og() or twitter(), after the general value. A setter called again replaces
- * the value, and null or '' goes back to the recipe; image(), video(), audio(), alternate(), author(), articleTag() and
- * link() add to a list and ignore empty values, and what image(), video(), author() and articleTag() are given replaces
- * the list of the recipe. Everything is escaped when rendered.
+ * the value, and null or '' goes back to the recipe, except in titleFormat(); image(), video(), audio(), alternate(),
+ * author(), articleTag() and link() add to a list and ignore empty values, and what image(), video(), author() and
+ * articleTag() are given replaces the list of the recipe. Everything is escaped when rendered.
  *
  * @phpstan-import-type Media from Derived
  *
@@ -181,7 +181,8 @@ final class Meta implements Stringable
     }
 
     /**
-     * How the title element is written, such as "{title} | Acme"; og:title and twitter:title keep the title alone.
+     * How the title element is written, such as "{title} | Acme"; og:title and twitter:title keep the title alone. Null or
+     * '' writes the title alone, also over the configured format.
      *
      * @throws InvalidArgumentException without the "{title}" placeholder
      */

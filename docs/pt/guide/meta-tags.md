@@ -164,9 +164,12 @@ echo $meta;
 
 - `og()` e `twitter()` mudam a tag de uma rede só. Chame depois do método geral, porque um `title()` chamado depois
   substitui o que eles definiram.
-- `null` ou um texto vazio volta para a receita.
+- `null` ou um texto vazio volta para a receita. A exceção é `titleFormat(null)`, que desliga o formato da configuração
+  do Laravel, como `withoutTitleFormat()`.
 - `image()`, `video()`, `audio()`, `alternate()`, `author()`, `articleTag()` e `link()` acrescentam a uma lista. A primeira
   imagem é a principal, e imagens definidas à mão tomam o lugar da que está na receita.
+- Com várias imagens, informe cada texto em `image($url, alt: '...')`. O `og('image:alt', '...')` troca todos por um texto
+  só, escrito depois da primeira imagem.
 
 ## Robots
 

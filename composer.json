@@ -12,19 +12,13 @@
     "Google",
     "Search Engine"
   ],
-  "homepage": "http://www.uebi.com.br",
+  "homepage": "http://uebi.com.br",
   "license": "MIT",
   "authors": [
     {
       "name": "Wilder Amorim",
       "email": "agencia@uebi.com.br",
-      "homepage": "https://www.uebi.com.br",
-      "role": "Developer"
-    },
-    {
-      "name": "Sérgio Danilo Jr",
-      "email": "sergiodanilojr@hotmail.com",
-      "homepage": "https://www.sergiodanilojr.com.br",
+      "homepage": "https://uebi.com.br",
       "role": "Developer"
     }
   ],

@@ -1,7 +1,6 @@
 # Structured Data @ElePHPant
 
 [![Maintainer](http://img.shields.io/badge/maintainer-@wilderamorim-blue.svg?style=flat-square)](https://twitter.com/WilderAmorim)
-[![Maintainer](http://img.shields.io/badge/maintainer-@sergiodanilojr-blue.svg?style=flat-square)](https://twitter.com/sergiodanilojr)
 [![Source Code](http://img.shields.io/badge/source-wilderamorim/structured-data-blue.svg?style=flat-square)](https://github.com/wilderamorim/structured-data)
 [![PHP from Packagist](https://img.shields.io/packagist/php-v/elephpant/structured-data.svg?style=flat-square)](https://packagist.org/packages/elephpant/structured-data)
 [![Latest Version](https://img.shields.io/github/release/wilderamorim/structured-data.svg?style=flat-square)](https://github.com/wilderamorim/structured-data/releases)
@@ -150,7 +149,6 @@ Thank you
 ## Credits
 
 - [Wilder Amorim](https://github.com/wilderamorim) (Developer)
-- [Sérgio Danilo Jr.](https://github.com/sergiodanilojr) (Developer)
 - [Agência Uebi](https://www.uebi.com.br) (Team)
 - [All Contributors](https://github.com/wilderamorim/structured-data/contributors) (This Rock)
 

@@ -45,7 +45,7 @@ final class PageGraph implements Stringable
      * @param string $validation "off", "log" or "throw"
      * @param Closure(): LoggerInterface $logger
      * @param Closure(): ?string $nonce the Content Security Policy nonce of the request
-     * @param Closure(): Meta $defaults new head tags with what the configuration says
+     * @param (Closure(): Meta)|null $defaults new head tags with what the configuration says
      */
     public function __construct(
         private readonly array $organization,
@@ -53,7 +53,7 @@ final class PageGraph implements Stringable
         private readonly string $validation,
         private readonly Closure $logger,
         private readonly Closure $nonce,
-        private readonly Closure $defaults,
+        private readonly ?Closure $defaults = null,
     ) {}
 
     /**
@@ -111,7 +111,7 @@ final class PageGraph implements Stringable
      */
     public function meta(Recipes\Recipe|array|null $data = null): Meta
     {
-        $this->head ??= ($this->defaults)();
+        $this->head ??= $this->defaults === null ? new Meta() : ($this->defaults)();
 
         if ($data instanceof Recipes\Recipe) {
             $this->head->about($data);

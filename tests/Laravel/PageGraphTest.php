@@ -13,6 +13,8 @@ use ElePHPant\StructuredData\Schema;
 use ElePHPant\StructuredData\StructuredData;
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Foundation\Application;
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 
 final class PageGraphTest extends TestCase
 {
@@ -32,6 +34,19 @@ final class PageGraphTest extends TestCase
             'legalName' => null,
         ]);
         $config->set('structured-data.website', ['name' => 'Acme Blog', 'url' => self::HOME, 'language' => 'pt-BR']);
+    }
+
+    public function testItIsBuiltWithoutTheDefaultsOfTheHeadTags(): void
+    {
+        $page = new PageGraph(
+            organization: [],
+            website: [],
+            validation: 'off',
+            logger: static fn(): LoggerInterface => new NullLogger(),
+            nonce: static fn(): ?string => null,
+        );
+
+        self::assertSame('<title>T</title>', strtok($page->meta(['title' => 'T'])->toHtml(), "\n"));
     }
 
     public function testRecipesStartEmpty(): void

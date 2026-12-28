@@ -76,8 +76,9 @@ What each one prints on a page that only has the directive or the call, and noth
 The last three give you tags with no work, and you review their configuration before publishing. The first two wait for you
 to say what the page is.
 
-For the row about checks, each package received a relative address and `pt_BR` as a language code. Structured Data reports
-both as errors. laravel/head turns a relative canonical into a complete one. The others print the values as they came.
+For the row about checks, each package received a relative address and `pt_BR` as a language code. Structured Data writes
+the code as `pt-BR` and reports the relative address as an error. laravel/head turns a relative canonical into a complete
+one. The others print the values as they came.
 
 ## Where each one runs
 

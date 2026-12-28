@@ -76,8 +76,9 @@ O que cada um imprime numa página que só tem a diretiva ou a chamada, sem nada
 Os três últimos dão tags sem trabalho, e você revisa a configuração deles antes de publicar. Os dois primeiros esperam você
 dizer o que é a página.
 
-Na linha sobre conferir, cada pacote recebeu um endereço relativo e `pt_BR` como código de idioma. O Structured Data aponta
-os dois como erros. O laravel/head completa um canonical relativo. Os outros imprimem os valores como vieram.
+Na linha sobre conferir, cada pacote recebeu um endereço relativo e `pt_BR` como código de idioma. O Structured Data escreve
+o código como `pt-BR` e aponta o endereço relativo como erro. O laravel/head completa um canonical relativo. Os outros
+imprimem os valores como vieram.
 
 ## Onde cada um roda
 

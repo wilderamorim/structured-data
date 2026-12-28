@@ -1,0 +1,22 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long does delivery take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two to six business days, depending on the city."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I exchange the size?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "<p>Yes, for free, within <strong>30 days</strong>.</p>"
+      }
+    }
+  ]
+}

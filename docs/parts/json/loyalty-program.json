@@ -1,0 +1,38 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://example.com/#organization",
+  "url": "https://example.com/",
+  "name": "Example Store",
+  "hasMemberProgram": {
+    "@type": "MemberProgram",
+    "@id": "https://example.com/club#member-program",
+    "url": "https://example.com/club",
+    "name": "Example Club",
+    "description": "Points on every order and lower prices for Gold members.",
+    "hasTiers": [
+      {
+        "@type": "MemberProgramTier",
+        "name": "Silver",
+        "url": "https://example.com/club/silver",
+        "hasTierRequirement": "Free to join",
+        "hasTierBenefit": [
+          "https://schema.org/TierBenefitLoyaltyPoints"
+        ],
+        "membershipPointsEarned": 1
+      },
+      {
+        "@type": "MemberProgramTier",
+        "@id": "https://example.com/club#gold",
+        "name": "Gold",
+        "url": "https://example.com/club/gold",
+        "hasTierRequirement": "Spend R$ 2,000 in a year",
+        "hasTierBenefit": [
+          "https://schema.org/TierBenefitLoyaltyPoints",
+          "https://schema.org/TierBenefitLoyaltyPrice"
+        ],
+        "membershipPointsEarned": 2
+      }
+    ]
+  }
+}

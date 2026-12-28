@@ -1,0 +1,79 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://example.com/shoes/runner-one#product",
+  "url": "https://example.com/shoes/runner-one",
+  "name": "Runner One",
+  "description": "A light shoe for daily training.",
+  "image": "https://example.com/images/runner-one.jpg",
+  "brand": {
+    "@type": "Brand",
+    "name": "Example"
+  },
+  "sku": "RUN-ONE-42",
+  "gtin13": "7891234567895",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/shoes/runner-one",
+    "itemCondition": "https://schema.org/NewCondition",
+    "availability": "https://schema.org/InStock",
+    "price": 399.9,
+    "priceCurrency": "BRL",
+    "priceValidUntil": "2027-01-31",
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+        "@type": "MonetaryAmount",
+        "value": 19.9,
+        "currency": "BRL"
+      },
+      "shippingDestination": {
+        "@type": "DefinedRegion",
+        "addressCountry": "BR"
+      },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 0,
+          "maxValue": 1,
+          "unitCode": "DAY"
+        },
+        "transitTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 2,
+          "maxValue": 6,
+          "unitCode": "DAY"
+        }
+      }
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "BR",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn"
+    }
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 4.6,
+    "reviewCount": 89,
+    "bestRating": 5,
+    "worstRating": 1
+  },
+  "review": {
+    "@type": "Review",
+    "reviewBody": "Comfortable from the first run.",
+    "datePublished": "2026-11-20",
+    "reviewRating": {
+      "@type": "Rating",
+      "ratingValue": 5
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Carlos Prado"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://example.com/#web-site",
+  "url": "https://example.com/",
+  "name": "Example Store",
+  "alternateName": [
+    "Example",
+    "example.com"
+  ],
+  "inLanguage": "en-US"
+}

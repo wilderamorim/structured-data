@@ -1,16 +1,16 @@
 {
   "name": "elephpant/structured-data",
-  "description": "Structured Data (schema.org) is a set of extensible schemas makes it easier for webmasters and developers to embed  structured data on their web pages for use by search engines and other applications.",
+  "description": "Structured data (schema.org JSON-LD) for PHP and Laravel: every type, ready-made recipes and validation against Google's rules.",
   "keywords": [
-    "ElePHPant",
-    "Structured Data",
-    "Schema.org",
-    "Rich Snippets",
-    "Microformats",
-    "Markup",
-    "SEO",
-    "Google",
-    "Search Engine"
+    "structured-data",
+    "schema.org",
+    "json-ld",
+    "rich-results",
+    "rich-snippets",
+    "seo",
+    "google",
+    "laravel",
+    "ElePHPant"
   ],
   "homepage": "http://uebi.com.br",
   "license": "MIT",
@@ -22,6 +22,11 @@
       "role": "Developer"
     }
   ],
+  "support": {
+    "docs": "https://wilderamorim.github.io/structured-data/",
+    "issues": "https://github.com/wilderamorim/structured-data/issues",
+    "source": "https://github.com/wilderamorim/structured-data"
+  },
   "require": {
     "php": "^8.3",
     "ext-json": "*"
@@ -60,6 +65,7 @@
     "test": "phpunit",
     "stan": "phpstan analyse --memory-limit=1G",
     "cs": "php-cs-fixer fix --diff",
-    "generate": "@php bin/generate"
+    "generate": "@php bin/generate",
+    "docs": "@php bin/docs-rules"
   }
 }

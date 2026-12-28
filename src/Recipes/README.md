@@ -51,7 +51,10 @@ final class Event extends Recipe
 }
 ```
 
-5. Add the entry point to `src/StructuredData.php`.
+5. Add the entry point to `src/StructuredData.php` and to the facade.
+6. Document it: an example in `examples/recipes/`, the recipe in `build/Docs/Parts.php`, a page in `docs/recipes/` and in
+   `docs/pt/recipes/`, both in the menu of `docs/.vitepress/config.mts`. Then run `composer docs`. The tests say what is
+   missing.
 
 ## Rules for setters
 

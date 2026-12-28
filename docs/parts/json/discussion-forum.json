@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@type": "DiscussionForumPosting",
+  "@id": "https://example.com/forum/running-in-the-rain#discussion-forum-posting",
+  "url": "https://example.com/forum/running-in-the-rain",
+  "headline": "Do you run in the rain?",
+  "text": "It has rained every morning this week. Do you go out anyway?",
+  "author": {
+    "@type": "Person",
+    "name": "Rui Matos",
+    "url": "https://example.com/users/rui"
+  },
+  "datePublished": "2026-12-03T07:20:00-03:00",
+  "interactionStatistic": {
+    "@type": "InteractionCounter",
+    "interactionType": "https://schema.org/LikeAction",
+    "userInteractionCount": 12
+  },
+  "comment": {
+    "@type": "Comment",
+    "text": "Always. A cap keeps the water out of your eyes.",
+    "datePublished": "2026-12-03T07:45:00-03:00",
+    "author": {
+      "@type": "Person",
+      "name": "Ann Lee",
+      "url": "https://example.com/users/ann"
+    },
+    "comment": {
+      "@type": "Comment",
+      "text": "Buying one today, thanks.",
+      "datePublished": "2026-12-03T08:02:00-03:00",
+      "author": {
+        "@type": "Person",
+        "name": "Rui Matos",
+        "url": "https://example.com/users/rui"
+      }
+    }
+  }
+}

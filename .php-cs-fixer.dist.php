@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 $finder = PhpCsFixer\Finder::create()
     ->in(__DIR__)
-    ->exclude(['vendor', 'docs'])
-    ->append([__DIR__ . '/bin/generate']);
+    // The examples are shown in the documentation, without what a reader does not need.
+    ->exclude(['vendor', 'docs', 'examples/recipes'])
+    ->append([__DIR__ . '/bin/generate', __DIR__ . '/bin/docs-rules']);
 
 return (new PhpCsFixer\Config())
     ->setRiskyAllowed(true)

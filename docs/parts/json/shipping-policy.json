@@ -1,0 +1,81 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://example.com/#organization",
+  "url": "https://example.com/",
+  "name": "Example Store",
+  "hasShippingService": {
+    "@type": "ShippingService",
+    "name": "Standard shipping",
+    "handlingTime": {
+      "@type": "ServicePeriod",
+      "duration": {
+        "@type": "QuantitativeValue",
+        "minValue": 0,
+        "maxValue": 1,
+        "unitCode": "DAY"
+      },
+      "businessDays": [
+        "https://schema.org/Monday",
+        "https://schema.org/Tuesday",
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday"
+      ]
+    },
+    "shippingConditions": [
+      {
+        "@type": "ShippingConditions",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "BR"
+        },
+        "orderValue": {
+          "@type": "MonetaryAmount",
+          "maxValue": 199.99,
+          "currency": "BRL"
+        },
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": 19.9,
+          "currency": "BRL"
+        },
+        "transitTime": {
+          "@type": "ServicePeriod",
+          "duration": {
+            "@type": "QuantitativeValue",
+            "minValue": 2,
+            "maxValue": 6,
+            "unitCode": "DAY"
+          }
+        }
+      },
+      {
+        "@type": "ShippingConditions",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "BR"
+        },
+        "orderValue": {
+          "@type": "MonetaryAmount",
+          "minValue": 200,
+          "currency": "BRL"
+        },
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": 0,
+          "currency": "BRL"
+        },
+        "transitTime": {
+          "@type": "ServicePeriod",
+          "duration": {
+            "@type": "QuantitativeValue",
+            "minValue": 2,
+            "maxValue": 6,
+            "unitCode": "DAY"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "@context": "https://schema.org",
+  "@type": "EmployerAggregateRating",
+  "itemReviewed": {
+    "@type": "Organization",
+    "name": "Example Store",
+    "sameAs": "https://example.com/"
+  },
+  "ratingValue": 4.1,
+  "ratingCount": 58,
+  "bestRating": 5,
+  "worstRating": 1
+}

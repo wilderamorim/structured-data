@@ -1,0 +1,14 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://example.com/news/new-bridge#web-page",
+  "url": "https://example.com/news/new-bridge",
+  "name": "City opens a new bridge over the river",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".headline",
+      ".summary"
+    ]
+  }
+}

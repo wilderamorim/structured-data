@@ -1,0 +1,26 @@
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "@id": "https://example.com/news/new-bridge#news-article",
+  "url": "https://example.com/news/new-bridge",
+  "headline": "City opens a new bridge over the river",
+  "image": "https://example.com/images/bridge.jpg",
+  "datePublished": "2026-12-20T08:00:00-03:00",
+  "dateModified": "2026-12-20T11:15:00-03:00",
+  "author": {
+    "@type": "Person",
+    "name": "Carlos Prado",
+    "url": "https://example.com/authors/carlos-prado"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Example News",
+    "url": "https://example.com/"
+  },
+  "isAccessibleForFree": false,
+  "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": ".paywall"
+  }
+}

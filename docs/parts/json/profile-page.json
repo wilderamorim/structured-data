@@ -1,0 +1,27 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://example.com/authors/ann-lee#profile-page",
+  "url": "https://example.com/authors/ann-lee",
+  "dateCreated": "2024-02-10T10:00:00-03:00",
+  "dateModified": "2026-12-01T18:20:00-03:00",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Ann Lee",
+    "alternateName": "annlee",
+    "identifier": "4821",
+    "description": "Running coach and writer.",
+    "image": "https://example.com/images/ann-lee.jpg",
+    "sameAs": "https://www.instagram.com/annlee",
+    "interactionStatistic": {
+      "@type": "InteractionCounter",
+      "interactionType": "https://schema.org/FollowAction",
+      "userInteractionCount": 1250
+    },
+    "agentInteractionStatistic": {
+      "@type": "InteractionCounter",
+      "interactionType": "https://schema.org/WriteAction",
+      "userInteractionCount": 87
+    }
+  }
+}

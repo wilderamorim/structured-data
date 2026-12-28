@@ -45,6 +45,8 @@ return [
 
 `types`, `source` and `checked` are mandatory; everything else is optional.
 
+After changing a rule, run `composer docs`: the property tables of the documentation are written from these files.
+
 Rules that several profiles use live in `shared/`; those files are fragments, not profiles.
 
 ## Which profile applies

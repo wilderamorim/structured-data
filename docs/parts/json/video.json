@@ -1,0 +1,33 @@
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://example.com/videos/tie-running-shoes#video-object",
+  "url": "https://example.com/videos/tie-running-shoes",
+  "name": "How to tie running shoes",
+  "description": "Two knots that do not come loose.",
+  "thumbnailUrl": "https://example.com/images/knots-16x9.jpg",
+  "uploadDate": "2026-10-12T09:00:00-03:00",
+  "duration": "PT2M34S",
+  "contentUrl": "https://example.com/videos/knots.mp4",
+  "interactionStatistic": {
+    "@type": "InteractionCounter",
+    "interactionType": "https://schema.org/WatchAction",
+    "userInteractionCount": 5647
+  },
+  "hasPart": [
+    {
+      "@type": "Clip",
+      "name": "The simple knot",
+      "startOffset": 10,
+      "endOffset": 60,
+      "url": "https://example.com/videos/tie-running-shoes?t=10"
+    },
+    {
+      "@type": "Clip",
+      "name": "The runner knot",
+      "startOffset": 61,
+      "endOffset": 150,
+      "url": "https://example.com/videos/tie-running-shoes?t=61"
+    }
+  ]
+}

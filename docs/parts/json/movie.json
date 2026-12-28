@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Movie",
+  "@id": "https://example.com/movies#movie",
+  "url": "https://example.com/movies#the-long-run",
+  "name": "The Long Run",
+  "image": "https://example.com/images/the-long-run-6x9.jpg",
+  "dateCreated": "2025-08-14",
+  "director": {
+    "@type": "Person",
+    "name": "Marina Couto"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 4.2,
+    "ratingCount": 340,
+    "bestRating": 5,
+    "worstRating": 1
+  },
+  "review": {
+    "@type": "Review",
+    "datePublished": "2025-08-20",
+    "reviewRating": {
+      "@type": "Rating",
+      "ratingValue": 4,
+      "bestRating": 5,
+      "worstRating": 1
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Carlos Prado"
+    }
+  }
+}

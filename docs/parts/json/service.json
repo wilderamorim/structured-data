@@ -1,0 +1,23 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://example.com/services/shoe-repair#service",
+  "url": "https://example.com/services/shoe-repair",
+  "name": "Running shoe repair",
+  "serviceType": "Shoe repair",
+  "description": "New soles and stitching in three business days.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Example Store",
+    "url": "https://example.com/"
+  },
+  "areaServed": [
+    "São Paulo",
+    "Campinas"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": 89.9,
+    "priceCurrency": "BRL"
+  }
+}

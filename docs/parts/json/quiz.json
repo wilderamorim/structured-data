@@ -1,0 +1,41 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Quiz",
+  "name": "Cell biology flashcards",
+  "about": {
+    "@type": "Thing",
+    "name": "Cell transport"
+  },
+  "educationalAlignment": [
+    {
+      "@type": "AlignmentObject",
+      "alignmentType": "educationalSubject",
+      "targetName": "Biology"
+    },
+    {
+      "@type": "AlignmentObject",
+      "alignmentType": "educationalLevel",
+      "targetName": "Grade 7"
+    }
+  ],
+  "hasPart": [
+    {
+      "@type": "Question",
+      "eduQuestionType": "Flashcard",
+      "text": "What moves water across a membrane?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Osmosis."
+      }
+    },
+    {
+      "@type": "Question",
+      "eduQuestionType": "Flashcard",
+      "text": "What does active transport need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Energy, usually from ATP."
+      }
+    }
+  ]
+}

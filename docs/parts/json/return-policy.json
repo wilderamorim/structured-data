@@ -1,0 +1,21 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://example.com/#organization",
+  "url": "https://example.com/",
+  "name": "Example Store",
+  "hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "BR",
+    "returnPolicyCountry": "BR",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 30,
+    "returnMethod": [
+      "https://schema.org/ReturnByMail",
+      "https://schema.org/ReturnInStore"
+    ],
+    "returnFees": "https://schema.org/FreeReturn",
+    "refundType": "https://schema.org/FullRefund",
+    "merchantReturnLink": "https://example.com/returns"
+  }
+}

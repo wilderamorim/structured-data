@@ -1,15 +1,66 @@
 # Contributing
 
-Contributions are **welcome** and will be fully **credited**.
+Bug reports, corrections to the documentation and pull requests are welcome. For a large change, open an issue first,
+so that we agree on the idea before you spend time on it.
 
-We accept contributions via Pull Requests on [Github](https://github.com/wilderamorim/structured-data).
+## Set up
 
-## Pull Requests
+You need Docker. The PHP version and the tools are in the container:
 
-- **[PSR-2 Coding Standard](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md)** - The easiest way to apply the conventions is to install [PHP Code Sniffer](http://pear.php.net/package/PHP_CodeSniffer).
-- **Document any change in behaviour** - Make sure the README and any other relevant documentation are kept up-to-date.
-- **Create topic branches** - Don't ask us to pull from your master branch.
-- **One pull request per feature** - If you want to do more than one thing, send multiple pull requests.
-- **Send coherent history** - Make sure each individual commit in your pull request is meaningful. If you had to make multiple intermediate commits while developing, please squash them before submitting.
+```bash
+docker compose run --rm php composer install
+docker compose run --rm php composer test
+docker compose run --rm php composer stan
+docker compose run --rm php composer cs
+```
 
-**Happy Coffee**!
+`composer cs` fixes the style. Without Docker, use PHP 8.3 or newer and run the same Composer scripts.
+
+## Before you open a pull request
+
+- One subject per pull request, with a test that fails without your change.
+- Code, comments and commit messages in English.
+- No new runtime dependency.
+- Tests, PHPStan and the code style pass.
+- The documentation says what changed, in English and in Portuguese. If you write only one of them, say so in the pull
+  request.
+
+## Where things are
+
+| Folder | What it has |
+|---|---|
+| `src/Schema`, `src/Schema.php` | The schema.org types. Generated: do not edit by hand. |
+| `src/Recipes` | The recipes. [How to add one](src/Recipes/README.md). |
+| `src/Validation/Rules` | Google's rules, as data. [The format](src/Validation/Rules/README.md). |
+| `src/Laravel` | The Laravel integration. |
+| `build` | The generators of the types and of parts of the documentation. |
+| `docs` | The documentation site. |
+| `examples` | Examples to open in the browser. The recipe pages show the ones in `examples/recipes`. |
+
+### Google changed a rule
+
+Edit the file in `src/Validation/Rules`, update its `checked` date and run `composer docs`, which writes the tables of
+the documentation. Put the address of the Google page in the pull request.
+
+### A new version of schema.org
+
+Put the new file in `build/vocabulary`, change the version in `bin/generate` and run `composer generate`.
+
+## Documentation
+
+```bash
+docker compose run --rm docs npm ci
+docker compose run --rm --service-ports docs npm run dev
+```
+
+Open `http://localhost:5173/structured-data/`.
+
+The test suite runs the PHP code of every page. A `json`, `html` or `text` block after a `php` block has to be what that
+code prints. The rules are in `tests/Docs/MarkdownPage.php`.
+
+`docs/parts` is written by `composer docs`: the property tables come from the rules, and the JSON from
+`examples/recipes`. Do not edit it by hand.
+
+## Vulnerabilities
+
+Report them in private, as [SECURITY.md](SECURITY.md) explains.

@@ -13,6 +13,7 @@ use ElePHPant\StructuredData\Recipes\Concerns\Names;
 use ElePHPant\StructuredData\Recipes\Concerns\SameAs;
 use ElePHPant\StructuredData\Reference;
 use ElePHPant\StructuredData\Schema;
+use ElePHPant\StructuredData\Schema\Contracts\OrganizationContract;
 use InvalidArgumentException;
 use Stringable;
 
@@ -59,15 +60,7 @@ final class Person extends Recipe
                 throw new InvalidArgumentException('worksFor() takes "url" only with a name.');
             }
 
-            $organization = match (true) {
-                $name instanceof Node, $name instanceof Recipe, $name instanceof Reference => $this->entity($name),
-                $name instanceof HasOrganization => $this->entity(Organization::from($name)),
-                default => throw new InvalidArgumentException(sprintf(
-                    'worksFor() does not take %s; implement %s.',
-                    get_debug_type($name),
-                    HasOrganization::class,
-                )),
-            };
+            $organization = $this->resolveEntity('worksFor', $name, [HasOrganization::class => Organization::class], [OrganizationContract::class]);
         } else {
             $organization = self::filled(Schema::organization(), ['name' => $name, 'url' => $url]);
         }

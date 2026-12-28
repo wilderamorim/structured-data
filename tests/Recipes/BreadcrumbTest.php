@@ -86,4 +86,12 @@ final class BreadcrumbTest extends RecipeTestCase
             ),
         );
     }
+
+    public function testAListIsNotATrail(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('name => url');
+
+        StructuredData::blogPost()->breadcrumb(['Home', 'Blog']);
+    }
 }

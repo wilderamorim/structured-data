@@ -21,11 +21,15 @@ trait Breadcrumbs
     public function breadcrumb(?array $trail): static
     {
         $this->trail = $trail === null || $trail === [] ? null : Breadcrumb::make()->trail($trail);
+        $this->provides('breadcrumbNodes');
 
         return $this;
     }
 
-    protected function extraNodes(Node $main): array
+    /**
+     * @return list<Node>
+     */
+    protected function breadcrumbNodes(Node $main): array
     {
         if ($this->trail === null) {
             return [];

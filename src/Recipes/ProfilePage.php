@@ -13,7 +13,8 @@ use ElePHPant\StructuredData\Recipes\Concerns\Breadcrumbs;
 use ElePHPant\StructuredData\Recipes\Concerns\Names;
 use ElePHPant\StructuredData\Reference;
 use ElePHPant\StructuredData\Schema;
-use InvalidArgumentException;
+use ElePHPant\StructuredData\Schema\Contracts\OrganizationContract;
+use ElePHPant\StructuredData\Schema\Contracts\PersonContract;
 use Stringable;
 
 /**
@@ -47,18 +48,10 @@ final class ProfilePage extends Recipe
     {
         $this->links('mainEntity');
 
-        return $this->put('mainEntity', match (true) {
-            $entity === null => null,
-            $entity instanceof Node, $entity instanceof Recipe, $entity instanceof Reference => $this->entity($entity),
-            $entity instanceof HasPerson => $this->entity(Person::from($entity)),
-            $entity instanceof HasOrganization => $this->entity(Organization::from($entity)),
-            default => throw new InvalidArgumentException(sprintf(
-                'mainEntity() does not take %s; implement %s or %s.',
-                get_debug_type($entity),
-                HasPerson::class,
-                HasOrganization::class,
-            )),
-        });
+        return $this->put('mainEntity', $entity === null ? null : $this->resolveEntity('mainEntity', $entity, [
+            HasPerson::class => Person::class,
+            HasOrganization::class => Organization::class,
+        ], [OrganizationContract::class, PersonContract::class]));
     }
 
     protected static function contract(): string

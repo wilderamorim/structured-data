@@ -15,6 +15,9 @@ use InvalidArgumentException;
  * Each top-level node gets one main profile: the one asked for, or else the least demanding of the most specific
  * ones for its type, with what the others require reported as notices. Additive profiles apply on top of it.
  * Nested nodes only follow the rules of the node that contains them.
+ *
+ * A top-level node that another one references, the first one aside, is there to support it: unless its profile was
+ * asked for, it reports errors and no recommendations.
  */
 final readonly class Validator
 {
@@ -48,13 +51,17 @@ final readonly class Validator
         $document = new Document(is_array($data) ? $data : []);
         $issues = [];
         $matched = false;
+        $referenced = self::referencedIds($document->nodes);
 
         foreach ($document->nodes as $position => $node) {
             $prefix = $document->prefix($position);
             $applies = $forced !== null && self::matchingTypes($forced, $node) !== [];
             $matched = $matched || $applies;
 
-            array_push($issues, ...$this->validateNode($node, $document, $prefix, $applies ? $forced : null));
+            $id = $node['@id'] ?? null;
+            $supporting = $position > 0 && is_string($id) && isset($referenced[$id]);
+
+            array_push($issues, ...$this->validateNode($node, $document, $prefix, $applies ? $forced : null, $supporting));
         }
 
         if ($forced !== null && ! $matched) {
@@ -73,9 +80,15 @@ final readonly class Validator
      *
      * @return list<Issue>
      */
-    private function validateNode(array $node, Document $document, string $prefix, ?Profile $forced): array
-    {
+    private function validateNode(
+        array $node,
+        Document $document,
+        string $prefix,
+        ?Profile $forced,
+        bool $supporting,
+    ): array {
         $issues = [];
+        $omitted = false;
 
         if (Types::of($node) === []) {
             $issues[] = new Issue(Level::Warning, 'missing_type', $prefix . '@type', 'The node has no type.');
@@ -100,7 +113,20 @@ final readonly class Validator
         }
 
         foreach ($main === null ? $additive : [$main, ...array_values($additive)] as $profile) {
-            array_push($issues, ...RuleEvaluator::evaluate($profile, $node, $document, $prefix));
+            foreach (RuleEvaluator::evaluate($profile, $node, $document, $prefix) as $issue) {
+                if ($supporting && $profile !== $forced && $issue->level === Level::Warning) {
+                    $omitted = true;
+                } else {
+                    $issues[] = $issue;
+                }
+            }
+        }
+
+        if ($omitted) {
+            $issues[] = new Issue(Level::Notice, 'supporting_node', rtrim($prefix, '.'), sprintf(
+                'Recommendations for this %s are not listed because another node refers to it; validate it on its own to see them.',
+                implode(', ', Types::of($node)),
+            ));
         }
 
         array_push($issues, ...NodeInspector::inspect($node, $prefix));
@@ -122,6 +148,41 @@ final readonly class Validator
         }
 
         return $issues;
+    }
+
+    /**
+     * The ids each node is referred to by from another node.
+     *
+     * @param list<array<array-key, mixed>> $nodes
+     *
+     * @return array<string, true>
+     */
+    private static function referencedIds(array $nodes): array
+    {
+        $referenced = [];
+
+        foreach ($nodes as $node) {
+            $own = $node['@id'] ?? null;
+            $values = array_values($node);
+
+            while ($values !== []) {
+                $value = array_pop($values);
+
+                if (! is_array($value)) {
+                    continue;
+                }
+
+                $id = $value['@id'] ?? null;
+
+                if (is_string($id) && $id !== $own && array_diff(array_keys($value), ['@id', '@type']) === []) {
+                    $referenced[$id] = true;
+                }
+
+                array_push($values, ...array_values($value));
+            }
+        }
+
+        return $referenced;
     }
 
     /**

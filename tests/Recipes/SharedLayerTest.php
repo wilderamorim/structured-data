@@ -7,6 +7,9 @@ namespace ElePHPant\StructuredData\Tests\Recipes;
 use ElePHPant\StructuredData\Contracts\HasBlogPosting;
 use ElePHPant\StructuredData\Contracts\HasOrganization;
 use ElePHPant\StructuredData\Contracts\HasPerson;
+use ElePHPant\StructuredData\Node;
+use ElePHPant\StructuredData\Recipes\Concerns\Breadcrumbs;
+use ElePHPant\StructuredData\Recipes\Recipe;
 use ElePHPant\StructuredData\Reference;
 use ElePHPant\StructuredData\Schema;
 use ElePHPant\StructuredData\StructuredData;
@@ -222,5 +225,110 @@ final class SharedLayerTest extends RecipeTestCase
         self::assertStringStartsWith('<script type="application/ld+json" nonce="abc">', $page->toScript('abc'));
         self::assertSame(1, substr_count((string) $page, '<script'));
         self::assertSame(1, substr_count((string) $page, '</script>'));
+    }
+
+    public function testReferencedNodesOnlyReportTheirErrorsOnAPage(): void
+    {
+        $organization = StructuredData::organization()->name('Acme')->url('https://site.com/');
+        $page = StructuredData::blogPost()
+            ->url('https://site.com/blog/a')
+            ->headline('T')
+            ->datePublished('2026-12-28')
+            ->author(name: 'Ann', url: 'https://site.com/ann')
+            ->publisher($organization)
+            ->breadcrumb(['Início' => 'https://site.com/', 'T' => null]);
+        $report = $page->validate();
+
+        self::assertSame(
+            ['missing_recommended @graph[0].dateModified', 'missing_recommended @graph[0].image'],
+            self::warnings($report),
+        );
+        self::assertSame([], $report->errors());
+        self::assertCount(1, $report->notices());
+        self::assertSame('@graph[1]', $report->notices()[0]->path);
+
+        // Asked for by name, or validated on its own, the organization reports everything.
+        self::assertContains('missing_recommended @graph[1].logo', self::warnings($page->validate('organization')));
+        self::assertContains('missing_recommended logo', self::warnings($organization->validate()));
+    }
+
+    public function testReferencedNodesStillReportErrors(): void
+    {
+        $page = StructuredData::blogPost()->publisher(StructuredData::organization()->url('/x'));
+
+        self::assertSame(['invalid_url @graph[1].url'], self::errors($page->validate()));
+    }
+
+    public function testPublisherAndAuthorRejectOtherRecipes(): void
+    {
+        foreach (['publisher', 'author'] as $method) {
+            try {
+                StructuredData::blogPost()->$method(StructuredData::website());
+                self::fail($method . ' accepted a website');
+            } catch (InvalidArgumentException $exception) {
+                self::assertStringContainsString($method, $exception->getMessage());
+            }
+        }
+
+        $page = StructuredData::blogPost()->publisher(StructuredData::person()->name('Ann'));
+
+        self::assertStringContainsString('"publisher":{"@type":"Person","name":"Ann"}', $page->toJson());
+    }
+
+    public function testAWrongValueShapeNamesTheKey(): void
+    {
+        $cases = [
+            'headline' => ['a', 'b'],
+            'wordCount' => ['a'],
+            'image' => ['url' => 'x'],
+            'author' => [['name' => ['x']]],
+            'breadcrumb' => 'Home',
+        ];
+
+        foreach ($cases as $key => $value) {
+            try {
+                StructuredData::blogPost([$key => $value]);
+                self::fail($key . ' was accepted');
+            } catch (InvalidArgumentException $exception) {
+                self::assertStringContainsString('"' . $key . '"', $exception->getMessage());
+            }
+        }
+    }
+
+    public function testBreadcrumbComposesWithOtherExtraNodes(): void
+    {
+        $recipe = new class extends Recipe {
+            use Breadcrumbs;
+
+            public function __construct()
+            {
+                parent::__construct();
+                $this->provides('websiteNodes');
+            }
+
+            /**
+             * @return list<Node>
+             */
+            protected function websiteNodes(Node $main): array
+            {
+                return [Schema::webSite()];
+            }
+
+            protected function createNode(): Node
+            {
+                return Schema::webPage();
+            }
+
+            protected static function contract(): string
+            {
+                return HasPerson::class;
+            }
+        };
+        $recipe->breadcrumb(['Home' => null]);
+
+        self::assertSame(
+            ['WebPage', 'WebSite', 'BreadcrumbList'],
+            array_map(static fn(Node $node) => $node::TYPE, $recipe->graph()->nodes()),
+        );
     }
 }

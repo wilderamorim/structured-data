@@ -7,6 +7,7 @@ namespace ElePHPant\StructuredData\Recipes;
 use ElePHPant\StructuredData\Contracts\HasBreadcrumb;
 use ElePHPant\StructuredData\Node;
 use ElePHPant\StructuredData\Schema;
+use InvalidArgumentException;
 use Stringable;
 
 /**
@@ -47,6 +48,11 @@ final class Breadcrumb extends Recipe
      */
     public function trail(?array $trail): static
     {
+        // A list would turn positions into names and names into URLs.
+        if ($trail !== null && $trail !== [] && array_is_list($trail)) {
+            throw new InvalidArgumentException('A breadcrumb trail is name => url, the current page as name => null.');
+        }
+
         foreach ($trail ?? [] as $name => $url) {
             $this->item((string) $name, $url);
         }

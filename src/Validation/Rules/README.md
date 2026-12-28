@@ -53,6 +53,8 @@ return [
 - Among the remaining ones, the least demanding applies (fewest `required` and `oneOf` entries, nested ones included,
   then name). What the others require is reported as notices.
 - `validate(profile: 'name')` forces a profile; `when` and `auto` are then ignored.
+- A node that another node references, the first one aside, only reports errors from its automatic profiles, plus one
+  `supporting_node` notice. A forced profile keeps its warnings.
 
 | Key | Meaning |
 |---|---|

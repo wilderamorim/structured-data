@@ -12,6 +12,7 @@ use InvalidArgumentException;
 use ReflectionMethod;
 use ReflectionNamedType;
 use Stringable;
+use TypeError;
 
 /**
  * A ready-made page description: a main node with named setters, plus the nodes it brings along.
@@ -35,6 +36,9 @@ abstract class Recipe implements Stringable
     private array $entities = [];
 
     private bool $explicitId = false;
+
+    /** @var array<string, true> methods returning more top-level nodes; names, so that a recipe stays serializable */
+    private array $providers = [];
 
     public function __construct()
     {
@@ -145,7 +149,13 @@ abstract class Recipe implements Stringable
     {
         $lifted = [];
         $main = $this->lift($this->node, $lifted);
-        $extra = $this->extraNodes($main);
+        $extra = [];
+
+        foreach (array_keys($this->providers) as $method) {
+            /** @var list<Node> $nodes */
+            $nodes = $this->{$method}($main);
+            array_push($extra, ...$nodes);
+        }
 
         return Graph::make()->add($main, ...$lifted, ...$extra);
     }
@@ -179,13 +189,12 @@ abstract class Recipe implements Stringable
     }
 
     /**
-     * Nodes rendered next to the main one. The main node given is a copy that may be completed with references.
-     *
-     * @return list<Node>
+     * Registers a protected method that returns nodes to render next to the main one. It receives a copy of the main
+     * node, which it may complete with references. Registering the same method again changes nothing.
      */
-    protected function extraNodes(Node $main): array
+    protected function provides(string $method): void
     {
-        return [];
+        $this->providers[$method] = true;
     }
 
     /**
@@ -249,6 +258,43 @@ abstract class Recipe implements Stringable
         $this->entities += $entity->entities;
 
         return $entity->node;
+    }
+
+    /**
+     * The entity behind an object given to a method such as author().
+     *
+     * @param object $entity a node, a reference, a recipe or a model
+     * @param array<class-string, class-string<Recipe<covariant Node>>> $models recipe built for each model contract
+     * @param list<class-string> $types what the node of a recipe has to be one of
+     *
+     * @throws InvalidArgumentException for any other object
+     */
+    protected function resolveEntity(string $method, object $entity, array $models, array $types): Node|Reference
+    {
+        if ($entity instanceof Node || $entity instanceof Reference) {
+            return $entity;
+        }
+
+        if ($entity instanceof self) {
+            foreach ($types as $type) {
+                if ($entity->node instanceof $type) {
+                    return $this->entity($entity);
+                }
+            }
+        }
+
+        foreach ($models as $contract => $recipe) {
+            if ($entity instanceof $contract) {
+                return $this->entity($recipe::from($entity));
+            }
+        }
+
+        throw new InvalidArgumentException(sprintf(
+            '%s() does not take %s; give a node, a reference, a matching recipe or an object with %s.',
+            $method,
+            get_debug_type($entity),
+            implode(' or ', array_keys($models)),
+        ));
     }
 
     /**
@@ -361,7 +407,7 @@ abstract class Recipe implements Stringable
 
         if (is_array($value) && array_is_list($value) && ($variadic || count($parameters) > 1)) {
             if ($variadic) {
-                $method->invokeArgs($this, $value);
+                $this->invoke($method, $value);
 
                 return;
             }
@@ -385,11 +431,30 @@ abstract class Recipe implements Stringable
                 ));
             }
 
-            $method->invokeArgs($this, $value);
+            $this->invoke($method, $value);
 
             return;
         }
 
-        $method->invoke($this, $value);
+        $this->invoke($method, [$value]);
+    }
+
+    /**
+     * @param array<array-key, mixed> $arguments
+     *
+     * @throws InvalidArgumentException for a value the setter cannot take
+     */
+    private function invoke(ReflectionMethod $method, array $arguments): void
+    {
+        try {
+            $method->invokeArgs($this, $arguments);
+        } catch (TypeError|InvalidArgumentException $exception) {
+            throw new InvalidArgumentException(sprintf(
+                'Invalid value for "%s" of %s: %s',
+                $method->getName(),
+                static::class,
+                $exception->getMessage(),
+            ), previous: $exception);
+        }
     }
 }

@@ -135,4 +135,20 @@ final class EntityTest extends RecipeTestCase
             JSON, $person);
         self::assertSame([], $person->validate()->issues());
     }
+
+    public function testEmptyStringsInNumbersAreLeftOut(): void
+    {
+        self::assertSame(
+            '{"@context":"https://schema.org","@type":"Organization"}',
+            StructuredData::organization(['numberOfEmployees' => ['value' => '', 'min' => '', 'max' => '']])->toJson(),
+        );
+        self::assertSame(
+            '{"@context":"https://schema.org","@type":"Organization"}',
+            StructuredData::organization()->numberOfEmployees('')->toJson(),
+        );
+        self::assertSame(
+            '{"@context":"https://schema.org","@type":"BlogPosting"}',
+            StructuredData::blogPost(['wordCount' => ''])->wordCount('')->toJson(),
+        );
+    }
 }

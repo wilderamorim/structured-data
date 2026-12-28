@@ -71,7 +71,7 @@ abstract class ArticleRecipe extends Recipe
         return $this->put('inLanguage', $language);
     }
 
-    public function wordCount(?int $words): static
+    public function wordCount(int|string|null $words): static
     {
         return $this->put('wordCount', $words);
     }

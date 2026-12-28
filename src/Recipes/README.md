@@ -58,6 +58,7 @@ final class Event extends Recipe
 - A public, non-static method with the return type `static` is a setter, and its name is a key of `from()`. Do not give
   that signature to anything else.
 - Accept `null` and `''` and leave them out: values come from models. `0` and `false` are values.
+- A number setter takes `int|string|null` (or `int|float|string|null`), never `?int`: a model's `''` would throw.
 - Never fill in a value the caller did not give.
 - `put()` replaces, `append()` accumulates (one value stays a value, several become a list).
 - A method with several parameters is called from an array by parameter name (`'author' => ['name' => 'Ann']`), and once
@@ -67,7 +68,7 @@ final class Event extends Recipe
 ## Entities
 
 For a property holding a person, organization or other entity, call `$this->links('property')` and pass objects through
-`$this->entity()`. When rendering, every entity with an id becomes a node of its own and the property gets a reference;
+`$this->resolveEntity()`, naming the model contracts and node types the property takes. When rendering, every entity with an id becomes a node of its own and the property gets a reference;
 without an id it stays nested. Accept models only through their `Has*` contract, never through `__toString()`.
 
 ## Shared concerns
@@ -81,6 +82,12 @@ without an id it stays nested. Accept models only through their `Has*` contract,
 | `Names` | `name()`, `alternateName()`, `description()` |
 | `SameAs` | `sameAs()` |
 | `InteractionStatistics` | `interactionStatistic()`, `agentInteractionStatistic()` |
+| `ContactDetails` | `email()`, `telephone()`, `address()`, `contactPoint()` |
 
-`url()`, `id()`, `node()`, `with()`, `graph()`, `validate()` and the rendering methods come from `Recipe`. Override
-`extraNodes()` to add nodes next to the main one, and `pageId()` gives them an id from the page URL.
+`url()`, `id()`, `node()`, `with()`, `graph()`, `validate()` and the rendering methods come from `Recipe`.
+
+## Extra nodes
+
+To render nodes next to the main one, write a protected method returning a list of them and register it with
+`$this->provides('methodName')`, from a setter or the constructor. Every registered method runs, so a recipe can add its
+own nodes and still have a breadcrumb. `pageId()` gives such a node an id from the page URL.

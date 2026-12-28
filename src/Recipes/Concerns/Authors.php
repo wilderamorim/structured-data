@@ -9,9 +9,10 @@ use ElePHPant\StructuredData\Contracts\HasPerson;
 use ElePHPant\StructuredData\Node;
 use ElePHPant\StructuredData\Recipes\Organization;
 use ElePHPant\StructuredData\Recipes\Person;
-use ElePHPant\StructuredData\Recipes\Recipe;
 use ElePHPant\StructuredData\Reference;
 use ElePHPant\StructuredData\Schema;
+use ElePHPant\StructuredData\Schema\Contracts\OrganizationContract;
+use ElePHPant\StructuredData\Schema\Contracts\PersonContract;
 use InvalidArgumentException;
 
 /**
@@ -34,16 +35,10 @@ trait Authors
                 throw new InvalidArgumentException('author() takes "url" and "jobTitle" only with a name.');
             }
 
-            $author = match (true) {
-                $name instanceof Node, $name instanceof Recipe, $name instanceof Reference => $this->entity($name),
-                $name instanceof HasPerson => $this->entity(Person::from($name)),
-                $name instanceof HasOrganization => $this->entity(Organization::from($name)),
-                default => throw new InvalidArgumentException(sprintf(
-                    'author() does not take %s; implement %s.',
-                    get_debug_type($name),
-                    HasPerson::class,
-                )),
-            };
+            $author = $this->resolveEntity('author', $name, [
+                HasPerson::class => Person::class,
+                HasOrganization::class => Organization::class,
+            ], [OrganizationContract::class, PersonContract::class]);
         } else {
             $author = self::filled(Schema::person(), ['name' => $name, 'url' => $url, 'jobTitle' => $jobTitle]);
         }

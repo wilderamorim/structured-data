@@ -10,11 +10,15 @@ Você precisa do PHP 8.3 ou mais novo. Laravel 12 e 13 funcionam e são opcionai
 composer require elephpant/structured-data
 ```
 
-## O primeiro bloco
+## A primeira página
 
-Escolha a receita que combina com a página, preencha com o que a página mostra e imprima. Este é um post de blog:
+Crie um arquivo chamado `index.php` na pasta em que você rodou o Composer, ao lado de `vendor`:
 
 ```php
+<?php
+
+require __DIR__ . '/vendor/autoload.php';
+
 use ElePHPant\StructuredData\StructuredData;
 
 $page = StructuredData::blogPost()
@@ -24,10 +28,32 @@ $page = StructuredData::blogPost()
     ->datePublished('2026-12-10')
     ->author(name: 'Ann Lee', url: 'https://example.com/authors/ann-lee');
 
-echo $page;
+?>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>What I learned from my first marathon</title>
+    <?= $page ?>
+
+</head>
+<body>
+    <h1>What I learned from my first marathon</h1>
+</body>
+</html>
 ```
 
-Isso imprime um elemento `<script type="application/ld+json">` com este conteúdo:
+A receita é escolhida pelo assunto da página. Esta é a de post de blog, e você preenche com o que a página mostra.
+`<?= $page ?>` imprime a receita, igual a `echo $page`.
+
+Inicie o PHP nessa pasta e abra `http://localhost:8000`:
+
+```bash
+php -S localhost:8000
+```
+
+A página parece igual a qualquer outra. Abra o código-fonte dela (Ctrl+U na maioria dos navegadores) e você vai achar um
+elemento `<script type="application/ld+json">` com este conteúdo:
 
 ```json
 {
@@ -51,25 +77,21 @@ O pacote imprime o JSON numa linha só e escreve caracteres como `<` e `&` como 
 página. Os exemplos daqui mostram os mesmos dados com quebras de linha.
 :::
 
-## Onde colocar
+## No seu projeto
 
-Em qualquer lugar do HTML da página. O mais comum é dentro do `<head>`:
+O elemento pode ficar em qualquer lugar do HTML da página. Dentro do `<head>`, como acima, é o mais comum.
 
-<!-- no-test: an illustration -->
-```html
-<head>
-    <title>What I learned from my first marathon</title>
-    <?= $page ?>
-</head>
-```
-
-No Laravel existe uma diretiva Blade para isso. Veja [Laravel](./laravel).
+- [Laravel](./laravel): existe uma diretiva Blade, e você não escreve a linha do `require`.
+- [PHP puro](./plain-php): uma página com dados de um banco, motores de templates e os jeitos de imprimir.
 
 ## Confira
 
-`validate()` compara os dados com as regras do Google e diz o que falta ou está errado:
+`validate()` compara os dados com as regras do Google e diz o que falta ou está errado. Coloque isto no fim do arquivo
+por um momento:
 
 ```php
+<?php
+
 $report = $page->validate();
 
 echo $report->passes() ? 'Sem erros' : 'Há erros', "\n";

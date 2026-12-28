@@ -11,6 +11,8 @@ against Google's rules.
 **[Documentation](https://wilderamorim.github.io/structured-data/)** ·
 [Documentação em português](https://wilderamorim.github.io/structured-data/pt/)
 
+![A person sees a product page. A program reads the same facts with a label on each one.](docs/public/person-and-program.svg)
+
 ## In 30 seconds
 
 ```bash
@@ -18,6 +20,8 @@ composer require elephpant/structured-data
 ```
 
 ```php
+require __DIR__ . '/vendor/autoload.php'; // your framework already does this
+
 use ElePHPant\StructuredData\StructuredData;
 
 $product = StructuredData::product()
@@ -58,7 +62,9 @@ echo $product->validate();
 ```
 
 New to the subject? Start with
-[What is structured data?](https://wilderamorim.github.io/structured-data/guide/what-is-structured-data)
+[What is structured data?](https://wilderamorim.github.io/structured-data/guide/what-is-structured-data) and then
+[Getting started](https://wilderamorim.github.io/structured-data/guide/getting-started), which has a complete file to
+copy. Without a framework, see [Plain PHP](https://wilderamorim.github.io/structured-data/guide/plain-php).
 
 ## What is included
 
@@ -84,21 +90,39 @@ result: each recipe page says what Google does with that type.
 </head>
 ```
 
-<!-- php in Laravel
+Say once how your model describes itself:
+
+<!-- in Laravel -->
+```php
 use ElePHPant\StructuredData\Contracts\HasBlogPosting;
-$post = new class implements HasBlogPosting {
+use Illuminate\Database\Eloquent\Model;
+
+class Post extends Model implements HasBlogPosting
+{
     public function toBlogPosting(): array
     {
-        return ['headline' => 'My first marathon'];
+        return [
+            'headline' => $this->title,
+            'datePublished' => $this->published_at,
+            'author' => ['name' => $this->author_name],
+        ];
     }
-};
+}
+```
+
+<!-- php in Laravel
+$post = (new Post())->forceFill(['title' => 'My first marathon', 'published_at' => '2026-12-10', 'author_name' => 'Ann Lee']);
 -->
+And add it to the page in the controller:
+
 <!-- in Laravel -->
 ```php
 use ElePHPant\StructuredData\Laravel\Facades\StructuredData;
 
-StructuredData::add(StructuredData::blogPost($post)); // $post implements HasBlogPosting
+StructuredData::add(StructuredData::blogPost($post));
 ```
+
+Any page can be checked from the terminal:
 
 ```bash
 php artisan structured-data:validate https://example.com/blog/first-marathon

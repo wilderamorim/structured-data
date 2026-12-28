@@ -146,7 +146,14 @@ final class MarkdownPage
 
                 return '';
             }, $block);
+            // The pages say to put the file next to the vendor folder.
+            $block = str_replace('__DIR__', var_export((string) realpath(__DIR__ . '/../..'), true), $block);
             $block = (string) preg_replace('~^<\?php$~m', '', $block);
+
+            // A page with HTML after the code.
+            if (str_contains($block, '?>')) {
+                $block .= '<?php';
+            }
 
             // A file that returns a value, such as a configuration file.
             if (preg_match('~^return ~m', $block) === 1) {

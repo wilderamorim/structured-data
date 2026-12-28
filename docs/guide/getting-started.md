@@ -10,11 +10,15 @@ You need PHP 8.3 or newer. Laravel 12 and 13 are supported and optional.
 composer require elephpant/structured-data
 ```
 
-## Your first block
+## Your first page
 
-Pick the recipe that matches the page, fill it in with what the page shows and print it. This is a blog post:
+Create a file named `index.php` in the folder where you ran Composer, next to `vendor`:
 
 ```php
+<?php
+
+require __DIR__ . '/vendor/autoload.php';
+
 use ElePHPant\StructuredData\StructuredData;
 
 $page = StructuredData::blogPost()
@@ -24,10 +28,32 @@ $page = StructuredData::blogPost()
     ->datePublished('2026-12-10')
     ->author(name: 'Ann Lee', url: 'https://example.com/authors/ann-lee');
 
-echo $page;
+?>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>What I learned from my first marathon</title>
+    <?= $page ?>
+
+</head>
+<body>
+    <h1>What I learned from my first marathon</h1>
+</body>
+</html>
 ```
 
-It prints one `<script type="application/ld+json">` element with this inside:
+A recipe is chosen by what the page is about. This one is for a blog post, and you fill it in with what the page shows.
+`<?= $page ?>` prints the recipe, exactly as `echo $page` does.
+
+Start PHP in that folder and open `http://localhost:8000`:
+
+```bash
+php -S localhost:8000
+```
+
+The page looks like any other. Open its source code (Ctrl+U in most browsers) and you will find one
+`<script type="application/ld+json">` element with this inside:
 
 ```json
 {
@@ -51,25 +77,21 @@ The package prints the JSON in one line, and writes characters such as `<` and `
 page. The examples here show the same data with line breaks.
 :::
 
-## Where to put it
+## In your project
 
-Anywhere in the HTML of the page. Inside `<head>` is the usual place:
+The element can be anywhere in the HTML of the page. Inside `<head>`, as above, is the usual place.
 
-<!-- no-test: an illustration -->
-```html
-<head>
-    <title>What I learned from my first marathon</title>
-    <?= $page ?>
-</head>
-```
-
-In Laravel there is a Blade directive for this. See [Laravel](./laravel).
+- [Laravel](./laravel): there is a Blade directive, and you do not write the `require` line.
+- [Plain PHP](./plain-php): a page with data from a database, template engines and the ways to print.
 
 ## Check it
 
-`validate()` compares the data with Google's rules and tells you what is missing or wrong:
+`validate()` compares the data with Google's rules and tells you what is missing or wrong. Put this at the end of the
+file for a moment:
 
 ```php
+<?php
+
 $report = $page->validate();
 
 echo $report->passes() ? 'No errors' : 'There are errors', "\n";

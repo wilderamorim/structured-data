@@ -41,5 +41,5 @@ explica o resto. Para qualquer outra propriedade do schema.org, use `with()`.
 
 ## Páginas oficiais
 
-- [Documentação do Google](https://developers.google.com/search/docs/appearance/structured-data/faqpage)
+- [Aviso de remoção do Google](https://developers.google.com/search/updates#removing-faq-rich-result)
 - [`FAQPage` no schema.org](https://schema.org/FAQPage)

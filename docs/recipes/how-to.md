@@ -40,5 +40,5 @@ explains the rest. For any other property of schema.org, use `with()`.
 
 ## Official pages
 
-- [Google documentation](https://developers.google.com/search/blog/2023/08/howto-faq-changes)
+- [Google's removal notice](https://developers.google.com/search/blog/2023/08/howto-faq-changes)
 - [`HowTo` on schema.org](https://schema.org/HowTo)

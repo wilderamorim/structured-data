@@ -31,6 +31,8 @@ final class DocumentationTest extends TestCase
         self::check(MarkdownPage::fromFile(Pages::ROOT . '/' . $path));
     }
 
+    /** In its own process, because it declares a class. */
+    #[RunInSeparateProcess]
     public function testReadme(): void
     {
         self::check(MarkdownPage::fromFile(Pages::ROOT . '/README.md', laravel: true));

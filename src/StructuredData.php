@@ -300,4 +300,28 @@ final class StructuredData
     {
         return Recipes\Speakable::from($data);
     }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function bookFeed(array|object|null $data = null): Recipes\BookFeed
+    {
+        return Recipes\BookFeed::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function faqPage(array|object|null $data = null): Recipes\FaqPage
+    {
+        return Recipes\FaqPage::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function howTo(array|object|null $data = null): Recipes\HowTo
+    {
+        return Recipes\HowTo::from($data);
+    }
 }

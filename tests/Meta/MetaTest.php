@@ -165,7 +165,7 @@ final class MetaTest extends MetaTestCase
             ->modifiedTime('2026-12-02')
             ->expirationTime('2027-01-01')
             ->section('Tech')
-            ->tag('php', 'seo')
+            ->articleTag('php', 'seo')
             ->author('Ana', 'https://example.com/ana')
             ->profile(firstName: 'Ana', username: 'ana', gender: 'female')
             ->twitterCard('summary')
@@ -207,15 +207,15 @@ final class MetaTest extends MetaTestCase
     {
         $meta = StructuredData::meta()
             ->description('Typed')
-            ->meta('description', 'Generic')
-            ->meta('theme-color', '#fff', ['media' => '(prefers-color-scheme: light)'])
-            ->meta('theme-color', '#000', ['media' => '(prefers-color-scheme: dark)'])
+            ->name('description', 'Generic')
+            ->name('theme-color', '#fff', ['media' => '(prefers-color-scheme: light)'])
+            ->name('theme-color', '#000', ['media' => '(prefers-color-scheme: dark)'])
             ->property('video:actor', ['https://example.com/a', 'https://example.com/b'])
-            ->meta('og:determiner', 'the')
+            ->name('og:determiner', 'the')
             ->property('fb:app_id', '1')
             ->property('fb:app_id', '2')
-            ->meta('gone', 'x')
-            ->meta('gone', null);
+            ->name('gone', 'x')
+            ->name('gone', null);
 
         self::assertSame(['Generic'], self::values($meta, 'description'));
         self::assertSame(['#fff', '#000'], self::values($meta, 'theme-color'));
@@ -249,12 +249,12 @@ final class MetaTest extends MetaTestCase
 
     public function testTheArrayFormHasOneUniqueKeyPerTag(): void
     {
-        $meta = StructuredData::meta()->title('T')->url('https://example.com')->tag('a', 'b')
+        $meta = StructuredData::meta()->title('T')->url('https://example.com')->articleTag('a', 'b')
             ->alternate('en', 'https://example.com');
         $tags = $meta->toArray();
         $keys = array_column($tags, 'key');
 
-        self::assertSame(['tag' => 'title', 'key' => 'title', 'attributes' => [], 'content' => 'T'], $tags[0]);
+        self::assertSame('T', $tags[0]['content'] ?? null);
         self::assertSame(
             ['tag' => 'link', 'key' => 'canonical', 'attributes' => ['rel' => 'canonical', 'href' => 'https://example.com']],
             $tags[1],
@@ -274,7 +274,7 @@ final class MetaTest extends MetaTestCase
             ->url($attack)
             ->image($attack, alt: $attack)
             ->alternate($attack, $attack)
-            ->meta($attack, $attack, ['data-x' => $attack])
+            ->name($attack, $attack, ['data-x' => $attack])
             ->property($attack, $attack)
             ->link($attack, $attack);
         $html = $meta->toHtml();

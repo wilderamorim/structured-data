@@ -96,6 +96,9 @@ trait StructuredDataAssertions
      */
     private static function metaValues(Meta|Recipe|string $subject, string $key): array
     {
+        // Names and rels are not case sensitive.
+        $key = strtolower($key);
+
         if (is_string($subject)) {
             return self::htmlMetaValues($subject, $key);
         }
@@ -105,7 +108,7 @@ trait StructuredDataAssertions
         foreach (($subject instanceof Recipe ? $subject->meta() : $subject)->toArray() as $tag) {
             $attributes = $tag['attributes'];
 
-            if (($attributes['name'] ?? $attributes['property'] ?? $attributes['rel'] ?? $tag['tag']) === $key) {
+            if (strtolower((string) ($attributes['name'] ?? $attributes['property'] ?? $attributes['rel'] ?? $tag['tag'])) === $key) {
                 $values[] = (string) ($attributes['content'] ?? $attributes['href'] ?? $tag['content'] ?? '');
             }
         }
@@ -133,10 +136,10 @@ trait StructuredDataAssertions
 
         foreach ($document->getElementsByTagName('*') as $element) {
             $value = match ($element->tagName) {
-                'meta' => in_array($key, [$element->getAttribute('name'), $element->getAttribute('property')], true)
+                'meta' => in_array($key, [strtolower($element->getAttribute('name')), strtolower($element->getAttribute('property'))], true)
                     ? $element->getAttribute('content')
                     : null,
-                'link' => $element->getAttribute('rel') === $key ? $element->getAttribute('href') : null,
+                'link' => strtolower($element->getAttribute('rel')) === $key ? $element->getAttribute('href') : null,
                 // An SVG in the body has titles too.
                 'title' => $key === 'title' && $element->parentNode?->nodeName === 'head' ? $element->textContent : null,
                 default => null,

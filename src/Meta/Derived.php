@@ -156,7 +156,7 @@ final class Derived
                     'type' => self::mime($object['encodingFormat'] ?? null),
                     'width' => self::number($object['width'] ?? null),
                     'height' => self::number($object['height'] ?? null),
-                    'alt' => null,
+                    'alt' => self::text($object['caption'] ?? null),
                 ];
             }
         }

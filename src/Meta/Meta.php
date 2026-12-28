@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ElePHPant\StructuredData\Meta;
 
+use ArrayObject;
 use DateTimeInterface;
 use ElePHPant\StructuredData\Recipes\Recipe;
 use ElePHPant\StructuredData\Validation\Report;
@@ -15,14 +16,16 @@ use Stringable;
  * The tags of the head element: title, description, canonical, robots, hreflang, Open Graph and Twitter cards.
  *
  * With a recipe, what it says about the page is read when the tags are rendered; nothing it does not say is made up.
- * A value set here wins over the recipe, which wins over the default*() values. A setter called again replaces the
- * value, and null or '' goes back to the recipe; image(), video(), audio(), alternate(), author(), tag() and link()
+ * A value set here wins over the recipe, which wins over the default*() values. Between two calls here the last one
+ * wins, so set what is for one network, with og() or twitter(), after the general value. A setter called again replaces
+ * the value, and null or '' goes back to the recipe; image(), video(), audio(), alternate(), author(), tag() and link()
  * add to a list and ignore empty values, and what image(), video(), author() and tag() are given replaces the list of
  * the recipe. Everything is escaped when rendered.
  *
  * @phpstan-import-type Media from Derived
  *
  * @phpstan-type Tag array{tag: 'title'|'meta'|'link', key: string, attributes: array<string, string|true>, content?: string}
+ * @phpstan-type PublicTag array{tag: 'title'|'meta'|'link', key: string, attributes: array<string, string|true>|ArrayObject<string, string|true>, content?: string}
  */
 final class Meta implements Stringable
 {
@@ -34,6 +37,20 @@ final class Meta implements Stringable
 
     /** Tags followed by others that describe them, which leave with them. */
     private const ROOTS = ['og:image', 'og:video', 'og:audio', 'twitter:image'];
+
+    /** The tags of meta(), property(), og() and twitter() that a later call of a typed setter takes over from. */
+    private const TAKEN_OVER = [
+        'title' => ['og:title', 'twitter:title'],
+        'description' => ['description', 'og:description', 'twitter:description'],
+        'url' => ['og:url'],
+        'type' => ['og:type'],
+        'siteName' => ['og:site_name'],
+        'locale' => ['og:locale'],
+        'publishedTime' => ['article:published_time'],
+        'modifiedTime' => ['article:modified_time'],
+        'expirationTime' => ['article:expiration_time'],
+        'section' => ['article:section'],
+    ];
 
     /** @var array<string, ?string> the single values set by hand */
     private array $values = [];
@@ -78,6 +95,9 @@ final class Meta implements Stringable
 
     /** @var list<array{rel: string, href: string, attributes: array<string, string|true>}> */
     private array $links = [];
+
+    /** @var array<string, string|true> */
+    private array $canonicalAttributes = [];
 
     /**
      * @param Recipe<covariant \ElePHPant\StructuredData\Node>|null $recipe what the page is about
@@ -138,6 +158,9 @@ final class Meta implements Stringable
      */
     public function url(string|Stringable|null $url): self
     {
+        unset($this->values['canonical']);
+        $this->canonicalAttributes = [];
+
         return $this->value('url', $url);
     }
 
@@ -166,7 +189,7 @@ final class Meta implements Stringable
      */
     public function locale(?string $locale): self
     {
-        return $this->value('locale', $locale === null ? null : str_replace('-', '_', $locale));
+        return $this->value('locale', $locale === null ? null : self::localeCode($locale));
     }
 
     /**
@@ -176,7 +199,8 @@ final class Meta implements Stringable
     {
         foreach ($locales as $locale) {
             if ($locale !== null && $locale !== '') {
-                $this->localeAlternates[] = str_replace('-', '_', $locale);
+                $this->forget('og:locale:alternate');
+                $this->localeAlternates[] = self::localeCode($locale);
             }
         }
 
@@ -198,7 +222,9 @@ final class Meta implements Stringable
         ?string $type = null,
         ?string $secureUrl = null,
     ): self {
-        self::add($this->images, $url, $secureUrl, $type, $width, $height, $alt);
+        if (self::add($this->images, $url, $secureUrl, $type, $width, $height, $alt)) {
+            $this->forget('og:image', 'twitter:image');
+        }
 
         return $this;
     }
@@ -227,14 +253,18 @@ final class Meta implements Stringable
         ?string $alt = null,
         ?string $secureUrl = null,
     ): self {
-        self::add($this->videos, $url, $secureUrl, $type, $width, $height, $alt);
+        if (self::add($this->videos, $url, $secureUrl, $type, $width, $height, $alt)) {
+            $this->forget('og:video');
+        }
 
         return $this;
     }
 
     public function audio(string|Stringable|null $url, ?string $type = null, ?string $secureUrl = null): self
     {
-        self::add($this->audios, $url, $secureUrl, $type);
+        if (self::add($this->audios, $url, $secureUrl, $type)) {
+            $this->forget('og:audio');
+        }
 
         return $this;
     }
@@ -280,6 +310,7 @@ final class Meta implements Stringable
 
                 if ($directive !== '') {
                     $name = strtolower(trim(explode(':', $directive, 2)[0]));
+                    $this->forget('robots');
                     $this->robots[$name] = str_contains($directive, ':') ? $directive : $name;
                 }
             }
@@ -339,12 +370,13 @@ final class Meta implements Stringable
     /**
      * article:tag, one tag for each.
      */
-    public function tag(string|Stringable|null ...$tags): self
+    public function articleTag(string|Stringable|null ...$tags): self
     {
         foreach ($tags as $tag) {
             $tag = self::string($tag);
 
             if ($tag !== null) {
+                $this->forget('article:tag');
                 $this->articleTags[] = $tag;
             }
         }
@@ -361,6 +393,7 @@ final class Meta implements Stringable
     public function author(?string $name = null, ?string $url = null): self
     {
         if (self::string($name) !== null || self::string($url) !== null) {
+            $this->forget('author', 'article:author');
             $this->authors[] = [self::string($name), self::string($url)];
         }
 
@@ -382,6 +415,7 @@ final class Meta implements Stringable
 
         foreach ($given as $property => $value) {
             if ($value !== null) {
+                $this->forget('profile:' . $property);
                 $this->profile[$property] = self::string($value);
             }
         }
@@ -426,46 +460,52 @@ final class Meta implements Stringable
      */
     public function twitter(string $name, string|Stringable|null $content): self
     {
-        return $this->meta(str_starts_with($name, 'twitter:') ? $name : 'twitter:' . $name, $content);
+        return $this->name(str_starts_with($name, 'twitter:') ? $name : 'twitter:' . $name, $content);
     }
 
     /**
-     * Any meta tag with a name. It replaces the tag of that name written otherwise; with attributes, such as "media",
-     * it is one more tag. A list writes one tag per item, and null removes what was given.
+     * Any meta tag with a name. It replaces the generated tag of that name; with attributes, such as "media", it is one
+     * more tag. A list writes one tag per item, and null removes what was given. Names are written in lower case.
      *
      * @param string|Stringable|int|float|array<array-key, string|Stringable|int|float|null>|null $content
-     * @param array<string, string|bool|null> $attributes
+     * @param array<string, string|Stringable|int|bool|null> $attributes
      *
      * @throws InvalidArgumentException for an attribute that cannot be given
      */
-    public function meta(string $name, string|Stringable|int|float|array|null $content, array $attributes = []): self
+    public function name(string $name, string|Stringable|int|float|array|null $content, array $attributes = []): self
     {
+        $name = strtolower($name);
+
         return $this->custom($name, preg_match(self::PROPERTIES, $name) === 1 ? 'property' : 'name', $content, $attributes);
     }
 
     /**
-     * Any meta tag with a property, as meta() does for names.
+     * Any meta tag with a property, as name() does for names.
      *
      * @param string|Stringable|int|float|array<array-key, string|Stringable|int|float|null>|null $content
-     * @param array<string, string|bool|null> $attributes
+     * @param array<string, string|Stringable|int|bool|null> $attributes
      *
      * @throws InvalidArgumentException for an attribute that cannot be given
      */
     public function property(string $property, string|Stringable|int|float|array|null $content, array $attributes = []): self
     {
+        $property = strtolower($property);
+
         return $this->custom($property, str_starts_with($property, 'twitter:') ? 'name' : 'property', $content, $attributes);
     }
 
     /**
-     * Any link tag, such as an icon, a feed or a preload. A canonical link replaces the one of url(), and an alternate
-     * with "hreflang" is alternate().
+     * Any link tag, such as an icon, a feed or a preload. A canonical link takes the place of the one of url(), and an
+     * alternate with "hreflang" is alternate(), which takes no other attribute.
      *
-     * @param array<string, string|bool|null> $attributes true writes an attribute without a value
+     * @param array<string, string|Stringable|int|bool|null> $attributes true writes an attribute without a value, false
+     *                                                                   and null none
      *
      * @throws InvalidArgumentException for an attribute that cannot be given
      */
     public function link(string $rel, string|Stringable|null $href, array $attributes = []): self
     {
+        $rel = strtolower($rel);
         $href = self::string($href);
         $attributes = self::attributes($attributes);
 
@@ -474,10 +514,16 @@ final class Meta implements Stringable
         }
 
         if ($rel === 'canonical') {
+            $this->canonicalAttributes = $attributes;
+
             return $this->value('canonical', $href);
         }
 
         if ($rel === 'alternate' && is_string($attributes['hreflang'] ?? null)) {
+            if (count($attributes) > 1) {
+                throw new InvalidArgumentException('An alternate link with "hreflang" takes no other attribute.');
+            }
+
             return $this->alternate($attributes['hreflang'], $href);
         }
 
@@ -492,11 +538,26 @@ final class Meta implements Stringable
 
     /**
      * The tags in the order they are rendered, not escaped, for a front end that writes its own head. Each key is
-     * unique; "content" is the text of the title element.
+     * unique; "content" is the text of the title element, whose empty attributes are an object, as JSON needs.
      *
-     * @return list<Tag>
+     * @return list<PublicTag>
      */
     public function toArray(): array
+    {
+        return array_map(static function (array $tag): array {
+            if ($tag['attributes'] === []) {
+                // Still read as an array, and written as {} rather than [].
+                $tag['attributes'] = new ArrayObject();
+            }
+
+            return $tag;
+        }, $this->tags());
+    }
+
+    /**
+     * @return list<Tag>
+     */
+    private function tags(): array
     {
         $tags = $this->extended($this->replaced($this->built()));
         $seen = [];
@@ -519,7 +580,7 @@ final class Meta implements Stringable
     {
         $lines = [];
 
-        foreach ($this->toArray() as $tag) {
+        foreach ($this->tags() as $tag) {
             $attributes = '';
 
             foreach ($tag['attributes'] as $name => $value) {
@@ -541,10 +602,12 @@ final class Meta implements Stringable
 
     /**
      * Errors for addresses that are not absolute http or https and for wrong hreflang; warnings for what is missing.
+     * An image without alternative text is one of them: an image URL of a recipe has none, so give an ImageObject with a
+     * "caption", or the image again with image(url, alt: ...).
      */
     public function validate(): Report
     {
-        return Inspector::inspect($this->toArray());
+        return Inspector::inspect($this->tags());
     }
 
     /**
@@ -577,7 +640,8 @@ final class Meta implements Stringable
         $images = $this->images ?: $derived->images ?: $this->defaultImages;
         $locale = $this->values['locale'] ?? null;
         $isArticle = $type === 'article';
-        $authors = $this->authors ?: ($isArticle ? $derived->authors : []);
+        // The author tag is of any page; article:author only of an article.
+        $authors = $this->authors ?: $derived->authors;
         $tags = [];
 
         if ($this->withTitle && $title !== null) {
@@ -598,7 +662,7 @@ final class Meta implements Stringable
         }
 
         if ($canonical !== null) {
-            $tags[] = self::linkTag('canonical', 'canonical', $canonical);
+            $tags[] = self::linkTag('canonical', 'canonical', $canonical, $this->canonicalAttributes);
         }
 
         foreach ($this->alternates as [$hreflang, $href]) {
@@ -624,7 +688,7 @@ final class Meta implements Stringable
         self::push($tags, 'property', 'article:modified_time', $this->values['modifiedTime'] ?? ($isArticle ? $derived->modifiedTime : null));
         self::push($tags, 'property', 'article:expiration_time', $this->values['expirationTime'] ?? null);
 
-        foreach ($authors as [, $profile]) {
+        foreach ($this->authors ?: ($isArticle ? $derived->authors : []) as [, $profile]) {
             self::push($tags, 'property', 'article:author', $profile);
         }
 
@@ -638,17 +702,20 @@ final class Meta implements Stringable
             self::push($tags, 'property', 'profile:' . $property, $value);
         }
 
-        $image = $images[0] ?? null;
-        $ownImage = isset($this->custom['twitter:image']);
+        // Twitter shows the image of Open Graph, also when that one was given with og().
+        $override = $this->custom['og:image']['contents'][0] ?? null;
+        $image = $override ?? $images[0]['url'] ?? null;
+        $alt = $this->custom['og:image:alt']['contents'][0] ?? ($override === null ? $images[0]['alt'] ?? null : null);
+        $hasImage = $image !== null || isset($this->custom['twitter:image']);
 
-        if ($title !== null || $description !== null || $image !== null || $ownImage) {
-            self::push($tags, 'name', 'twitter:card', $image !== null || $ownImage ? 'summary_large_image' : 'summary');
+        if ($title !== null || $description !== null || $hasImage) {
+            self::push($tags, 'name', 'twitter:card', $hasImage ? 'summary_large_image' : 'summary');
         }
 
         self::push($tags, 'name', 'twitter:title', $title);
         self::push($tags, 'name', 'twitter:description', $description);
-        self::push($tags, 'name', 'twitter:image', $image['url'] ?? null);
-        self::push($tags, 'name', 'twitter:image:alt', $image['alt'] ?? null);
+        self::push($tags, 'name', 'twitter:image', $image);
+        self::push($tags, 'name', 'twitter:image:alt', $image === null ? null : $alt);
 
         return $tags;
     }
@@ -665,6 +732,7 @@ final class Meta implements Stringable
         $custom = array_values($this->custom);
         // "og:image" before "og:image:width", which would otherwise leave with it.
         usort($custom, static fn(array $a, array $b): int => substr_count($a['name'], ':') <=> substr_count($b['name'], ':'));
+        $variants = [];
 
         foreach ($custom as $entry) {
             $name = $entry['name'];
@@ -675,7 +743,8 @@ final class Meta implements Stringable
             ], $entry['contents']);
 
             if ($entry['attributes'] !== []) {
-                array_push($tags, ...$new);
+                // Added after every replacement, so that none of them takes a variant away.
+                array_push($variants, ...$new);
 
                 continue;
             }
@@ -708,7 +777,7 @@ final class Meta implements Stringable
             $tags = $kept;
         }
 
-        return $tags;
+        return [...$tags, ...$variants];
     }
 
     /**
@@ -744,14 +813,29 @@ final class Meta implements Stringable
     private function value(string $name, string|Stringable|null $value): self
     {
         $this->values[$name] = self::string($value);
+        $this->forget(...self::TAKEN_OVER[$name] ?? []);
 
         return $this;
     }
 
     /**
+     * Drops the generic tags without attributes of these names, with the ones that describe them.
+     */
+    private function forget(string ...$names): void
+    {
+        foreach ($names as $name) {
+            $this->custom = array_filter(
+                $this->custom,
+                static fn(array $entry): bool => $entry['attributes'] !== []
+                    || ($entry['name'] !== $name && ! (in_array($name, self::ROOTS, true) && str_starts_with($entry['name'], $name . ':'))),
+            );
+        }
+    }
+
+    /**
      * @param 'name'|'property' $kind
      * @param string|Stringable|int|float|array<array-key, string|Stringable|int|float|null>|null $content
-     * @param array<string, string|bool|null> $attributes
+     * @param array<string, string|Stringable|int|bool|null> $attributes
      */
     private function custom(string $name, string $kind, string|Stringable|int|float|array|null $content, array $attributes): self
     {
@@ -796,21 +880,23 @@ final class Meta implements Stringable
         $given = [];
 
         foreach ($attributes as $name => $value) {
-            $name = (string) $name;
+            $name = strtolower((string) $name);
 
             // The name is written as it is: nothing that could leave the tag or run a script.
             if (
                 preg_match('~^[a-z_][a-z0-9_.:-]*$~iD', $name) !== 1
-                || str_starts_with(strtolower($name), 'on')
-                || in_array(strtolower($name), self::RESERVED, true)
+                || str_starts_with($name, 'on')
+                || in_array($name, self::RESERVED, true)
             ) {
                 throw new InvalidArgumentException(sprintf('"%s" cannot be given as an attribute.', $name));
             }
 
             if ($value === true) {
                 $given[$name] = true;
-            } elseif (is_string($value)) {
-                $given[$name] = self::clean($value);
+            } elseif (is_string($value) || is_int($value) || $value instanceof Stringable) {
+                $given[$name] = self::clean((string) $value);
+            } elseif ($value !== false && $value !== null) {
+                throw new InvalidArgumentException(sprintf('The attribute "%s" cannot be a %s.', $name, get_debug_type($value)));
             }
         }
 
@@ -828,7 +914,7 @@ final class Meta implements Stringable
         int|string|null $width = null,
         int|string|null $height = null,
         ?string $alt = null,
-    ): void {
+    ): bool {
         $url = self::string($url);
 
         if ($url !== null) {
@@ -841,6 +927,8 @@ final class Meta implements Stringable
                 'alt' => self::string($alt),
             ];
         }
+
+        return $url !== null;
     }
 
     /**
@@ -939,6 +1027,14 @@ final class Meta implements Stringable
         }
 
         return implode('-', $parts);
+    }
+
+    /**
+     * "pt-br" is "pt_BR".
+     */
+    private static function localeCode(string $code): string
+    {
+        return $code === '' ? '' : str_replace('-', '_', self::hreflang($code));
     }
 
     private static function escape(string $value): string

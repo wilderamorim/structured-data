@@ -134,7 +134,7 @@ final class DerivationTest extends MetaTestCase
             ->set('width', 1200)
             ->set('height', '630')
             ->set('encodingFormat', 'image/webp')
-            ->set('caption', 'Not an alternative text');
+            ->set('name', 'Not an alternative text');
         $meta = StructuredData::article()->image($image, 'https://example.com/b.jpg')->meta();
 
         self::assertSame(['https://example.com/a.webp'], self::values($meta, 'og:image'));

@@ -57,6 +57,14 @@ final class Review extends Recipe
     }
 
     /**
+     * When the reviewed experience happened, such as the first day of a stay.
+     */
+    public function contentReferenceTime(DateTimeInterface|Stringable|string|null $date): static
+    {
+        return $this->put('contentReferenceTime', $date);
+    }
+
+    /**
      * Statements in favor, for editorial product reviews only.
      */
     public function pros(string|Stringable|null ...$statements): static

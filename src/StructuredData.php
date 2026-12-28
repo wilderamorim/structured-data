@@ -186,4 +186,12 @@ final class StructuredData
     {
         return Recipes\EmployerRating::from($data);
     }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function vacationRental(array|object|null $data = null): Recipes\VacationRental
+    {
+        return Recipes\VacationRental::from($data);
+    }
 }

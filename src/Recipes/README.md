@@ -89,6 +89,7 @@ without an id it stays nested. Accept models only through their `Has*` contract,
 | `Reviews` | `review()` |
 | `ItemReviewed` | `itemReviewed()` |
 | `CommercePolicies` | `merchantReturnPolicy()`, `shippingPolicy()`, `loyaltyProgram()` |
+| `Subtype` | `type()`: replaces the type with a more specific one, such as `Dentist` |
 
 `url()`, `id()`, `node()`, `with()`, `graph()`, `validate()` and the rendering methods come from `Recipe`.
 

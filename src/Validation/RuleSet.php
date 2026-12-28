@@ -13,6 +13,7 @@ final readonly class RuleSet
 {
     public const KEYS = [
         'required', 'requiredExceptLast', 'recommended', 'oneOf', 'recommendedOneOf', 'minItems', 'conditional', 'nested', 'dates', 'urls',
+        'patterns',
         'allowText',
     ];
 
@@ -28,6 +29,7 @@ final readonly class RuleSet
      * @param array<string, list<self>> $nested
      * @param list<string> $dates
      * @param list<string> $urls
+     * @param array<string, string> $patterns
      */
     private function __construct(
         public array $types,
@@ -42,6 +44,7 @@ final readonly class RuleSet
         public array $dates,
         public array $urls,
         public bool $allowText,
+        public array $patterns,
     ) {}
 
     /**
@@ -65,6 +68,16 @@ final readonly class RuleSet
             }
 
             $minItems[$path] = $minimum;
+        }
+
+        $patterns = [];
+
+        foreach (self::map($definition, 'patterns') as $path => $pattern) {
+            if (! is_string($pattern) || @preg_match($pattern, '') === false) {
+                throw new InvalidArgumentException('"patterns" maps a path to a regular expression');
+            }
+
+            $patterns[$path] = $pattern;
         }
 
         $conditional = [];
@@ -106,6 +119,7 @@ final readonly class RuleSet
             dates: self::strings($definition['dates'] ?? [], 'dates'),
             urls: self::strings($definition['urls'] ?? [], 'urls'),
             allowText: (bool) ($definition['allowText'] ?? false),
+            patterns: $patterns,
         );
     }
 

@@ -74,6 +74,7 @@ These keys work at the top of a file, inside `then` and inside `nested`.
 | `minItems` | path => minimum | error when the property is there with fewer items; add it to `required` if it must exist |
 | `dates` | list of paths | error unless the value is a full ISO 8601 date or date-time |
 | `urls` | list of paths | error for a text value that is not an absolute URL |
+| `patterns` | path => regular expression | error for a value that is not text matching it |
 | `conditional` | list of `['if' => condition, 'then' => rules]` | the rules apply when the condition holds |
 | `nested` | path => rules, or a list of rules | applies to each value of the path, only when it is there |
 | `allowText` | `true`, only inside `nested` | plain text is accepted instead of a node |
@@ -90,7 +91,7 @@ To ask for `price` only when there is an offer, use `nested`. `@type` can be use
 ### Nested rules
 
 Plain text where a node is expected (`"author": "Ann"`) reports the required properties as missing, unless the set has
-`allowText`.
+`allowText`. Its `oneOf` groups are reported too.
 
 A set may have `types`, to apply only to values of those types (subtypes included). Give a list of sets to treat
 alternatives differently:

@@ -248,6 +248,35 @@ final class RuleTest extends ValidatorTestCase
         }
     }
 
+    public function testPatterns(): void
+    {
+        $rules = ['widget' => ['types' => ['Product'], 'patterns' => ['sku' => '/^[A-Z]+$/D']]];
+        $node = Schema::product()->set('sku', ['AB', 'ab', 3]);
+
+        self::assertSame(
+            ['invalid_format sku[1]', 'invalid_format sku[2]'],
+            self::summary(self::check($node, $rules)->errors()),
+        );
+        self::assertSame([], self::check(Schema::product(), $rules)->errors());
+    }
+
+    public function testABrokenPatternIsRejected(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        self::check(Schema::product(), ['widget' => ['types' => ['Product'], 'patterns' => ['sku' => '/(']]]);
+    }
+
+    public function testPlainTextWhereANodeNeedsOneOfSomething(): void
+    {
+        $rules = ['a' => ['types' => ['Article'], 'nested' => ['author' => ['oneOf' => [['name', 'alternateName']]]]]];
+
+        self::assertSame(
+            ['missing_one_of author.name|author.alternateName'],
+            self::summary(self::check(Schema::article()->set('author', 'Ann'), $rules)->errors()),
+        );
+    }
+
     public function testNumbersThatJsonCannotHold(): void
     {
         $node = Schema::product()

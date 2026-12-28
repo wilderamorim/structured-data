@@ -49,14 +49,7 @@ final class RuleEvaluator
 
         $this->presence($rules->recommended, $node, $prefix, Level::Warning, 'recommended');
 
-        foreach ($rules->oneOf as $group) {
-            if (! $this->hasAny($group, $node)) {
-                $this->add(Level::Error, 'missing_one_of', self::groupPath($group, $prefix), sprintf(
-                    'At least one of "%s" is required.',
-                    implode('", "', $group),
-                ));
-            }
-        }
+        $this->oneOf($rules->oneOf, $node, $prefix);
 
         foreach ($rules->recommendedOneOf as $group) {
             if (! $this->hasAny($group, $node)) {
@@ -99,6 +92,7 @@ final class RuleEvaluator
             if (! $sets[0]->allowText) {
                 $required = [...$sets[0]->required, ...($last ? [] : $sets[0]->requiredExceptLast)];
                 $this->presence($required, [], $path . '.', Level::Error, 'required');
+                $this->oneOf($sets[0]->oneOf, [], $path . '.');
             }
 
             return;
@@ -140,6 +134,22 @@ final class RuleEvaluator
         }
 
         return $selected;
+    }
+
+    /**
+     * @param list<list<string>> $groups
+     * @param array<array-key, mixed> $node
+     */
+    private function oneOf(array $groups, array $node, string $prefix): void
+    {
+        foreach ($groups as $group) {
+            if (! $this->hasAny($group, $node)) {
+                $this->add(Level::Error, 'missing_one_of', self::groupPath($group, $prefix), sprintf(
+                    'At least one of "%s" is required.',
+                    implode('", "', $group),
+                ));
+            }
+        }
     }
 
     /**
@@ -203,6 +213,18 @@ final class RuleEvaluator
      */
     private function formats(RuleSet $rules, array $node, string $prefix): void
     {
+        foreach ($rules->patterns as $path => $pattern) {
+            foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
+                if (! is_string($value) || preg_match($pattern, $value) !== 1) {
+                    $this->add(Level::Error, 'invalid_format', $found, sprintf(
+                        '"%s" is not in the expected format: "%s".',
+                        $found,
+                        is_scalar($value) ? (string) $value : get_debug_type($value),
+                    ));
+                }
+            }
+        }
+
         foreach ($rules->dates as $path) {
             foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
                 if (! Format::isDate($value)) {

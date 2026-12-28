@@ -1,0 +1,9 @@
+# Development only. Files are written with the host user; override with UID and GID if yours are not 1000.
+name: structured-data
+
+services:
+  php:
+    build: .
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - .:/app

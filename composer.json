@@ -29,12 +29,35 @@
     }
   ],
   "require": {
-    "php": "^7.1",
+    "php": "^8.3",
     "ext-json": "*"
   },
   "autoload": {
     "psr-4": {
-      "ElePHPant\\StructuredData\\": "src"
+      "ElePHPant\\StructuredData\\": "src/"
     }
+  },
+  "require-dev": {
+    "friendsofphp/php-cs-fixer": "^3.75",
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^11.5 || ^12.0"
+  },
+  "suggest": {
+    "ext-dom": "Required to read JSON-LD from HTML",
+    "ext-libxml": "Required to read JSON-LD from HTML"
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "ElePHPant\\StructuredData\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "scripts": {
+    "test": "phpunit",
+    "stan": "phpstan analyse --memory-limit=1G",
+    "cs": "php-cs-fixer fix --diff",
+    "generate": "@php bin/generate"
   }
 }

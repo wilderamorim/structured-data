@@ -36,25 +36,57 @@ final class Duration
             return null;
         }
 
-        // Negative and absurdly large numbers are no duration; they are left for validate() to report.
-        if (! is_numeric($value) || $value < 0 || (float) $value * $unit > self::LIMIT) {
+        // NaN, negative and absurdly large numbers are no duration; they are left for validate() to report.
+        if (! is_numeric($value) || is_nan((float) $value) || $value < 0 || (float) $value * $unit > self::LIMIT) {
             return (string) $value;
         }
 
-        $total = round((float) $value * $unit, 3);
-        $hours = (int) floor($total / 3600);
-        $minutes = (int) floor(fmod($total, 3600) / 60);
-        $seconds = round(fmod($total, 60), 3);
+        [$hours, $minutes, $seconds] = self::split((float) $value * $unit);
 
         return self::format(0, 0, 0, $hours, $minutes, $seconds);
     }
 
+    /**
+     * DateInterval::createFromDateString() keeps the sign of each part, as in "1 minute -30 seconds". Mixed signs are
+     * added up; days count as 24 hours. Months and years have no fixed length, so mixed signs that reach them are kept
+     * for validate() to report.
+     */
     private static function fromInterval(DateInterval $interval): string
     {
-        $seconds = $interval->s + round($interval->f, 3);
-        $duration = self::format($interval->y, $interval->m, $interval->d, $interval->h, $interval->i, $seconds);
+        $sign = $interval->invert === 1 ? -1 : 1;
+        [$years, $months, $days] = [$interval->y, $interval->m, $interval->d];
+        [$hours, $minutes, $seconds] = [$interval->h, $interval->i, $interval->s + round($interval->f, 3)];
 
-        return ($interval->invert === 1 ? '-' : '') . $duration;
+        if (min($years, $months, $days, $hours, $minutes, $seconds) < 0) {
+            $time = $hours * 3600 + $minutes * 60 + $seconds;
+
+            if (max($years, $months, $days) <= 0 && $time <= 0) {
+                [$sign, $years, $months, $days, $time] = [-$sign, -$years, -$months, -$days, -$time];
+            } elseif ($years === 0 && $months === 0) {
+                $time += $days * 86400;
+                $days = 0;
+
+                if ($time < 0) {
+                    [$sign, $time] = [-$sign, -$time];
+                }
+            }
+
+            if ($time >= 0) {
+                [$hours, $minutes, $seconds] = self::split($time);
+            }
+        }
+
+        return ($sign < 0 ? '-' : '') . self::format($years, $months, $days, $hours, $minutes, $seconds);
+    }
+
+    /**
+     * @return array{int, int, float} hours, minutes and seconds
+     */
+    private static function split(int|float $total): array
+    {
+        $total = round((float) $total, 3);
+
+        return [(int) floor($total / 3600), (int) floor(fmod($total, 3600) / 60), round(fmod($total, 60), 3)];
     }
 
     private static function format(int $years, int $months, int $days, int $hours, int $minutes, int|float $seconds): string
@@ -62,8 +94,8 @@ final class Duration
         $date = ($years !== 0 ? $years . 'Y' : '') . ($months !== 0 ? $months . 'M' : '') . ($days !== 0 ? $days . 'D' : '');
         // "PT1H0M5S": minutes between hours and seconds are written even when zero.
         $time = ($hours !== 0 ? $hours . 'H' : '')
-            . ($minutes !== 0 || ($hours !== 0 && $seconds > 0) ? $minutes . 'M' : '')
-            . ($seconds > 0 ? $seconds . 'S' : '');
+            . ($minutes !== 0 || ($hours !== 0 && $seconds != 0) ? $minutes . 'M' : '')
+            . ($seconds != 0 ? $seconds . 'S' : '');
 
         if ($date === '' && $time === '') {
             return 'PT0S';

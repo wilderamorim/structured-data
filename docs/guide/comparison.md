@@ -8,7 +8,7 @@ Each package on this page was installed with Composer and run in a container on 
 
 | Package | Version | What it is |
 |---|---|---|
-| Structured Data | 1.1, before release | schema.org JSON-LD and meta tags for PHP and Laravel |
+| Structured Data | 1.1.0 | schema.org JSON-LD and meta tags for PHP and Laravel |
 | [`spatie/schema-org`](https://github.com/spatie/schema-org) | 5.0.3 | A builder for schema.org types, for any PHP project |
 | [`laravel/head`](https://laravel.com/docs/head) | 0.4.0 | The Laravel team's package for the `<head>` of a page |
 | [`ralphjsmit/laravel-seo`](https://github.com/ralphjsmit/laravel-seo) | 1.8.3 | SEO tags for Laravel, from a model or an object |

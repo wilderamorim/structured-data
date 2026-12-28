@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }}, Laravel ${{ matrix.laravel }}, ${{ matrix.dependencies }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5']
+        laravel: ['12', '13']
+        dependencies: [lowest, highest]
+        include:
+          - laravel: '12'
+            testbench: '^10.0'
+          - laravel: '13'
+            testbench: '^11.0'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, dom, fileinfo, iconv, mbstring, pdo_sqlite
+          coverage: none
+      - name: Choose the Laravel version
+        # The oldest symfony/translation that Laravel accepts prints deprecations on PHP 8.4 and newer.
+        run: composer require --dev --no-update "orchestra/testbench:${{ matrix.testbench }}" "symfony/translation:^7.2 || ^8.0"
+      - uses: ramsey/composer-install@4.0.0
+        with:
+          dependency-versions: ${{ matrix.dependencies }}
+          composer-options: --prefer-dist
+      - run: composer test
+
+  without-laravel:
+    name: Without Laravel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - run: composer remove --dev --no-update orchestra/testbench
+      - uses: ramsey/composer-install@4.0.0
+      - run: vendor/bin/phpunit --testsuite StructuredData
+
+  quality:
+    name: Code quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - run: composer validate --strict
+      - uses: ramsey/composer-install@4.0.0
+      - run: composer audit
+      - run: composer stan
+      - run: vendor/bin/php-cs-fixer fix --dry-run --diff
+      - name: The generated files are up to date
+        run: |
+          composer generate
+          composer docs
+          git add --intent-to-add .
+          git diff --exit-code
+
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docs
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+      - run: npm ci
+      - run: npm run build

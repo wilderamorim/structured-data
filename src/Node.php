@@ -67,6 +67,21 @@ abstract class Node implements Stringable
     }
 
     /**
+     * Replaces the types, for a more specific one such as "Dentist". Empty names are ignored; with none left, the
+     * types are kept.
+     */
+    public function replaceTypes(string ...$types): static
+    {
+        $types = array_values(array_unique(array_filter($types, static fn(string $type): bool => $type !== '')));
+
+        if ($types !== []) {
+            $this->types = $types;
+        }
+
+        return $this;
+    }
+
+    /**
      * @throws InvalidArgumentException for a reserved name or a value that contains this node
      */
     public function set(string $name, mixed $value): static

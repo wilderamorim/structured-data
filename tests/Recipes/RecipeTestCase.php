@@ -25,6 +25,22 @@ abstract class RecipeTestCase extends TestCase
     }
 
     /**
+     * The value at a dotted path of the rendered document, or null.
+     *
+     * @param Recipe<covariant \ElePHPant\StructuredData\Node> $recipe
+     */
+    protected static function at(Recipe $recipe, string $path): mixed
+    {
+        $value = json_decode($recipe->toJson(), true, flags: JSON_THROW_ON_ERROR);
+
+        foreach (explode('.', $path) as $key) {
+            $value = is_array($value) ? $value[$key] ?? null : null;
+        }
+
+        return $value;
+    }
+
+    /**
      * @return list<string> "code path" of each error
      */
     protected static function errors(Report $report): array

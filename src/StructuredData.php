@@ -138,4 +138,28 @@ final class StructuredData
     {
         return Recipes\SoftwareApp::from($data);
     }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function localBusiness(array|object|null $data = null): Recipes\LocalBusiness
+    {
+        return Recipes\LocalBusiness::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function restaurant(array|object|null $data = null): Recipes\Restaurant
+    {
+        return Recipes\Restaurant::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function service(array|object|null $data = null): Recipes\Service
+    {
+        return Recipes\Service::from($data);
+    }
 }

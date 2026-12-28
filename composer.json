@@ -48,6 +48,7 @@
   },
   "autoload-dev": {
     "psr-4": {
+      "ElePHPant\\StructuredData\\Build\\": "build/",
       "ElePHPant\\StructuredData\\Tests\\": "tests/"
     }
   },

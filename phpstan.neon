@@ -3,4 +3,6 @@ parameters:
     paths:
         - src
         - tests
+        - build
+        - bin/generate
     tmpDir: .phpstan.cache

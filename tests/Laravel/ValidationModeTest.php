@@ -119,4 +119,43 @@ final class ValidationModeTest extends TestCase
 
         self::assertStringContainsString('28/12/2026', Facade::add(Facade::article()->datePublished('28/12/2026'))->toScript());
     }
+
+    public function testFalseAndOffInAnyCaseTurnValidationOff(): void
+    {
+        Log::shouldReceive('log')->never();
+
+        foreach ([false, 'OFF', 'Off', ' off '] as $mode) {
+            config(['structured-data.validation' => $mode]);
+            app()->instance('env', 'local');
+            app()->forgetScopedInstances();
+
+            Facade::add(Facade::article()->datePublished('28/12/2026'))->toScript();
+        }
+    }
+
+    public function testEqualProblemsOfDifferentItemsAreAllReported(): void
+    {
+        $this->mode('log');
+        $logged = [];
+        Log::shouldReceive('log')->once()->withArgs(
+            static function (string $level, string $message, array $context) use (&$logged): bool {
+                $logged = $context['errors'];
+
+                return true;
+            },
+        );
+
+        Facade::add(
+            Facade::article()->url('https://acme.test/a')->datePublished('28/12/2026'),
+            Facade::article()->url('https://acme.test/b')->datePublished('28/12/2026'),
+            Facade::article()->datePublished('28/12/2026'),
+        )->toScript();
+
+        /** @var list<string> $logged */
+        $dates = array_values(array_filter($logged, static fn(string $line): bool => str_contains($line, 'datePublished')));
+        self::assertCount(3, $dates);
+        self::assertStringContainsString('https://acme.test/a#article', $dates[0]);
+        self::assertStringContainsString('https://acme.test/b#article', $dates[1]);
+        self::assertStringContainsString('item 3', $dates[2]);
+    }
 }

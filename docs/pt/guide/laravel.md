@@ -201,8 +201,8 @@ Defina no `.env`:
 STRUCTURED_DATA_VALIDATION=log
 ```
 
-Use exatamente `off`, `log` ou `throw`. Qualquer outro valor funciona como `log`, para que um erro de digitação não
-derrube o site.
+Os valores são `off`, `log` e `throw`, em maiúsculas ou minúsculas; `false` também significa `off`. Qualquer outro valor
+funciona como `log`, para que um erro de digitação não derrube o site.
 
 No log, erros têm o nível `warning`, e uma página só com recomendações tem o nível `debug`. Os modos valem para as
 regras. Um valor que não pode ser impresso de jeito nenhum lança exceção em qualquer modo.

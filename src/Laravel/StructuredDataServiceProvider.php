@@ -27,6 +27,12 @@ final class StructuredDataServiceProvider extends ServiceProvider
         $this->app->scoped(PageGraph::class, static function (Application $app): PageGraph {
             $config = $app->make(Repository::class);
             $mode = $config->get('structured-data.validation');
+            // env() turns "false" into a boolean.
+            $mode = match (true) {
+                $mode === false => 'off',
+                is_string($mode) => strtolower(trim($mode)),
+                default => $mode,
+            };
             $organization = $config->get('structured-data.organization');
             $website = $config->get('structured-data.website');
 

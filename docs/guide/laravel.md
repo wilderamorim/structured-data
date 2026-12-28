@@ -202,7 +202,8 @@ Set it in `.env`:
 STRUCTURED_DATA_VALIDATION=log
 ```
 
-Use exactly `off`, `log` or `throw`. Any other value works as `log`, so that a typo does not take the site down.
+The values are `off`, `log` and `throw`, in any case; `false` also means `off`. Any other value works as `log`, so that a
+typo does not take the site down.
 
 In the log, errors have the level `warning` and a page with recommendations only has the level `debug`. The modes cover the
 rules. A value that cannot be printed at all throws in any mode.

@@ -224,7 +224,7 @@ final class PageGraph implements Stringable
         $covered = [];
         $reports = [];
 
-        foreach ($this->items as $item) {
+        foreach ($this->items as $position => $item) {
             if (! $item instanceof Recipes\Recipe) {
                 continue;
             }
@@ -242,7 +242,9 @@ final class PageGraph implements Stringable
 
             $covered += $ids;
             $same = array_filter($page, static fn(Node $node): bool => isset($ids[$node->getId() ?? '']));
-            $reports[] = self::referencing(Graph::make()->add(...$own, ...$same))->validate($item->validationProfile());
+            $report = self::referencing(Graph::make()->add(...$own, ...$same))->validate($item->validationProfile());
+            // Which item it is, so that the same problem in two of them is not taken for one.
+            $reports[] = self::labelled($report, ($own[0] ?? null)?->getId() ?? 'item ' . ($position + 1));
         }
 
         $others = [];
@@ -268,6 +270,18 @@ final class PageGraph implements Stringable
         }
 
         return new Report(array_values($issues));
+    }
+
+    private static function labelled(Report $report, string $label): Report
+    {
+        return new Report(array_map(static fn(Issue $issue): Issue => new Issue(
+            $issue->level,
+            $issue->code,
+            $issue->path,
+            sprintf('%s [%s]', $issue->message, $label),
+            $issue->profile,
+            $issue->source,
+        ), $report->issues()));
     }
 
     private function merged(): Graph

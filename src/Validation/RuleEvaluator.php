@@ -87,6 +87,10 @@ final class RuleEvaluator
      */
     private function nested(array $sets, mixed $value, string $path, bool $last): void
     {
+        if ($this->document->isTruncated()) {
+            return;
+        }
+
         if (! is_array($value)) {
             // Plain text where a node is expected: everything the node would require is missing.
             if (! $sets[0]->allowText) {
@@ -250,7 +254,7 @@ final class RuleEvaluator
         foreach ($rules->dates as $path) {
             foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
                 if (! Format::isDate($value)) {
-                    $this->issues[] = NodeInspector::invalidDate($found, $value, $this->profile);
+                    $this->keep(NodeInspector::invalidDate($found, $value, $this->profile));
                 }
             }
         }
@@ -258,7 +262,7 @@ final class RuleEvaluator
         foreach ($rules->urls as $path) {
             foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
                 if (is_string($value) && ! Format::isAbsoluteUrl($value)) {
-                    $this->issues[] = NodeInspector::invalidUrl($found, $value, $this->profile);
+                    $this->keep(NodeInspector::invalidUrl($found, $value, $this->profile));
                 }
             }
         }
@@ -311,6 +315,13 @@ final class RuleEvaluator
 
     private function add(Level $level, string $code, string $path, string $message): void
     {
-        $this->issues[] = new Issue($level, $code, $path, $message, $this->profile->name, $this->profile->source);
+        $this->keep(new Issue($level, $code, $path, $message, $this->profile->name, $this->profile->source));
+    }
+
+    private function keep(Issue $issue): void
+    {
+        if ($this->document->takeIssue()) {
+            $this->issues[] = $issue;
+        }
     }
 }

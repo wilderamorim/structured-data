@@ -11,6 +11,20 @@ namespace ElePHPant\StructuredData\Validation;
  */
 final class Document
 {
+    /** How many values rules may visit, and how many problems they may report, so that hostile data ends soon. */
+    private const MAX_MATCHES = 1_000_000;
+
+    private const MAX_MATCHES_PER_PATH = 50_000;
+
+    public const MAX_ISSUES = 20_000;
+
+    /** Whether a limit was reached, so that not everything was checked. */
+    private bool $truncated = false;
+
+    private int $matches = 0;
+
+    private int $issues = 0;
+
     /** @var array<string, array<array-key, mixed>> */
     private array $index = [];
 
@@ -22,6 +36,7 @@ final class Document
      */
     public function __construct(array $data)
     {
+        $data = self::withoutTypePrefix($data);
         $nodes = [];
 
         foreach ($data !== [] && array_is_list($data) ? $data : [$data] as $item) {
@@ -48,6 +63,27 @@ final class Document
 
         $this->nodes = $nodes;
         $this->indexIds($nodes);
+    }
+
+    public function isTruncated(): bool
+    {
+        return $this->truncated;
+    }
+
+    /**
+     * Whether one more problem may be reported.
+     */
+    public function takeIssue(): bool
+    {
+        if ($this->issues >= self::MAX_ISSUES) {
+            $this->truncated = true;
+
+            return false;
+        }
+
+        $this->issues++;
+
+        return true;
     }
 
     /**
@@ -100,6 +136,12 @@ final class Document
         $found = [];
 
         foreach (self::items($value, $prefix . $segment) as [$itemPath, $item]) {
+            if (++$this->matches > self::MAX_MATCHES || count($found) >= self::MAX_MATCHES_PER_PATH) {
+                $this->truncated = true;
+
+                break;
+            }
+
             if (! is_array($item)) {
                 $found[] = [$itemPath . '.' . $rest, null];
 
@@ -132,6 +174,30 @@ final class Document
         }
 
         return $items;
+    }
+
+    /**
+     * Rules compare type names, so "schema:Dataset" and "https://schema.org/Dataset" are read as "Dataset".
+     *
+     * @param array<array-key, mixed> $values
+     *
+     * @return array<array-key, mixed>
+     */
+    private static function withoutTypePrefix(array $values): array
+    {
+        foreach ($values as $key => $value) {
+            if ($key === '@type') {
+                $value = preg_replace('~^(?:https?://schema\.org/|schema:)~', '', is_array($value)
+                    ? array_filter($value, is_string(...))
+                    : (is_string($value) ? $value : ''));
+            } elseif (is_array($value)) {
+                $value = self::withoutTypePrefix($value);
+            }
+
+            $values[$key] = $value;
+        }
+
+        return $values;
     }
 
     /**

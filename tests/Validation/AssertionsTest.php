@@ -76,4 +76,46 @@ final class AssertionsTest extends TestCase
             self::fail('Accepted: ' . $subject);
         }
     }
+
+    public function testReadsHtmlThatDoesNotStartWithATag(): void
+    {
+        $script = '<script type=application/ld+json>{"@type":"Organization","url":"/x"}</script>';
+
+        foreach (["\u{FEFF}" . $script, 'Text ' . $script] as $subject) {
+            try {
+                self::assertValidStructuredData($subject);
+            } catch (AssertionFailedError $error) {
+                self::assertStringContainsString('is not an absolute URL', $error->getMessage());
+
+                continue;
+            }
+
+            self::fail('Accepted: ' . $subject);
+        }
+
+        self::assertValidStructuredData("\u{FEFF}" . '{"@type":"Organization","name":"Acme"}');
+    }
+
+    public function testFailsOnEmptyBlocksAndOtherScripts(): void
+    {
+        $subjects = [
+            '{}',
+            '[]',
+            '<script type="application/ld+json">{}</script>',
+            '<script type="application/ld+json">[]</script>',
+            '<script data-type="application/ld+json">{"@type":"Organization"}</script>',
+        ];
+
+        foreach ($subjects as $subject) {
+            try {
+                self::assertValidStructuredData($subject);
+            } catch (AssertionFailedError $error) {
+                self::assertStringContainsString('JSON-LD', $error->getMessage());
+
+                continue;
+            }
+
+            self::fail('Accepted: ' . $subject);
+        }
+    }
 }

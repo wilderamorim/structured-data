@@ -6,6 +6,8 @@ namespace ElePHPant\StructuredData\Testing;
 
 use ElePHPant\StructuredData\Graph;
 use ElePHPant\StructuredData\Node;
+use ElePHPant\StructuredData\Validation\Issue;
+use ElePHPant\StructuredData\Validation\Level;
 use ElePHPant\StructuredData\Validation\Validator;
 use PHPUnit\Framework\Assert;
 
@@ -21,11 +23,20 @@ trait StructuredDataAssertions
      */
     public static function assertValidStructuredData(Node|Graph|string $subject, ?string $profile = null): void
     {
-        // All the blocks of a page are one document: references and the forced profile span them.
-        $data = is_string($subject) ? self::nodes(self::decodeJsonLd($subject)) : $subject;
-        $errors = static::structuredDataValidator()->validate($data, $profile)->errors();
+        $validator = static::structuredDataValidator();
+        $report = match (true) {
+            ! is_string($subject) => $validator->validate($subject, $profile),
+            self::isHtml($subject) => $validator->validateHtml($subject, $profile),
+            default => $validator->validateJson($subject, $profile),
+        };
 
-        Assert::assertEmpty($errors, "The structured data has errors:\n" . implode("\n", $errors));
+        // For a page, having no JSON-LD is only a notice; for an assertion it is a failure.
+        $failures = array_filter(
+            $report->issues(),
+            static fn(Issue $issue): bool => $issue->level === Level::Error || $issue->code === 'no_json_ld',
+        );
+
+        Assert::assertEmpty($failures, "The structured data has errors:\n" . implode("\n", $failures));
     }
 
     /**
@@ -37,55 +48,12 @@ trait StructuredDataAssertions
     }
 
     /**
-     * A block holds a node, a "@graph" document or a list of them.
-     *
-     * @param list<array<mixed>> $blocks
-     *
-     * @return list<mixed>
+     * Anything with markup that does not start like JSON.
      */
-    private static function nodes(array $blocks): array
+    private static function isHtml(string $subject): bool
     {
-        $nodes = [];
+        $start = ltrim(str_starts_with($subject, "\u{FEFF}") ? substr($subject, 3) : $subject);
 
-        foreach ($blocks as $block) {
-            array_push($nodes, ...array_is_list($block) ? $block : [$block]);
-        }
-
-        return $nodes;
-    }
-
-    /**
-     * @return non-empty-list<array<mixed>>
-     */
-    private static function decodeJsonLd(string $subject): array
-    {
-        $blocks = [$subject];
-
-        if (str_starts_with(ltrim($subject), '<')) {
-            preg_match_all(
-                '~<script\b[^>]*\btype\s*=\s*["\']application/ld\+json["\'][^>]*>(.*?)</script>~is',
-                $subject,
-                $matches,
-            );
-            $blocks = $matches[1];
-        }
-
-        $documents = [];
-
-        foreach ($blocks as $block) {
-            $document = json_decode($block, true);
-
-            if (! is_array($document)) {
-                Assert::fail('Invalid JSON-LD: ' . $block);
-            }
-
-            $documents[] = $document;
-        }
-
-        if ($documents === []) {
-            Assert::fail('No JSON-LD found.');
-        }
-
-        return $documents;
+        return str_contains($start, '<') && ! str_starts_with($start, '{') && ! str_starts_with($start, '[');
     }
 }

@@ -6,8 +6,12 @@ namespace ElePHPant\StructuredData\Validation;
 
 use ElePHPant\StructuredData\Graph;
 use ElePHPant\StructuredData\Node;
+use ElePHPant\StructuredData\Reader;
 use ElePHPant\StructuredData\Support\Normalizer;
 use InvalidArgumentException;
+use JsonException;
+use LengthException;
+use RuntimeException;
 
 /**
  * Checks structured data against the vocabulary and against the rule profiles of Google's formats.
@@ -21,6 +25,9 @@ use InvalidArgumentException;
  */
 final readonly class Validator
 {
+    /** The most JSON values, nested ones included, that are validated from HTML or JSON text. */
+    public const MAX_VALUES = 50_000;
+
     private Profiles $profiles;
 
     public function __construct(?Profiles $profiles = null)
@@ -77,7 +84,118 @@ final readonly class Validator
             ), $forced->name, $forced->source);
         }
 
+        if ($document->isTruncated()) {
+            $issues[] = new Issue(Level::Error, 'too_many_issues', '', 'Not everything was checked: there is too much to check.');
+        }
+
         return new Report(self::unique($issues));
+    }
+
+    /**
+     * Validates all the JSON-LD of a page as one document, reporting the blocks that cannot be read.
+     *
+     * A page without JSON-LD gets the "no_json_ld" notice, which is not an error.
+     *
+     * @param string|null $profile the profile to apply to the top-level nodes of its types
+     *
+     * @throws RuntimeException when ext-dom or ext-libxml is missing
+     */
+    public function validateHtml(string $html, ?string $profile = null): Report
+    {
+        try {
+            $blocks = Reader::scripts($html);
+        } catch (LengthException $exception) {
+            return new Report([new Issue(Level::Error, 'input_too_large', '', $exception->getMessage())]);
+        }
+
+        if ($blocks === []) {
+            $notice = new Issue(Level::Notice, 'no_json_ld', '', 'No JSON-LD found in the HTML.');
+            // An unknown profile is a mistake even when there is nothing to apply it to.
+            $issues = $profile === null ? [] : $this->validate([], $profile)->issues();
+
+            return new Report([$notice, ...$issues]);
+        }
+
+        return $this->validateBlocks($blocks, 'script[%d]', $profile);
+    }
+
+    /**
+     * Validates a JSON-LD text. Text that cannot be read is reported as an issue.
+     *
+     * @param string|null $profile the profile to apply to the top-level nodes of its types
+     */
+    public function validateJson(string $json, ?string $profile = null): Report
+    {
+        return $this->validateBlocks([$json], '', $profile);
+    }
+
+    /**
+     * @param non-empty-list<string> $blocks
+     * @param string $path the path of a block, given its position
+     */
+    private function validateBlocks(array $blocks, string $path, ?string $profile): Report
+    {
+        $issues = [];
+        $documents = [];
+        $values = 0;
+
+        foreach ($blocks as $position => $json) {
+            try {
+                $found = Reader::decode($json);
+            } catch (LengthException $exception) {
+                $issues[] = new Issue(Level::Error, 'input_too_large', sprintf($path, $position), $exception->getMessage());
+
+                continue;
+            } catch (JsonException $exception) {
+                $issues[] = new Issue(Level::Error, 'invalid_json', sprintf($path, $position), sprintf(
+                    'Invalid JSON-LD: %s.',
+                    $exception->getMessage(),
+                ));
+
+                continue;
+            }
+
+            if (! self::hasNodes($found)) {
+                $issues[] = new Issue(Level::Error, 'empty_json_ld', sprintf($path, $position), 'The JSON-LD has no node.');
+
+                continue;
+            }
+
+            $values += count($found, COUNT_RECURSIVE);
+
+            if ($values > self::MAX_VALUES) {
+                return new Report([...$issues, new Issue(Level::Error, 'input_too_large', '', sprintf(
+                    'The JSON-LD has more than %d values.',
+                    self::MAX_VALUES,
+                ))]);
+            }
+
+            array_push($documents, ...$found);
+        }
+
+        if ($documents !== []) {
+            array_push($issues, ...$this->validate($documents, $profile)->issues());
+        }
+
+        return new Report($issues);
+    }
+
+    /**
+     * Whether there is something to validate: anything but empty values and a lone "@context".
+     *
+     * @param list<array<array-key, mixed>> $documents
+     */
+    private static function hasNodes(array $documents): bool
+    {
+        $data = Normalizer::normalize($documents);
+
+        foreach ((new Document(is_array($data) ? $data : []))->nodes as $node) {
+            if (array_diff_key($node, ['@context' => true]) !== []) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

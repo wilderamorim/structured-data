@@ -130,4 +130,12 @@ final class StructuredData
     {
         return Recipes\ProductGroup::from($data);
     }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function softwareApp(array|object|null $data = null): Recipes\SoftwareApp
+    {
+        return Recipes\SoftwareApp::from($data);
+    }
 }

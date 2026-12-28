@@ -1,0 +1,60 @@
+---
+description: Every code a validation report can have, what it means and how to fix it.
+---
+
+# Issue codes
+
+Each issue of a [report](./validation) has a `code` that does not change with the message, so your program can rely on it.
+
+## Missing properties
+
+| Code | Level | Meaning | How to fix it |
+|---|---|---|---|
+| `missing_required` | Error | Google requires this property. | Give the value. If you do not have it, the page is not ready for this format. |
+| `missing_one_of` | Error | At least one of the properties in the path is required. | Give one of them. |
+| `missing_recommended` | Warning | Google recommends this property. | Give it if the page shows it. Otherwise ignore the warning. |
+| `min_items` | Error | The list has fewer items than Google asks for. | Add the ones that are on the page, or leave the markup out. |
+
+A path with bars, such as `review|aggregateRating|offers`, lists the alternatives.
+
+## Wrong values
+
+| Code | Level | Meaning | How to fix it |
+|---|---|---|---|
+| `invalid_date` | Error | The date is not in ISO 8601. | Write `2026-12-28` or `2026-12-28T09:30:00-03:00`, or pass a `DateTimeInterface`. |
+| `invalid_url` | Error | The address is not absolute. | Start it with `https://`. |
+| `invalid_format` | Error or warning | The value is not one of those Google accepts, or not in the expected form. | See the Format column on the page of the recipe. |
+| `invalid_value` | Error | The value has to be a number, or a number above a limit. | Write `399.90`, not `R$ 399,90`. |
+| `not_allowed` | Error | The property cannot be used here. | Remove it, or remove the one it conflicts with. |
+| `unsupported_value` | Error | The value has no form in JSON, such as an arbitrary object or an infinite number. | Pass text, numbers, booleans, dates, nodes or lists of them. |
+
+## Vocabulary
+
+| Code | Level | Meaning | How to fix it |
+|---|---|---|---|
+| `missing_type` | Warning | The node has no `@type`. | Say what it is. |
+| `unknown_type` | Warning | The type is not in schema.org. | Look for a typo. Types are case sensitive: `BlogPosting`. |
+| `unknown_property` | Warning | schema.org does not have this property for this type. | Look for a typo, or check the page of the type on schema.org. |
+| `prefixed_property` | Notice | A property is written as `schema:name` or with its full address. | The validator does not interpret these. Use the plain name. |
+
+## Profiles
+
+| Code | Level | Meaning | How to fix it |
+|---|---|---|---|
+| `unknown_profile` | Error | There is no profile with the name you asked for. | The recipe pages list the names. |
+| `profile_mismatch` | Error | The data has no node of the type the profile is for. | Check that you asked for the right profile. |
+| `notice` | Notice | Something about the format, such as where Google shows it. | Nothing. |
+| `supporting_node` | Notice | Recommendations for a node that others point to were left out. | Nothing. Validate that node alone to see them. |
+
+## Reading pages and files
+
+| Code | Level | Meaning | How to fix it |
+|---|---|---|---|
+| `no_json_ld` | Notice | The HTML has no JSON-LD. | Check that the page prints it. |
+| `invalid_json` | Error | A block is not valid JSON. | Fix the JSON. The path says which block: `script[0]` is the first. |
+| `empty_json_ld` | Error | A block has no node. | Remove it or fill it in. |
+| `converted_encoding` | Notice | The page is not in UTF-8 and was converted. | Nothing, although UTF-8 is better. |
+| `unsupported_encoding` | Error | The charset of the page cannot be converted. | Install `ext-iconv`, or serve the page in UTF-8. |
+| `input_too_large` | Error | The input is over the [limits](./limitations#reading-pages). | Send only the JSON-LD, or a smaller page. |
+| `too_many_issues` | Error | There was too much to check and the validator stopped. | Fix the first issues and run it again. |
+| `warnings_omitted` | Notice | There are more warnings than the ones listed. | Fix the first ones and run it again. |

@@ -61,6 +61,7 @@ Rules that several profiles use live in `shared/`; those files are fragments, no
 | Key | Meaning |
 |---|---|
 | `additive` | `true`: applies on top of the main profile instead of competing with it (speakable, paywalled content). |
+| `stub` | Property names. A node with exactly these, such as a variant listed only by group and URL, gets no automatic profile. |
 | `auto` | `false`: only applies when asked for by name. |
 | `when` | List of conditions that must all hold for the profile to be chosen automatically. |
 
@@ -81,6 +82,7 @@ These keys work at the top of a file, inside `then` and inside `nested`.
 | `patterns` | path => regular expression | error for a value that is not text matching it |
 | `forbidden` | list of paths | error for each one that is there |
 | `greaterThan` | path => number | error for a value that is not a number above it |
+| `numbers` | list of paths | error for a value that is not a number |
 | `conditional` | list of `['if' => condition, 'then' => rules]` | the rules apply when the condition holds |
 | `nested` | path => rules, or a list of rules | applies to each value of the path, only when it is there |
 | `allowText` | `true`, only inside `nested` | plain text is accepted instead of a node |
@@ -125,6 +127,7 @@ path starts at the nested node.
 | `'present' => true` / `false` | the path has a value / has none |
 | `'equals' => 'x'` or `['x', 'y']` | a value is identical to one of these |
 | `'only' => ['x', 'y']` | there are values and all are among these (`@type` only `VideoGame`) |
+| `'lacksItem' => ['with' => [...], 'without' => [...]]` | no item has all the `with` properties and none of the `without` ones |
 | `'type' => 'Course'` or a list | a value is a node of one of these types, or a subtype |
 | `'greaterThan' => 0` | a value is a number, or numeric text, above this one |
 

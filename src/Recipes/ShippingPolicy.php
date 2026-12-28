@@ -10,6 +10,7 @@ use ElePHPant\StructuredData\Contracts\HasShippingPolicy;
 use ElePHPant\StructuredData\Node;
 use ElePHPant\StructuredData\Reference;
 use ElePHPant\StructuredData\Schema;
+use InvalidArgumentException;
 use Stringable;
 
 /**
@@ -111,6 +112,10 @@ final class ShippingPolicy extends Recipe
         DateTimeInterface|Stringable|string|null $validFrom = null,
         DateTimeInterface|Stringable|string|null $validThrough = null,
     ): static {
+        if (self::range($rate, $maxRate) && self::range($orderPercentage, $weightPercentage)) {
+            throw new InvalidArgumentException('condition() takes an amount (rate, maxRate) or a percentage, not both.');
+        }
+
         $settings = Commerce::filled(Schema::shippingRateSettings(), [
             'orderPercentage' => $orderPercentage,
             'weightPercentage' => $weightPercentage,

@@ -52,10 +52,15 @@ final readonly class Validator
         $issues = [];
         $matched = false;
         $referenced = self::referencedIds($document->nodes);
+        $hasSubject = $forced !== null && array_filter(
+            $document->nodes,
+            fn(array $node): bool => self::matchingTypes($forced, $node) !== [] && ! $this->isBystander($forced, $node, $document),
+        ) !== [];
 
         foreach ($document->nodes as $position => $node) {
             $prefix = $document->prefix($position);
-            $applies = $forced !== null && self::matchingTypes($forced, $node) !== [];
+            $applies = $forced !== null && self::matchingTypes($forced, $node) !== []
+                && ! ($hasSubject && $this->isBystander($forced, $node, $document));
             $matched = $matched || $applies;
 
             $id = $node['@id'] ?? null;
@@ -195,7 +200,7 @@ final readonly class Validator
     private function candidates(array $node, Document $document): array
     {
         return array_filter($this->profiles->all(), static function (Profile $profile) use ($node, $document): bool {
-            if (! $profile->auto || self::matchingTypes($profile, $node) === []) {
+            if (! $profile->auto || self::matchingTypes($profile, $node) === [] || $profile->isStub($node)) {
                 return false;
             }
 
@@ -207,6 +212,32 @@ final readonly class Validator
 
             return true;
         });
+    }
+
+    /**
+     * Whether an asked-for profile should leave a node alone when the data has a node it is really about: a stub, or a
+     * node that has a profile of its own for a more specific type (a ProductGroup next to its products).
+     *
+     * @param array<array-key, mixed> $node
+     */
+    private function isBystander(Profile $forced, array $node, Document $document): bool
+    {
+        if ($forced->isStub($node)) {
+            return true;
+        }
+
+        $types = self::matchingTypes($forced, $node);
+
+        foreach ($this->candidates($node, $document) as $candidate) {
+            $own = self::matchingTypes($candidate, $node);
+
+            if (! $candidate->additive && $own !== [] && Types::isMostSpecific($own, [$own, $types])
+                && ! Types::isMostSpecific($types, [$own, $types])) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

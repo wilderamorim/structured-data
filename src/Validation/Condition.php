@@ -12,7 +12,7 @@ use InvalidArgumentException;
 final readonly class Condition
 {
     /**
-     * @param 'present'|'equals'|'only'|'type'|'greaterThan' $operator
+     * @param 'present'|'equals'|'only'|'type'|'greaterThan'|'lacksItem' $operator
      * @param list<mixed> $expected
      */
     private function __construct(
@@ -32,9 +32,9 @@ final readonly class Condition
 
         if (
             ! is_string($path) || $path === '' || count($rest) !== 1
-            || ! in_array($operator, ['present', 'equals', 'only', 'type', 'greaterThan'], true)
+            || ! in_array($operator, ['present', 'equals', 'only', 'type', 'greaterThan', 'lacksItem'], true)
         ) {
-            throw new InvalidArgumentException('a condition needs "path" and one of "present", "equals", "only", "type" or "greaterThan"');
+            throw new InvalidArgumentException('a condition needs "path" and one of "present", "equals", "only", "type", "greaterThan" or "lacksItem"');
         }
 
         $expected = $rest[$operator];
@@ -45,6 +45,17 @@ final readonly class Condition
 
         if ($operator === 'greaterThan' && ! is_int($expected) && ! is_float($expected)) {
             throw new InvalidArgumentException('"greaterThan" takes a number');
+        }
+
+        if ($operator === 'lacksItem') {
+            if (
+                ! is_array($expected) || array_diff(array_keys($expected), ['with', 'without']) !== []
+                || ! is_array($expected['with'] ?? null) || ! is_array($expected['without'] ?? null)
+            ) {
+                throw new InvalidArgumentException('"lacksItem" takes "with" and "without" lists of properties');
+            }
+
+            return new self($path, $operator, [$expected]);
         }
 
         return new self($path, $operator, is_array($expected) ? array_values($expected) : [$expected]);
@@ -69,6 +80,10 @@ final readonly class Condition
             }
         }
 
+        if ($this->operator === 'lacksItem') {
+            return array_filter($values, fn(mixed $value): bool => $this->qualifies($value, $document)) === [];
+        }
+
         if ($this->operator === 'present') {
             return ($values !== []) === $this->expected[0];
         }
@@ -91,6 +106,29 @@ final readonly class Condition
         }
 
         return false;
+    }
+
+    /**
+     * Whether a value has all the "with" properties and none of the "without" ones. What lies behind an unknown
+     * reference cannot be checked, so it qualifies.
+     */
+    private function qualifies(mixed $value, Document $document): bool
+    {
+        if (! is_array($value)) {
+            return false;
+        }
+
+        $node = $document->resolve($value);
+
+        if ($node === null) {
+            return true;
+        }
+
+        /** @var array{with: list<string>, without: list<string>} $rule */
+        $rule = $this->expected[0];
+        $has = static fn(string $property): bool => ($node[$property] ?? null) !== null;
+
+        return array_filter($rule['with'], $has) === $rule['with'] && array_filter($rule['without'], $has) === [];
     }
 
     private function isOfType(mixed $value, Document $document): bool

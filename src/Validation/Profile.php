@@ -11,11 +11,12 @@ use InvalidArgumentException;
  */
 final readonly class Profile
 {
-    private const KEYS = ['additive', 'auto', 'when', 'notice', 'source', 'checked'];
+    private const KEYS = ['additive', 'auto', 'when', 'stub', 'notice', 'source', 'checked'];
 
     /**
      * @param list<Condition> $when
      * @param list<string> $notices
+     * @param list<string> $stub
      */
     private function __construct(
         public string $name,
@@ -26,7 +27,20 @@ final readonly class Profile
         public array $notices,
         public string $source,
         public string $checked,
+        public array $stub = [],
     ) {}
+
+    /**
+     * Whether the node has exactly the "stub" properties: it only points to what is described elsewhere.
+     *
+     * @param array<array-key, mixed> $node
+     */
+    public function isStub(array $node): bool
+    {
+        $properties = array_filter(array_keys($node), static fn(int|string $name): bool => ! str_starts_with((string) $name, '@'));
+
+        return $this->stub !== [] && array_diff($properties, $this->stub) === [] && array_diff($this->stub, $properties) === [];
+    }
 
     /**
      * @param array<array-key, mixed> $definition
@@ -41,6 +55,7 @@ final readonly class Profile
             $checked = $definition['checked'] ?? null;
             $when = $definition['when'] ?? [];
             $notices = (array) ($definition['notice'] ?? []);
+            $stub = $definition['stub'] ?? [];
 
             if ($rules->requiredExceptLast !== []) {
                 throw new InvalidArgumentException('"requiredExceptLast" only works inside "nested"');
@@ -62,6 +77,10 @@ final readonly class Profile
                 throw new InvalidArgumentException('"when" is a list of conditions');
             }
 
+            if (! is_array($stub) || ! array_is_list($stub) || array_filter($stub, is_string(...)) !== $stub) {
+                throw new InvalidArgumentException('"stub" is a list of properties');
+            }
+
             return new self(
                 name: $name,
                 rules: $rules,
@@ -71,6 +90,7 @@ final readonly class Profile
                 notices: array_values(array_filter($notices, is_string(...))),
                 source: $source,
                 checked: $checked,
+                stub: $stub,
             );
         } catch (InvalidArgumentException $exception) {
             throw new InvalidArgumentException(

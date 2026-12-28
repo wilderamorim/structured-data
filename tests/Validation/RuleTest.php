@@ -325,4 +325,42 @@ final class RuleTest extends ValidatorTestCase
             self::summary(self::check($node)->errors()),
         );
     }
+
+    public function testNumbersRejectsOtherValues(): void
+    {
+        $rules = ['widget' => ['types' => ['Offer'], 'numbers' => ['price']]];
+
+        self::assertSame(['invalid_value price'], self::summary(self::check(Schema::offer()->set('price', 'R$ 10'), $rules)->errors()));
+
+        foreach ([0, -1, '39.99', null] as $price) {
+            self::assertTrue(self::check(Schema::offer()->set('price', $price), $rules)->passes());
+        }
+    }
+
+    public function testLacksItemHoldsWhenNoItemQualifies(): void
+    {
+        $condition = ['path' => 'priceSpecification', 'lacksItem' => ['with' => ['price'], 'without' => ['priceType']]];
+        $rules = ['widget' => [
+            'types' => ['Offer'],
+            'conditional' => [['if' => $condition, 'then' => ['required' => ['price']]]],
+        ]];
+
+        foreach ([null, [['price' => 1, 'priceType' => 'x']], [['name' => 'x']]] as $specification) {
+            self::assertFalse(self::check(['@type' => 'Offer', 'priceSpecification' => $specification], $rules)->passes());
+        }
+
+        foreach ([['price' => 0], [['price' => 1, 'priceType' => 'x'], ['price' => 2]], ['@id' => '#elsewhere']] as $specification) {
+            self::assertTrue(self::check(['@type' => 'Offer', 'priceSpecification' => $specification], $rules)->passes());
+        }
+    }
+
+    public function testAStubGetsNoAutomaticProfile(): void
+    {
+        $rules = ['widget' => ['types' => ['Product'], 'required' => ['name'], 'stub' => ['isVariantOf', 'url']]];
+        $stub = ['@type' => 'Product', 'isVariantOf' => ['@id' => '#g'], 'url' => 'https://example.com/a'];
+
+        self::assertTrue(self::check($stub, $rules)->passes());
+        self::assertFalse(self::check($stub + ['sku' => '1'], $rules)->passes());
+        self::assertFalse(self::check(['@type' => 'Product', 'url' => 'https://example.com/a'], $rules)->passes());
+    }
 }

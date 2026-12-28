@@ -9,6 +9,8 @@ return [
     'types' => ['Product'],
     'source' => 'https://developers.google.com/search/docs/appearance/structured-data/merchant-listing',
     'checked' => '2026-12-28',
+    // A variant of another page, listed as its group and URL only (product-variants page).
+    'stub' => ['isVariantOf', 'url'],
     'required' => ['name', 'image', 'offers'],
     'recommended' => [
         'aggregateRating', 'audience', 'brand.name', 'category', 'color', 'description', 'hasAdultConsideration',

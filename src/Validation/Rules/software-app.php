@@ -22,7 +22,7 @@ return [
     ]],
     'nested' => [
         // The currency is only recommended, and only for a paid app.
-        'offers' => ['conditional' => [[
+        'offers' => ['numbers' => ['price'], 'conditional' => [[
             'if' => ['path' => 'price', 'greaterThan' => 0],
             'then' => ['recommended' => ['priceCurrency']],
         ]]],

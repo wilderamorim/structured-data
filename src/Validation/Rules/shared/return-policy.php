@@ -9,8 +9,11 @@ $window = require __DIR__ . '/return-window.php';
 /** @var list<array{if: array<string, mixed>, then: array<string, mixed>}> $fees */
 $fees = require __DIR__ . '/return-fees.php';
 
+/** @var array<string, string> $values */
+$values = require __DIR__ . '/return-values.php';
+
 return [
-    'patterns' => ['applicableCountry' => '~^[A-Z]{2}$~D', 'returnPolicyCountry' => '~^[A-Z]{2}$~D'],
+    'patterns' => ['applicableCountry' => '~^[A-Z]{2}$~D', 'returnPolicyCountry' => '~^[A-Z]{2}$~D'] + $values,
     'urls' => ['merchantReturnLink'],
     'conditional' => [
         // Either a country and a category, or a link to the policy.

@@ -9,6 +9,7 @@ use ElePHPant\StructuredData\Recipes\Commerce;
 use ElePHPant\StructuredData\Recipes\Product;
 use ElePHPant\StructuredData\Reference;
 use ElePHPant\StructuredData\StructuredData;
+use ElePHPant\StructuredData\Validation\Validator;
 use InvalidArgumentException;
 
 final class ProductTest extends RecipeTestCase
@@ -170,7 +171,7 @@ final class ProductTest extends RecipeTestCase
             self::errors(StructuredData::product()->sku('1')->offer('', null)->validate()),
         );
         self::assertSame(
-            ['missing_one_of offers.price|offers.priceSpecification.price'],
+            ['missing_required offers.price'],
             self::errors(StructuredData::product()->name('A')->offer('', 'BRL')->validate()),
         );
         self::assertSame(
@@ -327,5 +328,84 @@ final class ProductTest extends RecipeTestCase
         $product = StructuredData::product()->name('Small coat')->offer(1, 'BRL')->isVariantOf($group);
 
         self::assertStringContainsString('"isVariantOf":{"@id":"#coat_parent"}', $product->toJson());
+    }
+
+    public function testAListOrMemberPriceIsNotTheActivePrice(): void
+    {
+        $listOnly = StructuredData::product()->name('A')->image('https://example.com/a.jpg')->offer(listPrice: 15, currency: 'BRL');
+        $memberOnly = StructuredData::product()->name('A')->image('https://example.com/a.jpg')
+            ->offer(priceSpecification: Commerce::priceSpecification(8, 'BRL', memberTier: '#gold'));
+
+        foreach ([$listOnly, $memberOnly] as $product) {
+            self::assertSame(['missing_required offers.price'], self::errors($product->merchantListing(false)->validate()));
+            self::assertSame(['missing_required offers.price'], self::errors($product->merchantListing()->validate()));
+        }
+
+        $active = StructuredData::product()->name('A')->image('https://example.com/a.jpg')->merchantListing()->offer(
+            listPrice: 15,
+            currency: 'BRL',
+            priceSpecification: Commerce::priceSpecification(10, 'BRL'),
+        );
+
+        self::assertSame([], self::errors($active->validate()));
+    }
+
+    public function testAPriceHasToBeANumber(): void
+    {
+        $product = StructuredData::product()->name('A')->offer('R$ 10', 'BRL');
+
+        self::assertSame(['invalid_value offers.price'], self::errors($product->validate()));
+        self::assertSame(
+            ['invalid_value offers.lowPrice'],
+            self::errors(StructuredData::product()->name('A')->aggregateOffer('a lot', currency: 'BRL')->validate()),
+        );
+    }
+
+    public function testRejectsAnUnsupportedPriceType(): void
+    {
+        $product = StructuredData::product()->name('A')->image('https://example.com/a.jpg')->merchantListing()
+            ->offer(10, 'BRL', priceSpecification: Commerce::priceSpecification(15, 'BRL', 'StrikeThroughPrice'));
+
+        self::assertContains('invalid_format offers.priceSpecification.priceType', self::errors($product->validate()));
+    }
+
+    public function testRejectsMoreArgumentsWithAnOfferNode(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        StructuredData::product()->offer(new Reference('#offer'), 'BRL');
+    }
+
+    /** The first page of the multi-page example with the variants separate from the group. */
+    public function testAcceptsGoogleVariantStubsOfOtherPages(): void
+    {
+        $document = json_decode(<<<'JSON'
+            [
+              {"@context": "https://schema.org/", "@type": "ProductGroup", "@id": "#coat_parent", "name": "Wool winter coat",
+               "productGroupID": "44E01", "variesBy": ["https://schema.org/size", "https://schema.org/color"]},
+              {"@context": "https://schema.org", "@type": "Product", "isVariantOf": {"@id": "#coat_parent"},
+               "sku": "44E01-K11000", "name": "Small light blue coat", "image": "https://www.example.com/coat_lightblue.jpg",
+               "offers": {"@type": "Offer", "url": "https://www.example.com/coat/lightblue?size=small",
+                "priceCurrency": "USD", "price": 39.99}},
+              {"@context": "https://schema.org", "@type": "Product", "isVariantOf": {"@id": "#coat_parent"},
+               "url": "https://www.example.com/coat/green?size=small"}
+            ]
+            JSON, true, flags: JSON_THROW_ON_ERROR);
+        $validator = new Validator();
+
+        foreach ([null, 'product-snippet', 'merchant-listing'] as $profile) {
+            self::assertSame([], self::errors($validator->validate($document, $profile)), (string) $profile);
+        }
+    }
+
+    public function testAStubAloneIsStillCheckedWhenItsProfileIsAskedFor(): void
+    {
+        $stub = StructuredData::product()->url('https://example.com/coat')->isVariantOf('#coat');
+
+        self::assertContains('missing_required name', self::errors($stub->validate()));
+
+        $product = StructuredData::product()->url('https://example.com/coat')->sku('1')->isVariantOf('#coat');
+
+        self::assertContains('missing_required name', self::errors($product->graph()->validate()));
     }
 }

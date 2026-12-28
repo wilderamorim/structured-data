@@ -6,10 +6,12 @@ declare(strict_types=1);
 /** @var array<string, string> $values */
 $values = require __DIR__ . '/offer-values.php';
 
+/** @var array<string, mixed> $activePrice */
+$activePrice = require __DIR__ . '/active-price.php';
+
 return [
     [
         'types' => ['Offer'],
-        'oneOf' => [['price', 'priceSpecification.price']],
         'recommended' => [
             'availability', 'hasMerchantReturnPolicy', 'itemCondition', 'priceValidUntil', 'shippingDetails', 'url',
             'validFrom', 'validThrough',
@@ -23,11 +25,16 @@ return [
         // "Merchant listing experiences require a price greater than zero."
         'greaterThan' => ['price' => 0],
         'conditional' => [
+            $activePrice,
             ['if' => ['path' => 'price', 'present' => true], 'then' => ['required' => ['priceCurrency']]],
         ],
         'nested' => [
             'priceSpecification' => [
-                'patterns' => ['priceCurrency' => '~^[A-Z]{3}$~D'],
+                'patterns' => [
+                    'priceCurrency' => '~^[A-Z]{3}$~D',
+                    // "ListPrice" is still accepted for a transition period.
+                    'priceType' => '~^(https?://schema\.org/)?(StrikethroughPrice|ListPrice)$~D',
+                ],
                 'greaterThan' => ['price' => 0],
                 'dates' => ['validFrom', 'validThrough'],
                 'conditional' => [

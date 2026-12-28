@@ -6,6 +6,7 @@ namespace ElePHPant\StructuredData\Tests\Recipes;
 
 use ElePHPant\StructuredData\Schema;
 use ElePHPant\StructuredData\StructuredData;
+use InvalidArgumentException;
 
 final class PolicyTest extends RecipeTestCase
 {
@@ -193,5 +194,49 @@ final class PolicyTest extends RecipeTestCase
             ],
             self::errors($organization->validate()),
         );
+    }
+
+    public function testRejectsValuesOutsideTheReturnPolicyLists(): void
+    {
+        $policy = StructuredData::merchantReturnPolicy()
+            ->applicableCountry('BR')
+            ->returnPolicyCategory('MerchantReturnFiniteWindow')
+            ->itemCondition('New')
+            ->returnMethod('ByMail')
+            ->returnFees('Free')
+            ->refundType('Refund')
+            ->returnLabelSource('InBox')
+            ->customerRemorse('Free', labelSource: 'InBox')
+            ->itemDefect('Free', labelSource: 'InBox')
+            ->seasonalOverride('Finite');
+
+        self::assertSame(
+            array_map(static fn(string $path): string => 'invalid_format ' . $path, [
+                'returnPolicyCategory', 'itemCondition', 'returnMethod', 'returnFees', 'refundType', 'returnLabelSource',
+                'customerRemorseReturnFees', 'customerRemorseReturnLabelSource', 'itemDefectReturnFees',
+                'itemDefectReturnLabelSource', 'returnPolicySeasonalOverride.returnPolicyCategory',
+            ]),
+            self::errors($policy->validate()),
+        );
+
+        $product = StructuredData::product()->name('A')->image('https://example.com/a.jpg')->merchantListing()->offer(
+            10,
+            'BRL',
+            returns: ['applicableCountry' => 'BR', 'returnPolicyCategory' => 'Nope', 'returnFees' => 'Free', 'returnMethod' => 'ByMail'],
+        );
+
+        self::assertSame(
+            array_map(static fn(string $path): string => 'invalid_format offers.hasMerchantReturnPolicy.' . $path, [
+                'returnPolicyCategory', 'returnMethod', 'returnFees',
+            ]),
+            self::errors($product->validate()),
+        );
+    }
+
+    public function testAShippingRateIsAnAmountOrAPercentage(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        StructuredData::shippingPolicy()->condition(currency: 'BRL', rate: 5, orderPercentage: 0.1);
     }
 }

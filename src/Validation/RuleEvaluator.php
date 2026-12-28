@@ -244,6 +244,18 @@ final class RuleEvaluator
             }
         }
 
+        foreach ($rules->numbers as $path) {
+            foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
+                if (! is_numeric($value)) {
+                    $this->add(Level::Error, 'invalid_value', $found, sprintf(
+                        '"%s" has to be a number: "%s".',
+                        $found,
+                        is_scalar($value) ? (string) $value : get_debug_type($value),
+                    ));
+                }
+            }
+        }
+
         foreach ($rules->dates as $path) {
             foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
                 if (! Format::isDate($value)) {

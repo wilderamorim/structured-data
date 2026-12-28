@@ -36,7 +36,7 @@ final class ProductGroup extends Recipe
     private bool $merchantListing = false;
 
     /**
-     * Checks every variant as a merchant listing too.
+     * Makes this recipe's own validate() check every variant as a merchant listing too. graph()->validate() does not.
      */
     public function merchantListing(bool $merchantListing = true): static
     {

@@ -13,7 +13,7 @@ final readonly class RuleSet
 {
     public const KEYS = [
         'required', 'requiredExceptLast', 'recommended', 'oneOf', 'recommendedOneOf', 'minItems', 'conditional', 'nested', 'dates', 'urls',
-        'patterns', 'forbidden', 'greaterThan',
+        'patterns', 'forbidden', 'greaterThan', 'numbers',
         'allowText',
     ];
 
@@ -32,6 +32,7 @@ final readonly class RuleSet
      * @param array<string, string> $patterns
      * @param list<string> $forbidden
      * @param array<string, int|float> $greaterThan
+     * @param list<string> $numbers
      */
     private function __construct(
         public array $types,
@@ -49,6 +50,7 @@ final readonly class RuleSet
         public array $patterns,
         public array $forbidden,
         public array $greaterThan,
+        public array $numbers,
     ) {}
 
     /**
@@ -136,6 +138,7 @@ final readonly class RuleSet
             patterns: $patterns,
             forbidden: self::strings($definition['forbidden'] ?? [], 'forbidden'),
             greaterThan: $greaterThan,
+            numbers: self::strings($definition['numbers'] ?? [], 'numbers'),
         );
     }
 

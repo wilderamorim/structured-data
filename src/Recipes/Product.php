@@ -42,6 +42,10 @@ final class Product extends Recipe
 
     private bool $merchantListing = false;
 
+    /**
+     * Makes this recipe's own validate() apply the merchant listing rules. It does not travel with the data:
+     * graph()->validate(), or a graph this product is added to, still judges it as a product snippet.
+     */
     public function merchantListing(bool $merchantListing = true): static
     {
         $this->merchantListing = $merchantListing;

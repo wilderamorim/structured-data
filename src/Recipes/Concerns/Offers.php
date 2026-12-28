@@ -50,6 +50,15 @@ trait Offers
         DateTimeInterface|Stringable|string|null $validThrough = null,
     ): static {
         if ($price instanceof Node || $price instanceof Reference) {
+            $others = [
+                $currency, $availability, $url, $priceValidUntil, $condition, $listPrice, $priceSpecification, $shipping,
+                $returns, $validFrom, $validThrough,
+            ];
+
+            if (array_filter($others, static fn(mixed $value): bool => $value !== null) !== []) {
+                throw new InvalidArgumentException('offer() takes a node or a reference alone.');
+            }
+
             return $this->append('offers', $price);
         }
 

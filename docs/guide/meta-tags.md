@@ -340,7 +340,7 @@ echo json_encode(StructuredData::meta()->title('Contact')->toArray(), JSON_PRETT
     {
         "tag": "title",
         "key": "title",
-        "attributes": {},
+        "attributes": [],
         "content": "Contact"
     },
     {

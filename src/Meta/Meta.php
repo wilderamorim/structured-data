@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace ElePHPant\StructuredData\Meta;
 
-use ArrayObject;
 use DateTimeInterface;
 use ElePHPant\StructuredData\Recipes\Recipe;
 use ElePHPant\StructuredData\Validation\Report;
@@ -25,7 +24,6 @@ use Stringable;
  * @phpstan-import-type Media from Derived
  *
  * @phpstan-type Tag array{tag: 'title'|'meta'|'link', key: string, attributes: array<string, string|true>, content?: string}
- * @phpstan-type PublicTag array{tag: 'title'|'meta'|'link', key: string, attributes: array<string, string|true>|ArrayObject<string, string|true>, content?: string}
  */
 final class Meta implements Stringable
 {
@@ -601,26 +599,11 @@ final class Meta implements Stringable
 
     /**
      * The tags in the order they are rendered, not escaped, for a front end that writes its own head. Each key is
-     * unique; "content" is the text of the title element, whose empty attributes are an object, as JSON needs.
+     * unique; "content" is the text of the title element, the one tag without attributes. Arrays and scalars only.
      *
-     * @return list<PublicTag>
-     */
-    public function toArray(): array
-    {
-        return array_map(static function (array $tag): array {
-            if ($tag['attributes'] === []) {
-                // Still read as an array, and written as {} rather than [].
-                $tag['attributes'] = new ArrayObject();
-            }
-
-            return $tag;
-        }, $this->tags());
-    }
-
-    /**
      * @return list<Tag>
      */
-    private function tags(): array
+    public function toArray(): array
     {
         $tags = $this->extended($this->replaced($this->built()));
         $seen = [];
@@ -643,7 +626,7 @@ final class Meta implements Stringable
     {
         $lines = [];
 
-        foreach ($this->tags() as $tag) {
+        foreach ($this->toArray() as $tag) {
             $attributes = '';
 
             foreach ($tag['attributes'] as $name => $value) {
@@ -670,7 +653,7 @@ final class Meta implements Stringable
      */
     public function validate(): Report
     {
-        return Inspector::inspect($this->tags());
+        return Inspector::inspect($this->toArray());
     }
 
     /**

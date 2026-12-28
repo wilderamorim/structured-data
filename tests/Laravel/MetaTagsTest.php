@@ -370,7 +370,7 @@ final class MetaTagsTest extends TestCase
 
         self::assertContains('og:site_name', array_column($tags, 'key'));
         self::assertSame(array_unique(array_column($tags, 'key')), array_column($tags, 'key'));
-        self::assertStringContainsString('"attributes":{}', (string) json_encode($tags));
+        self::assertStringContainsString('"attributes":[]', (string) json_encode($tags));
     }
 
     public function testTheDirectiveEscapes(): void

@@ -174,12 +174,15 @@ final class PrecedenceTest extends MetaTestCase
         self::assertSame(['A chair'], self::values($meta, 'twitter:image:alt'));
     }
 
-    public function testEmptyAttributesAreAnObjectInJson(): void
+    public function testTheArrayHoldsNoObjects(): void
     {
         $tags = StructuredData::meta()->title('T')->toArray();
 
+        self::assertSame([], $tags[0]['attributes']);
+        // A cache that unserializes no classes, as Laravel does with "serializable_classes" false, gives it back whole.
+        self::assertSame($tags, unserialize(serialize($tags), ['allowed_classes' => false]));
         self::assertStringStartsWith(
-            '[{"tag":"title","key":"title","attributes":{},"content":"T"}',
+            '[{"tag":"title","key":"title","attributes":[],"content":"T"}',
             json_encode($tags, JSON_THROW_ON_ERROR),
         );
     }

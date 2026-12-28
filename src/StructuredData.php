@@ -170,4 +170,20 @@ final class StructuredData
     {
         return Recipes\Event::from($data);
     }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function jobPosting(array|object|null $data = null): Recipes\JobPosting
+    {
+        return Recipes\JobPosting::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function employerRating(array|object|null $data = null): Recipes\EmployerRating
+    {
+        return Recipes\EmployerRating::from($data);
+    }
 }

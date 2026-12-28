@@ -17,13 +17,15 @@ use Stringable;
  * Every builder leaves out null and '', keeps 0 and false, never fills in a value such as a currency, and returns
  * null when nothing is given.
  *
- * @internal apart from priceSpecification(), which the documentation tells you to call
+ * priceSpecification() is for you to call; the other builders are internal.
  */
 final class Commerce
 {
     /**
      * The schema.org URL of an enumeration member: "InStock" gives "https://schema.org/InStock". A value with a "/"
      * is kept.
+     *
+     * @internal
      */
     public static function term(string|BackedEnum|null $value): ?string
     {
@@ -40,6 +42,8 @@ final class Commerce
      * @param list<string|BackedEnum|null>|string|BackedEnum|null $values
      *
      * @return list<string>|string|null
+     *
+     * @internal
      */
     public static function terms(array|string|BackedEnum|null $values): array|string|null
     {
@@ -52,6 +56,9 @@ final class Commerce
         return count($terms) > 1 ? $terms : $terms[0] ?? null;
     }
 
+    /**
+     * @internal
+     */
     public static function rating(
         int|float|string|null $value = null,
         int|float|string|null $best = null,
@@ -60,6 +67,9 @@ final class Commerce
         return self::filled(Schema::rating(), ['ratingValue' => $value, 'bestRating' => $best, 'worstRating' => $worst]);
     }
 
+    /**
+     * @internal
+     */
     public static function aggregateRating(
         int|float|string|null $value = null,
         int|float|string|null $ratingCount = null,
@@ -80,6 +90,8 @@ final class Commerce
      * The pros or cons of an editorial review, in order.
      *
      * @param array<array-key, string|Stringable|null>|null $statements
+     *
+     * @internal
      */
     public static function notes(?array $statements): ?Schema\ItemList
     {
@@ -96,6 +108,9 @@ final class Commerce
         return $items === [] ? null : Schema::itemList()->set('itemListElement', $items);
     }
 
+    /**
+     * @internal
+     */
     public static function monetaryAmount(
         int|float|string|null $value = null,
         ?string $currency = null,
@@ -110,6 +125,9 @@ final class Commerce
         ]);
     }
 
+    /**
+     * @internal
+     */
     public static function quantity(
         int|float|string|null $min = null,
         int|float|string|null $max = null,
@@ -167,6 +185,8 @@ final class Commerce
      * @param string|null $currency of the rate, the same as the offer's
      * @param string|null $country ISO 3166-1 alpha-2 code of the destination
      * @param string|Reference|null $service id of the shipping policy of the business, instead of the details
+     *
+     * @internal
      */
     public static function shippingDetails(
         int|float|string|null $rate = null,
@@ -208,6 +228,8 @@ final class Commerce
      * @param array<string, mixed> $properties
      *
      * @return N|null
+     *
+     * @internal
      */
     public static function filled(Node $node, array $properties): ?Node
     {

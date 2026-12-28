@@ -1,46 +1,50 @@
 Gerado das regras do perfil `software-app`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/software-app), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `aggregateRating` ou `review`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | **Obrigatória** |  |
-| `offers.price` | Preço | **Obrigatória** |  |
-| `applicationCategory` | Categoria do aplicativo | Recomendada | Um destes: `GameApplication`, `SocialNetworkingApplication`, `TravelApplication`, `ShoppingApplication`, `SportsApplication`, `LifestyleApplication`, `BusinessApplication`, `DesignApplication`, `DeveloperApplication`, `DriverApplication`, `EducationalApplication`, `HealthApplication`, `FinanceApplication`, `SecurityApplication`, `BrowserApplication`, `CommunicationApplication`, `DesktopEnhancementApplication`, `EntertainmentApplication`, `MultimediaApplication`, `HomeApplication`, `UtilitiesApplication`, `ReferenceApplication` |
-| `operatingSystem` | Sistemas em que o aplicativo roda | Recomendada |  |
-| `aggregateRating` | Média das avaliações da página | **Obrigatória**: esta ou `review` |  |
-| `review` | Avaliações exibidas na página | **Obrigatória**: esta ou `aggregateRating` |  |
-| `@type` | O tipo do schema.org | Opcional | Precisa de um segundo tipo, como `MobileApplication` quando `@type` é só `VideoGame` |
+| `name` | **Obrigatória** | Nome | Texto |
+| `offers.price` | **Obrigatória** | Preço | Número ou texto |
+| `applicationCategory` | Recomendada | Categoria do aplicativo | Um destes: `GameApplication`, `SocialNetworkingApplication`, `TravelApplication`, `ShoppingApplication`, `SportsApplication`, `LifestyleApplication`, `BusinessApplication`, `DesignApplication`, `DeveloperApplication`, `DriverApplication`, `EducationalApplication`, `HealthApplication`, `FinanceApplication`, `SecurityApplication`, `BrowserApplication`, `CommunicationApplication`, `DesktopEnhancementApplication`, `EntertainmentApplication`, `MultimediaApplication`, `HomeApplication`, `UtilitiesApplication`, `ReferenceApplication` |
+| `operatingSystem` | Recomendada | Sistemas em que o aplicativo roda | `OperatingSystem` ou texto |
+| `aggregateRating` | **Pelo menos uma**, veja acima | Média das avaliações da página | `AggregateRating` |
+| `review` | **Pelo menos uma**, veja acima | Avaliações exibidas na página | `Review` |
+| `@type` | Opcional | O tipo do schema.org | Precisa de um segundo tipo, como `MobileApplication` quando `@type` é só `VideoGame` |
 
 ::: details Dentro de `offers`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `price` | Preço | Opcional | Número |
-| `priceCurrency` | Moeda do preço | Recomendada quando `price` é maior que `0` |  |
+| `price` | Opcional | Preço | Número |
+| `priceCurrency` | Recomendada quando `price` é maior que `0` | Moeda do preço | Texto |
 
 :::
 
 ::: details Dentro de `aggregateRating`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `ratingCount` ou `reviewCount`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `ratingValue` | A nota | **Obrigatória** |  |
-| `bestRating` | Nota máxima da escala, 5 quando não informada | Recomendada |  |
-| `worstRating` | Nota mínima da escala, 1 quando não informada | Recomendada |  |
-| `ratingCount` | Quantas notas existem | **Obrigatória**: esta ou `reviewCount` |  |
-| `reviewCount` | Quantas avaliações escritas existem | **Obrigatória**: esta ou `ratingCount` |  |
+| `ratingValue` | **Obrigatória** | A nota | Número ou texto |
+| `bestRating` | Recomendada | Nota máxima da escala, 5 quando não informada | Número ou texto |
+| `worstRating` | Recomendada | Nota mínima da escala, 1 quando não informada | Número ou texto |
+| `ratingCount` | **Pelo menos uma**, veja acima | Quantas notas existem | Número inteiro |
+| `reviewCount` | **Pelo menos uma**, veja acima | Quantas avaliações escritas existem | Número inteiro |
 
 :::
 
 ::: details Dentro de `review`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `author` | Quem escreveu | **Obrigatória** |  |
-| `reviewRating` | A nota dada | **Obrigatória** |  |
-| `datePublished` | Quando foi publicado | Recomendada | Data ISO 8601 completa |
-| `author.name` | Nome | **Obrigatória** | Menos de 100 caracteres |
-| `reviewRating.ratingValue` | A nota | **Obrigatória** |  |
-| `reviewRating.bestRating` | Nota máxima da escala, 5 quando não informada | Recomendada |  |
-| `reviewRating.worstRating` | Nota mínima da escala, 1 quando não informada | Recomendada |  |
+| `author` | **Obrigatória** | Quem escreveu | `Organization` ou `Person` |
+| `reviewRating` | **Obrigatória** | A nota dada | `Rating` |
+| `datePublished` | Recomendada | Quando foi publicado | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `author.name` | **Obrigatória** | Nome | Menos de 100 caracteres |
+| `reviewRating.ratingValue` | **Obrigatória** | A nota | Número ou texto |
+| `reviewRating.bestRating` | Recomendada | Nota máxima da escala, 5 quando não informada | Número ou texto |
+| `reviewRating.worstRating` | Recomendada | Nota mínima da escala, 1 quando não informada | Número ou texto |
 
 :::

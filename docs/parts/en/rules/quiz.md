@@ -1,27 +1,27 @@
 Generated from the rules of the `quiz` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/education-qa), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `hasPart` | The cards | **Required** |  |
-| `about.name` | Name | Recommended |  |
-| `educationalAlignment` | Subject and school level | Recommended |  |
+| `hasPart` | **Required** | The cards | `CreativeWork` |
+| `about.name` | Recommended | Name | Text |
+| `educationalAlignment` | Recommended | Subject and school level | `AlignmentObject` |
 
 ::: details Inside `hasPart`, when it is `Question`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `acceptedAnswer` | The right or accepted answer | **Required** |  |
-| `eduQuestionType` | Kind of question | **Required** | Only `Flashcard` |
-| `text` | The text | **Required** |  |
-| `acceptedAnswer.text` | The text | **Required** |  |
+| `acceptedAnswer` | **Required** | The right or accepted answer | `Answer` or `ItemList` |
+| `eduQuestionType` | **Required** | Kind of question | Only `Flashcard` |
+| `text` | **Required** | The text | Text |
+| `acceptedAnswer.text` | **Required** | The text | Text |
 
 :::
 
 ::: details Inside `educationalAlignment`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `alignmentType` | How the cards relate to the subject or level | Recommended |  |
-| `targetName` | Name of the subject or level | Recommended |  |
+| `alignmentType` | Recommended | How the cards relate to the subject or level | Text |
+| `targetName` | Recommended | Name of the subject or level | Text |
 
 :::

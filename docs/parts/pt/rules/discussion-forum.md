@@ -1,50 +1,55 @@
 Gerado das regras do perfil `discussion-forum`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/discussion-forum), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `text`, `image`, `video` ou `url`.
+- Pelo menos uma destas é recomendada: `text`, `image` ou `video`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `author` | Quem escreveu | **Obrigatória** |  |
-| `datePublished` | Quando foi publicado | **Obrigatória** | Data ISO 8601 completa |
-| `url` | Endereço da página | Recomendada<br>**Obrigatória**: esta ou `text`, `image`, `video` | URL absoluta |
-| `text` | O texto | **Obrigatória**: esta ou `image`, `video`, `url`<br>Recomendada: esta ou `image`, `video` |  |
-| `image` | Endereço da imagem, ou um nó de imagem | **Obrigatória**: esta ou `text`, `video`, `url`<br>Recomendada: esta ou `text`, `video` | URL absoluta |
-| `video` | Vídeo | **Obrigatória**: esta ou `text`, `image`, `url`<br>Recomendada: esta ou `text`, `image` |  |
-| `dateModified` | Última alteração | Opcional | Data ISO 8601 completa |
-| `commentCount` | Quantos comentários existem | Opcional | Número |
-| `digitalSourceType` | Diz que foi escrito por máquina | Opcional | Um destes: `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
-| `creativeWorkStatus` | Diz que o texto foi apagado | Opcional | Só `Deleted` |
+| `author` | **Obrigatória** | Quem escreveu | `Organization` ou `Person` |
+| `datePublished` | **Obrigatória** | Quando foi publicado | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `url` | Recomendada<br>**Pelo menos uma**, veja acima | Endereço da página | URL absoluta |
+| `text` | **Pelo menos uma**, veja acima<br>Pelo menos uma recomendada, veja acima | O texto | Texto |
+| `image` | **Pelo menos uma**, veja acima<br>Pelo menos uma recomendada, veja acima | Endereço da imagem, ou um nó de imagem | URL absoluta |
+| `video` | **Pelo menos uma**, veja acima<br>Pelo menos uma recomendada, veja acima | Vídeo | `Clip` ou `VideoObject` |
+| `dateModified` | Opcional | Última alteração | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `commentCount` | Opcional | Quantos comentários existem | Número |
+| `digitalSourceType` | Opcional | Diz que foi escrito por máquina | Um destes: `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
+| `creativeWorkStatus` | Opcional | Diz que o texto foi apagado | Só `Deleted` |
 
 ::: details Dentro de `author`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | **Obrigatória** |  |
-| `url` | Endereço da página | Recomendada | URL absoluta |
+| `name` | **Obrigatória** | Nome | Texto |
+| `url` | Recomendada | Endereço da página | URL absoluta |
 
 :::
 
 ::: details Dentro de `interactionStatistic`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `interactionType` | O que é contado: curtidas, visualizações, seguidores | **Obrigatória** |  |
-| `userInteractionCount` | O número | **Obrigatória** | Número |
+| `interactionType` | **Obrigatória** | O que é contado: curtidas, visualizações, seguidores | `Action` |
+| `userInteractionCount` | **Obrigatória** | O número | Número |
 
 :::
 
 ::: details Dentro de `comment`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `text`, `image` ou `video` quando `creativeWorkStatus` não é informada.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `author` | Quem escreveu | **Obrigatória** |  |
-| `datePublished` | Quando foi publicado | **Obrigatória** | Data ISO 8601 completa |
-| `dateModified` | Última alteração | Opcional | Data ISO 8601 completa |
-| `url` | Endereço da página | Opcional | URL absoluta |
-| `commentCount` | Quantos comentários existem | Opcional | Número |
-| `digitalSourceType` | Diz que foi escrito por máquina | Opcional | Um destes: `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
-| `creativeWorkStatus` | Diz que o texto foi apagado | Opcional | Só `Deleted` |
-| `text` | O texto | **Obrigatória**: esta ou `image`, `video` quando `creativeWorkStatus` não é informada |  |
-| `image` | Endereço da imagem, ou um nó de imagem | **Obrigatória**: esta ou `text`, `video` quando `creativeWorkStatus` não é informada | URL absoluta |
-| `video` | Vídeo | **Obrigatória**: esta ou `text`, `image` quando `creativeWorkStatus` não é informada |  |
+| `author` | **Obrigatória** | Quem escreveu | `Organization` ou `Person` |
+| `datePublished` | **Obrigatória** | Quando foi publicado | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `dateModified` | Opcional | Última alteração | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `url` | Opcional | Endereço da página | URL absoluta |
+| `commentCount` | Opcional | Quantos comentários existem | Número |
+| `digitalSourceType` | Opcional | Diz que foi escrito por máquina | Um destes: `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
+| `creativeWorkStatus` | Opcional | Diz que o texto foi apagado | Só `Deleted` |
+| `text` | **Pelo menos uma**, veja acima | O texto | Texto |
+| `image` | **Pelo menos uma**, veja acima | Endereço da imagem, ou um nó de imagem | URL absoluta |
+| `video` | **Pelo menos uma**, veja acima | Vídeo | `Clip` ou `VideoObject` |
 
 :::
 

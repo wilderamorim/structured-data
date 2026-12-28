@@ -1,19 +1,19 @@
 Generated from the rules of the `math-solver` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/math-solvers), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `learningResourceType` | Fixed value for math solvers | **Required** | Only `Math solver` |
-| `potentialAction` | What can be done from here | **Required** |  |
-| `url` | Address of the page | **Required** | Absolute URL |
-| `usageInfo` | Page with the privacy policy | **Required** | Absolute URL |
-| `inLanguage` | Language | Recommended |  |
+| `learningResourceType` | **Required** | Fixed value for math solvers | Only `Math solver` |
+| `potentialAction` | **Required** | What can be done from here | `Action` |
+| `url` | **Required** | Address of the page | Absolute URL |
+| `usageInfo` | **Required** | Page with the privacy policy | Absolute URL |
+| `inLanguage` | Recommended | Language | `Language` or text |
 
 ::: details Inside `potentialAction`, when it is `SolveMathAction`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `target` | The address of the action | **Required** | URL with `{math_expression_string}` in it when `target` is not a `EntryPoint` |
-| `mathExpression-input` | Describes the expression Google sends | **Required** |  |
-| `eduQuestionType` | Kind of question | Recommended |  |
+| `target` | **Required** | The address of the action | URL with `{math_expression_string}` in it when `target` is not a `EntryPoint` |
+| `mathExpression-input` | **Required** | Describes the expression Google sends | Text |
+| `eduQuestionType` | Recommended | Kind of question | Text |
 
 :::

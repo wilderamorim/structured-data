@@ -1,17 +1,17 @@
 Generated from the rules of the `course` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/course), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `description` | Text about the item | **Required** |  |
-| `name` | Name | **Required** |  |
-| `provider` | Who offers the course | Recommended |  |
+| `description` | **Required** | Text about the item | Text or `TextObject` |
+| `name` | **Required** | Name | Text |
+| `provider` | Recommended | Who offers the course | `Organization` or `Person` |
 
 ::: details Inside `provider`
 
 Plain text is accepted too. When it is a node:
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `name` | Name | Recommended |  |
+| `name` | Recommended | Name | Text |
 
 :::

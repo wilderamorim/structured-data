@@ -1,8 +1,8 @@
 Generated from the rules of the `restaurant-carousel` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/local-business), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `image` | Image address, or an image node | **Required** | Absolute URL |
-| `name` | Name | **Required** |  |
-| `address` | Postal address | Recommended |  |
-| `servesCuisine` | Kind of food | Recommended |  |
+| `image` | **Required** | Image address, or an image node | Absolute URL |
+| `name` | **Required** | Name | Text |
+| `address` | Recommended | Postal address | `PostalAddress` or text |
+| `servesCuisine` | Recommended | Kind of food | Text |

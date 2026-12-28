@@ -29,7 +29,7 @@ foreach ($files as $path => $contents) {
     }
 }
 
-foreach (glob($root . '/docs/parts/{json,*/rules,*/methods}/*', GLOB_BRACE) ?: [] as $file) {
+foreach (glob($root . '/docs/parts/{site.json,json/*,*/rules/*,*/methods/*}', GLOB_BRACE) ?: [] as $file) {
     if (! isset($files[substr($file, strlen($root . '/docs/parts/'))])) {
         unlink($file);
         $removed++;

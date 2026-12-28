@@ -1,12 +1,14 @@
 Gerado das regras do perfil `aggregate-rating`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/review-snippet), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `ratingCount` ou `reviewCount`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `itemReviewed` | O que foi avaliado | **Obrigatória** |  |
-| `itemReviewed.name` | Nome | **Obrigatória** |  |
-| `itemReviewed.@type` | O tipo do schema.org | **Obrigatória** |  |
-| `ratingValue` | A nota | **Obrigatória** |  |
-| `bestRating` | Nota máxima da escala, 5 quando não informada | Recomendada |  |
-| `worstRating` | Nota mínima da escala, 1 quando não informada | Recomendada |  |
-| `ratingCount` | Quantas notas existem | **Obrigatória**: esta ou `reviewCount` |  |
-| `reviewCount` | Quantas avaliações escritas existem | **Obrigatória**: esta ou `ratingCount` |  |
+| `itemReviewed` | **Obrigatória** | O que foi avaliado | `Thing` |
+| `itemReviewed.name` | **Obrigatória** | Nome | Texto |
+| `itemReviewed.@type` | **Obrigatória** | O tipo do schema.org | Nome de um tipo do schema.org |
+| `ratingValue` | **Obrigatória** | A nota | Número ou texto |
+| `bestRating` | Recomendada | Nota máxima da escala, 5 quando não informada | Número ou texto |
+| `worstRating` | Recomendada | Nota mínima da escala, 1 quando não informada | Número ou texto |
+| `ratingCount` | **Pelo menos uma**, veja acima | Quantas notas existem | Número inteiro |
+| `reviewCount` | **Pelo menos uma**, veja acima | Quantas avaliações escritas existem | Número inteiro |

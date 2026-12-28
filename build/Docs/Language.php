@@ -22,8 +22,8 @@ enum Language: string
             'pt' => 'O Google não exige nada aqui, então nenhuma propriedade é obrigatória ou recomendada. As checagens gerais continuam valendo: nomes do vocabulário, datas e URLs.',
         ],
         'columns' => [
-            'en' => '| Property | What it is | Level | Format |',
-            'pt' => '| Propriedade | O que é | Nível | Formato |',
+            'en' => '| Property | Level | What it is | Value |',
+            'pt' => '| Propriedade | Nível | O que é | Valor |',
         ],
         'optional' => ['en' => 'Optional', 'pt' => 'Opcional'],
         'required' => ['en' => '**Required**', 'pt' => '**Obrigatória**'],
@@ -33,13 +33,15 @@ enum Language: string
         ],
         'recommended' => ['en' => 'Recommended', 'pt' => 'Recomendada'],
         'forbidden' => ['en' => '**Not allowed**', 'pt' => '**Não permitida**'],
-        'oneOf' => ['en' => '**Required**: this or %s', 'pt' => '**Obrigatória**: esta ou %s'],
-        'recommendedOneOf' => ['en' => 'Recommended: this or %s', 'pt' => 'Recomendada: esta ou %s'],
+        'oneOf' => ['en' => 'At least one of these is **required**: %s', 'pt' => 'Pelo menos uma destas é **obrigatória**: %s'],
+        'oneOfRow' => ['en' => '**At least one**, see above', 'pt' => '**Pelo menos uma**, veja acima'],
+        'recommendedOneOf' => ['en' => 'At least one of these is recommended: %s', 'pt' => 'Pelo menos uma destas é recomendada: %s'],
+        'recommendedOneOfRow' => ['en' => 'At least one recommended, see above', 'pt' => 'Pelo menos uma recomendada, veja acima'],
         'when' => ['en' => 'when %s', 'pt' => 'quando %s'],
         'and' => ['en' => ' and ', 'pt' => ' e '],
         'or' => ['en' => ' or ', 'pt' => ' ou '],
-        'full_date' => ['en' => 'Full ISO 8601 date', 'pt' => 'Data ISO 8601 completa'],
-        'date' => ['en' => 'ISO 8601 date', 'pt' => 'Data ISO 8601'],
+        'full_date' => ['en' => 'ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00`', 'pt' => 'Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00`'],
+        'date' => ['en' => 'ISO 8601 date, such as `2026-12-28`', 'pt' => 'Data ISO 8601, como `2026-12-28`'],
         'url' => ['en' => 'Absolute URL', 'pt' => 'URL absoluta'],
         'number' => ['en' => 'Number', 'pt' => 'Número'],
         'min_items' => ['en' => 'At least %s items', 'pt' => 'Pelo menos %s itens'],
@@ -68,6 +70,8 @@ enum Language: string
             'en' => 'no `priceSpecification` has the price without a `priceType` or a member tier',
             'pt' => 'nenhuma `priceSpecification` traz o preço sem `priceType` ou nível de fidelidade',
         ],
+        '@type' => ['en' => 'Name of a schema.org type', 'pt' => 'Nome de um tipo do schema.org'],
+        '@id' => ['en' => 'URL', 'pt' => 'URL'],
         'methods' => [
             'en' => '| Method | Arguments |',
             'pt' => '| Método | Argumentos |',
@@ -113,9 +117,26 @@ enum Language: string
         ],
     ];
 
+    /** The data types of schema.org. */
+    private const KINDS = [
+        'Boolean' => ['en' => 'true or false', 'pt' => 'verdadeiro ou falso'],
+        'Date' => ['en' => 'date', 'pt' => 'data'],
+        'DateTime' => ['en' => 'date with time', 'pt' => 'data com hora'],
+        'Integer' => ['en' => 'whole number', 'pt' => 'número inteiro'],
+        'Number' => ['en' => 'number', 'pt' => 'número'],
+        'Text' => ['en' => 'text', 'pt' => 'texto'],
+        'Time' => ['en' => 'time', 'pt' => 'horário'],
+        'URL' => ['en' => 'URL', 'pt' => 'URL'],
+    ];
+
     public function text(string $key, string ...$values): string
     {
         return sprintf(self::TEXTS[$key][$this->value], ...array_values($values));
+    }
+
+    public function kind(string $dataType): ?string
+    {
+        return self::KINDS[$dataType][$this->value] ?? null;
     }
 
     public function pattern(string $pattern): ?string

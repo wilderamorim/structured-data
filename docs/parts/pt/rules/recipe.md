@@ -1,48 +1,53 @@
 Gerado das regras do perfil `recipe`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/recipe), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é recomendada: `totalTime` ou `prepTime`.
+- Pelo menos uma destas é recomendada: `totalTime` ou `cookTime`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `image` | Endereço da imagem, ou um nó de imagem | **Obrigatória** | URL absoluta |
-| `name` | Nome | **Obrigatória** |  |
-| `aggregateRating` | Média das avaliações da página | Recomendada |  |
-| `author` | Quem escreveu | Recomendada |  |
-| `datePublished` | Quando foi publicado | Recomendada | Data ISO 8601 completa |
-| `description` | Texto sobre o item | Recomendada |  |
-| `keywords` | Palavras-chave | Recomendada |  |
-| `nutrition.calories` | Calorias de uma porção | Recomendada |  |
-| `recipeCategory` | Tipo de prato | Recomendada |  |
-| `recipeCuisine` | Culinária, como brasileira | Recomendada |  |
-| `recipeIngredient` | Os ingredientes | Recomendada |  |
-| `recipeInstructions` | O passo a passo | Recomendada |  |
-| `recipeYield` | Quantas porções rende | Recomendada<br>**Obrigatória** quando `nutrition.calories` é informada |  |
-| `video` | Vídeo | Recomendada |  |
-| `totalTime` | Tempo total | Recomendada: esta ou `prepTime`<br>Recomendada: esta ou `cookTime` | Duração ISO 8601, como `PT1H30M` |
-| `prepTime` | Tempo de preparo antes de cozinhar | Recomendada: esta ou `totalTime`<br>Recomendada quando `cookTime` é informada | Duração ISO 8601, como `PT1H30M` |
-| `cookTime` | Tempo de fogo ou forno | Recomendada: esta ou `totalTime`<br>Recomendada quando `prepTime` é informada | Duração ISO 8601, como `PT1H30M` |
+| `image` | **Obrigatória** | Endereço da imagem, ou um nó de imagem | URL absoluta |
+| `name` | **Obrigatória** | Nome | Texto |
+| `aggregateRating` | Recomendada | Média das avaliações da página | `AggregateRating` |
+| `author` | Recomendada | Quem escreveu | `Organization` ou `Person` |
+| `datePublished` | Recomendada | Quando foi publicado | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `description` | Recomendada | Texto sobre o item | Texto ou `TextObject` |
+| `keywords` | Recomendada | Palavras-chave | `DefinedTerm`, texto ou URL |
+| `nutrition.calories` | Recomendada | Calorias de uma porção | `Energy` |
+| `recipeCategory` | Recomendada | Tipo de prato | Texto |
+| `recipeCuisine` | Recomendada | Culinária, como brasileira | Texto |
+| `recipeIngredient` | Recomendada | Os ingredientes | `ItemList`, `PropertyValue` ou texto |
+| `recipeInstructions` | Recomendada | O passo a passo | `CreativeWork`, `ItemList` ou texto |
+| `recipeYield` | Recomendada<br>**Obrigatória** quando `nutrition.calories` é informada | Quantas porções rende | `QuantitativeValue` ou texto |
+| `video` | Recomendada | Vídeo | `Clip` ou `VideoObject` |
+| `totalTime` | Pelo menos uma recomendada, veja acima | Tempo total | Duração ISO 8601, como `PT1H30M` |
+| `prepTime` | Pelo menos uma recomendada, veja acima<br>Recomendada quando `cookTime` é informada | Tempo de preparo antes de cozinhar | Duração ISO 8601, como `PT1H30M` |
+| `cookTime` | Pelo menos uma recomendada, veja acima<br>Recomendada quando `prepTime` é informada | Tempo de fogo ou forno | Duração ISO 8601, como `PT1H30M` |
 
 ::: details Dentro de `aggregateRating`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `ratingCount` ou `reviewCount`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `ratingValue` | A nota | **Obrigatória** |  |
-| `bestRating` | Nota máxima da escala, 5 quando não informada | Recomendada |  |
-| `worstRating` | Nota mínima da escala, 1 quando não informada | Recomendada |  |
-| `ratingCount` | Quantas notas existem | **Obrigatória**: esta ou `reviewCount` |  |
-| `reviewCount` | Quantas avaliações escritas existem | **Obrigatória**: esta ou `ratingCount` |  |
+| `ratingValue` | **Obrigatória** | A nota | Número ou texto |
+| `bestRating` | Recomendada | Nota máxima da escala, 5 quando não informada | Número ou texto |
+| `worstRating` | Recomendada | Nota mínima da escala, 1 quando não informada | Número ou texto |
+| `ratingCount` | **Pelo menos uma**, veja acima | Quantas notas existem | Número inteiro |
+| `reviewCount` | **Pelo menos uma**, veja acima | Quantas avaliações escritas existem | Número inteiro |
 
 :::
 
 ::: details Dentro de `review`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `author` | Quem escreveu | **Obrigatória** |  |
-| `reviewRating` | A nota dada | **Obrigatória** |  |
-| `datePublished` | Quando foi publicado | Recomendada | Data ISO 8601 completa |
-| `author.name` | Nome | **Obrigatória** | Menos de 100 caracteres |
-| `reviewRating.ratingValue` | A nota | **Obrigatória** |  |
-| `reviewRating.bestRating` | Nota máxima da escala, 5 quando não informada | Recomendada |  |
-| `reviewRating.worstRating` | Nota mínima da escala, 1 quando não informada | Recomendada |  |
+| `author` | **Obrigatória** | Quem escreveu | `Organization` ou `Person` |
+| `reviewRating` | **Obrigatória** | A nota dada | `Rating` |
+| `datePublished` | Recomendada | Quando foi publicado | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `author.name` | **Obrigatória** | Nome | Menos de 100 caracteres |
+| `reviewRating.ratingValue` | **Obrigatória** | A nota | Número ou texto |
+| `reviewRating.bestRating` | Recomendada | Nota máxima da escala, 5 quando não informada | Número ou texto |
+| `reviewRating.worstRating` | Recomendada | Nota mínima da escala, 1 quando não informada | Número ou texto |
 
 :::
 
@@ -50,69 +55,76 @@ Gerado das regras do perfil `recipe`, que seguem [esta página do Google](https:
 
 Texto simples também é aceito. Quando é um nó:
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `text` ou `itemListElement`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | Recomendada |  |
-| `image` | Endereço da imagem, ou um nó de imagem | Recomendada | URL absoluta |
-| `url` | Endereço da página | Recomendada | URL absoluta |
-| `text` | O texto | **Obrigatória**: esta ou `itemListElement` |  |
-| `itemListElement` | Os passos ou instruções, em ordem | **Obrigatória**: esta ou `text` |  |
-| `itemListElement.text` | O texto | **Obrigatória** |  |
+| `name` | Recomendada | Nome | Texto |
+| `image` | Recomendada | Endereço da imagem, ou um nó de imagem | URL absoluta |
+| `url` | Recomendada | Endereço da página | URL absoluta |
+| `text` | **Pelo menos uma**, veja acima | O texto | Texto |
+| `itemListElement` | **Pelo menos uma**, veja acima | Os passos ou instruções, em ordem | `ListItem`, texto ou `Thing` |
+| `itemListElement.text` | **Obrigatória** | O texto | Texto |
 
 :::
 
 ::: details Dentro de `recipeInstructions.video`, quando é `VideoObject`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é recomendada: `contentUrl` ou `embedUrl`.
+- Pelo menos uma destas é recomendada: `creator` ou `author`.
+- Pelo menos uma destas é **obrigatória**: `creator.name` ou `creator.alternateName`.
+- Pelo menos uma destas é **obrigatória**: `author.name` ou `author.alternateName`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | **Obrigatória** |  |
-| `thumbnailUrl` | Imagem que representa o vídeo | **Obrigatória** | URL absoluta |
-| `uploadDate` | Quando o vídeo foi publicado | **Obrigatória** | Data ISO 8601 completa |
-| `description` | Texto sobre o item | Recomendada |  |
-| `duration` | Quanto tempo dura | Recomendada | Duração ISO 8601, como `PT1H30M` |
-| `interactionStatistic` | Contadores, como curtidas e visualizações | Recomendada |  |
-| `contentUrl` | Endereço do próprio arquivo | Recomendada: esta ou `embedUrl` | URL absoluta |
-| `embedUrl` | Endereço do player | Recomendada: esta ou `contentUrl` | URL absoluta |
-| `creator` | Quem criou | Recomendada: esta ou `author` |  |
-| `author` | Quem escreveu | Recomendada: esta ou `creator` |  |
-| `expires` | Quando o vídeo sai do ar | Opcional | Data ISO 8601 completa |
-| `creator.url` | Endereço da página | Recomendada | URL absoluta |
-| `creator.name` | Nome | **Obrigatória**: esta ou `alternateName` |  |
-| `creator.alternateName` | Outro nome pelo qual é conhecido | **Obrigatória**: esta ou `name` |  |
-| `author.url` | Endereço da página | Recomendada | URL absoluta |
-| `author.name` | Nome | **Obrigatória**: esta ou `alternateName` |  |
-| `author.alternateName` | Outro nome pelo qual é conhecido | **Obrigatória**: esta ou `name` |  |
-| `interactionStatistic.interactionType` | O que é contado: curtidas, visualizações, seguidores | Recomendada |  |
-| `interactionStatistic.userInteractionCount` | O número | Recomendada | Número |
-| `publication.isLiveBroadcast` | Se é, foi ou será ao vivo | **Obrigatória** |  |
-| `publication.startDate` | Quando começa | **Obrigatória** | Data ISO 8601 completa |
-| `publication.endDate` | Quando termina | **Obrigatória** | Data ISO 8601 completa |
-| `hasPart.name` | Nome | **Obrigatória** |  |
-| `hasPart.startOffset` | Segundo em que o trecho começa | **Obrigatória** | Número |
-| `hasPart.url` | Endereço da página | **Obrigatória** | URL absoluta |
-| `hasPart.endOffset` | Segundo em que o trecho termina | Recomendada | Número |
-| `potentialAction.target` | O endereço da ação | **Obrigatória** | URL com `{seek_to_second_number}` no meio quando `target` não é um `EntryPoint` |
-| `potentialAction.startOffset-input` | Descreve o segundo que o Google envia | **Obrigatória** |  |
+| `name` | **Obrigatória** | Nome | Texto |
+| `thumbnailUrl` | **Obrigatória** | Imagem que representa o vídeo | URL absoluta |
+| `uploadDate` | **Obrigatória** | Quando o vídeo foi publicado | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `description` | Recomendada | Texto sobre o item | Texto ou `TextObject` |
+| `duration` | Recomendada | Quanto tempo dura | Duração ISO 8601, como `PT1H30M` |
+| `interactionStatistic` | Recomendada | Contadores, como curtidas e visualizações | `InteractionCounter` |
+| `contentUrl` | Pelo menos uma recomendada, veja acima | Endereço do próprio arquivo | URL absoluta |
+| `embedUrl` | Pelo menos uma recomendada, veja acima | Endereço do player | URL absoluta |
+| `creator` | Pelo menos uma recomendada, veja acima | Quem criou | `Organization` ou `Person` |
+| `author` | Pelo menos uma recomendada, veja acima | Quem escreveu | `Organization` ou `Person` |
+| `expires` | Opcional | Quando o vídeo sai do ar | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `creator.url` | Recomendada | Endereço da página | URL absoluta |
+| `creator.name` | **Pelo menos uma**, veja acima | Nome | Texto |
+| `creator.alternateName` | **Pelo menos uma**, veja acima | Outro nome pelo qual é conhecido | Texto |
+| `author.url` | Recomendada | Endereço da página | URL absoluta |
+| `author.name` | **Pelo menos uma**, veja acima | Nome | Texto |
+| `author.alternateName` | **Pelo menos uma**, veja acima | Outro nome pelo qual é conhecido | Texto |
+| `interactionStatistic.interactionType` | Recomendada | O que é contado: curtidas, visualizações, seguidores | `Action` |
+| `interactionStatistic.userInteractionCount` | Recomendada | O número | Número |
+| `publication.isLiveBroadcast` | **Obrigatória** | Se é, foi ou será ao vivo | Verdadeiro ou falso |
+| `publication.startDate` | **Obrigatória** | Quando começa | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `publication.endDate` | **Obrigatória** | Quando termina | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `hasPart.name` | **Obrigatória** | Nome | Texto |
+| `hasPart.startOffset` | **Obrigatória** | Segundo em que o trecho começa | Número |
+| `hasPart.url` | **Obrigatória** | Endereço da página | URL absoluta |
+| `hasPart.endOffset` | Recomendada | Segundo em que o trecho termina | Número |
+| `potentialAction.target` | **Obrigatória** | O endereço da ação | URL com `{seek_to_second_number}` no meio quando `target` não é um `EntryPoint` |
+| `potentialAction.startOffset-input` | **Obrigatória** | Descreve o segundo que o Google envia | Texto |
 
 :::
 
 ::: details Dentro de `recipeInstructions.video`, quando é `Clip`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | **Obrigatória** |  |
-| `startOffset` | Segundo em que o trecho começa | **Obrigatória** | Número |
-| `url` | Endereço da página | **Obrigatória** | URL absoluta |
-| `endOffset` | Segundo em que o trecho termina | Opcional | Número |
+| `name` | **Obrigatória** | Nome | Texto |
+| `startOffset` | **Obrigatória** | Segundo em que o trecho começa | Número |
+| `url` | **Obrigatória** | Endereço da página | URL absoluta |
+| `endOffset` | Opcional | Segundo em que o trecho termina | Número |
 
 :::
 
 ::: details Dentro de `recipeInstructions`, quando é `HowToSection`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | **Obrigatória** |  |
-| `itemListElement` | Os passos ou instruções, em ordem | **Obrigatória** |  |
+| `name` | **Obrigatória** | Nome | Texto |
+| `itemListElement` | **Obrigatória** | Os passos ou instruções, em ordem | `ListItem`, texto ou `Thing` |
 
 :::
 
@@ -120,14 +132,16 @@ Texto simples também é aceito. Quando é um nó:
 
 Texto simples também é aceito. Quando é um nó:
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `text` ou `itemListElement`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Texto do item | Recomendada |  |
-| `image` | Endereço da imagem, ou um nó de imagem | Recomendada | URL absoluta |
-| `url` | Endereço da página | Recomendada | URL absoluta |
-| `text` | O texto | **Obrigatória**: esta ou `itemListElement` |  |
-| `itemListElement` | Os itens, em ordem | **Obrigatória**: esta ou `text` |  |
-| `itemListElement.text` | O texto | **Obrigatória** |  |
+| `name` | Recomendada | Texto do item | Texto |
+| `image` | Recomendada | Endereço da imagem, ou um nó de imagem | URL absoluta |
+| `url` | Recomendada | Endereço da página | URL absoluta |
+| `text` | **Pelo menos uma**, veja acima | O texto | Texto |
+| `itemListElement` | **Pelo menos uma**, veja acima | Os itens, em ordem | `ListItem`, texto ou `Thing` |
+| `itemListElement.text` | **Obrigatória** | O texto | Texto |
 
 :::
 
@@ -135,10 +149,10 @@ Dentro de `recipeInstructions.itemListElement.video`: as mesmas regras de `recip
 
 ::: details Dentro de `recipeInstructions.itemListElement`, quando é `HowToSection`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Texto do item | **Obrigatória** |  |
-| `itemListElement` | Os itens, em ordem | **Obrigatória** |  |
+| `name` | **Obrigatória** | Texto do item | Texto |
+| `itemListElement` | **Obrigatória** | Os itens, em ordem | `ListItem`, texto ou `Thing` |
 
 :::
 
@@ -146,19 +160,22 @@ Dentro de `recipeInstructions.itemListElement.itemListElement`: as mesmas regras
 
 ::: details Dentro de `video`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é recomendada: `contentUrl` ou `embedUrl`.
+- Pelo menos uma destas é recomendada: `creator` ou `author`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | **Obrigatória** |  |
-| `thumbnailUrl` | Imagem que representa o vídeo | **Obrigatória** | URL absoluta |
-| `uploadDate` | Quando o vídeo foi publicado | **Obrigatória** | Data ISO 8601 completa |
-| `description` | Texto sobre o item | Recomendada |  |
-| `duration` | Quanto tempo dura | Recomendada | Duração ISO 8601, como `PT1H30M` |
-| `interactionStatistic` | Contadores, como curtidas e visualizações | Recomendada |  |
-| `contentUrl` | Endereço do próprio arquivo | Recomendada: esta ou `embedUrl` | URL absoluta |
-| `embedUrl` | Endereço do player | Recomendada: esta ou `contentUrl` | URL absoluta |
-| `creator` | Quem criou | Recomendada: esta ou `author` |  |
-| `author` | Quem escreveu | Recomendada: esta ou `creator` |  |
-| `expires` | Quando o vídeo sai do ar | Opcional | Data ISO 8601 completa |
+| `name` | **Obrigatória** | Nome | Texto |
+| `thumbnailUrl` | **Obrigatória** | Imagem que representa o vídeo | URL absoluta |
+| `uploadDate` | **Obrigatória** | Quando o vídeo foi publicado | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `description` | Recomendada | Texto sobre o item | Texto ou `TextObject` |
+| `duration` | Recomendada | Quanto tempo dura | Duração ISO 8601, como `PT1H30M` |
+| `interactionStatistic` | Recomendada | Contadores, como curtidas e visualizações | `InteractionCounter` |
+| `contentUrl` | Pelo menos uma recomendada, veja acima | Endereço do próprio arquivo | URL absoluta |
+| `embedUrl` | Pelo menos uma recomendada, veja acima | Endereço do player | URL absoluta |
+| `creator` | Pelo menos uma recomendada, veja acima | Quem criou | `Organization` ou `Person` |
+| `author` | Pelo menos uma recomendada, veja acima | Quem escreveu | `Organization` ou `Person` |
+| `expires` | Opcional | Quando o vídeo sai do ar | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
 
 :::
 

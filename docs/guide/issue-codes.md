@@ -23,7 +23,7 @@ A path with bars, such as `review|aggregateRating|offers`, lists the alternative
 |---|---|---|---|
 | `invalid_date` | Error | The date is not in ISO 8601. | Write `2026-12-28` or `2026-12-28T09:30:00-03:00`, or pass a `DateTimeInterface`. |
 | `invalid_url` | Error | The address is not absolute. | Start it with `https://`. |
-| `invalid_format` | Error or warning | The value is not one of those Google accepts, or not in the expected form. | See the Format column on the page of the recipe. |
+| `invalid_format` | Error or warning | The value is not one of those Google accepts, or not in the expected form. | See the Value column on the page of the recipe. |
 | `invalid_value` | Error | The value has to be a number, or a number above a limit. | Write `399.90`, not `R$ 399,90`. |
 | `not_allowed` | Error | The property cannot be used here. | Remove it, or remove the one it conflicts with. |
 | `unsupported_value` | Error | The value has no form in JSON, such as an arbitrary object or an infinite number. | Pass text, numbers, booleans, dates, nodes or lists of them. |

@@ -24,7 +24,7 @@ Um caminho com barras, como `review|aggregateRating|offers`, lista as alternativ
 |---|---|---|---|
 | `invalid_date` | Erro | A data não está em ISO 8601. | Escreva `2026-12-28` ou `2026-12-28T09:30:00-03:00`, ou passe um `DateTimeInterface`. |
 | `invalid_url` | Erro | O endereço não é absoluto. | Comece com `https://`. |
-| `invalid_format` | Erro ou aviso | O valor não é um dos que o Google aceita, ou não está no formato esperado. | Veja a coluna Formato na página da receita. |
+| `invalid_format` | Erro ou aviso | O valor não é um dos que o Google aceita, ou não está no formato esperado. | Veja a coluna Valor na página da receita. |
 | `invalid_value` | Erro | O valor precisa ser um número, ou um número acima de um limite. | Escreva `399.90`, não `R$ 399,90`. |
 | `not_allowed` | Erro | A propriedade não pode ser usada aqui. | Remova, ou remova a que está em conflito com ela. |
 | `unsupported_value` | Erro | O valor não tem forma em JSON, como um objeto qualquer ou um número infinito. | Passe textos, números, booleanos, datas, nós ou listas deles. |

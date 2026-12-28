@@ -1,14 +1,16 @@
 Gerado das regras do perfil `speakable`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/speakable), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `speakable` | Os trechos para leitura em voz alta | **Obrigatória** |  |
+| `speakable` | **Obrigatória** | Os trechos para leitura em voz alta | `SpeakableSpecification` ou URL |
 
 ::: details Dentro de `speakable`, quando é `SpeakableSpecification`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `cssSelector` ou `xPath`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `cssSelector` | Seletor CSS do trecho da página | **Obrigatória**: esta ou `xPath` |  |
-| `xPath` | XPath do trecho da página | **Obrigatória**: esta ou `cssSelector`<br>**Não permitida** quando `cssSelector` é informada |  |
+| `cssSelector` | **Pelo menos uma**, veja acima | Seletor CSS do trecho da página | `CssSelectorType` |
+| `xPath` | **Pelo menos uma**, veja acima<br>**Não permitida** quando `cssSelector` é informada | XPath do trecho da página | Texto |
 
 :::

@@ -1,36 +1,38 @@
 Gerado das regras do perfil `course-list`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/course), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `itemListElement` | Os itens, em ordem | **Obrigatória** | Pelo menos 3 itens |
+| `itemListElement` | **Obrigatória** | Os itens, em ordem | Pelo menos 3 itens |
 
 ::: details Dentro de `itemListElement`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `url` ou `item`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `position` | Posição na lista, começando em 1 | **Obrigatória** | Número |
-| `url` | Endereço da página | **Obrigatória**: esta ou `item` | URL absoluta |
-| `item` | A página ou coisa nesta posição | **Obrigatória**: esta ou `url` |  |
-| `item.@type` | O tipo do schema.org | Opcional | Só `Course` quando `item` não é um `Course` |
+| `position` | **Obrigatória** | Posição na lista, começando em 1 | Número |
+| `url` | **Pelo menos uma**, veja acima | Endereço da página | URL absoluta |
+| `item` | **Pelo menos uma**, veja acima | A página ou coisa nesta posição | `Thing` |
+| `item.@type` | Opcional | O tipo do schema.org | Só `Course` quando `item` não é um `Course` |
 
 :::
 
 ::: details Dentro de `itemListElement.item`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | **Obrigatória** |  |
-| `url` | Endereço da página | **Obrigatória** | URL absoluta |
+| `name` | **Obrigatória** | Nome | Texto |
+| `url` | **Obrigatória** | Endereço da página | URL absoluta |
 
 :::
 
 ::: details Dentro de `itemListElement.item`, quando é `Course`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `description` | Texto sobre o item | **Obrigatória** |  |
-| `name` | Nome | **Obrigatória** |  |
-| `provider` | Quem oferece o curso | Recomendada | Texto simples também é aceito |
-| `provider.name` | Nome | Recomendada |  |
+| `description` | **Obrigatória** | Texto sobre o item | Texto ou `TextObject` |
+| `name` | **Obrigatória** | Nome | Texto |
+| `provider` | Recomendada | Quem oferece o curso | Texto simples também é aceito |
+| `provider.name` | Recomendada | Nome | Texto |
 
 :::

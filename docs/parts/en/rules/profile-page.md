@@ -1,22 +1,24 @@
 Generated from the rules of the `profile-page` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/profile-page), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `mainEntity` | The person or organization of the profile | **Required** |  |
-| `dateCreated` | When it was created | Recommended | Full ISO 8601 date |
-| `dateModified` | Last change | Recommended | Full ISO 8601 date |
+| `mainEntity` | **Required** | The person or organization of the profile | `Thing` |
+| `dateCreated` | Recommended | When it was created | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `dateModified` | Recommended | Last change | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
 
 ::: details Inside `mainEntity`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `name` or `alternateName`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `agentInteractionStatistic` | What the person did on the site, such as posts written | Recommended |  |
-| `alternateName` | Another name it is known by | Recommended<br>**Required**: this or `name` |  |
-| `description` | Text about the item | Recommended |  |
-| `identifier` | A code that identifies it | Recommended |  |
-| `image` | Image address, or an image node | Recommended | Absolute URL |
-| `interactionStatistic` | Counters, such as likes and views | Recommended |  |
-| `sameAs` | Other pages about the same thing, such as profiles | Recommended | Absolute URL |
-| `name` | Name | **Required**: this or `alternateName` |  |
+| `agentInteractionStatistic` | Recommended | What the person did on the site, such as posts written | `InteractionCounter` |
+| `alternateName` | Recommended<br>**At least one**, see above | Another name it is known by | Text |
+| `description` | Recommended | Text about the item | Text or `TextObject` |
+| `identifier` | Recommended | A code that identifies it | `PropertyValue`, text or URL |
+| `image` | Recommended | Image address, or an image node | Absolute URL |
+| `interactionStatistic` | Recommended | Counters, such as likes and views | `InteractionCounter` |
+| `sameAs` | Recommended | Other pages about the same thing, such as profiles | Absolute URL |
+| `name` | **At least one**, see above | Name | Text |
 
 :::

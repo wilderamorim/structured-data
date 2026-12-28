@@ -1,22 +1,24 @@
 Gerado das regras do perfil `profile-page`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/profile-page), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `mainEntity` | A pessoa ou organização do perfil | **Obrigatória** |  |
-| `dateCreated` | Quando foi criado | Recomendada | Data ISO 8601 completa |
-| `dateModified` | Última alteração | Recomendada | Data ISO 8601 completa |
+| `mainEntity` | **Obrigatória** | A pessoa ou organização do perfil | `Thing` |
+| `dateCreated` | Recomendada | Quando foi criado | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `dateModified` | Recomendada | Última alteração | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
 
 ::: details Dentro de `mainEntity`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `name` ou `alternateName`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `agentInteractionStatistic` | O que a pessoa fez no site, como posts escritos | Recomendada |  |
-| `alternateName` | Outro nome pelo qual é conhecido | Recomendada<br>**Obrigatória**: esta ou `name` |  |
-| `description` | Texto sobre o item | Recomendada |  |
-| `identifier` | Um código que identifica o item | Recomendada |  |
-| `image` | Endereço da imagem, ou um nó de imagem | Recomendada | URL absoluta |
-| `interactionStatistic` | Contadores, como curtidas e visualizações | Recomendada |  |
-| `sameAs` | Outras páginas sobre a mesma coisa, como perfis | Recomendada | URL absoluta |
-| `name` | Nome | **Obrigatória**: esta ou `alternateName` |  |
+| `agentInteractionStatistic` | Recomendada | O que a pessoa fez no site, como posts escritos | `InteractionCounter` |
+| `alternateName` | Recomendada<br>**Pelo menos uma**, veja acima | Outro nome pelo qual é conhecido | Texto |
+| `description` | Recomendada | Texto sobre o item | Texto ou `TextObject` |
+| `identifier` | Recomendada | Um código que identifica o item | `PropertyValue`, texto ou URL |
+| `image` | Recomendada | Endereço da imagem, ou um nó de imagem | URL absoluta |
+| `interactionStatistic` | Recomendada | Contadores, como curtidas e visualizações | `InteractionCounter` |
+| `sameAs` | Recomendada | Outras páginas sobre a mesma coisa, como perfis | URL absoluta |
+| `name` | **Pelo menos uma**, veja acima | Nome | Texto |
 
 :::

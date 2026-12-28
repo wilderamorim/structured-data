@@ -1,157 +1,168 @@
 Gerado das regras do perfil `product-group-merchant-listing`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/product-variants), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é recomendada: `productGroupID` ou `hasVariant.inProductGroupWithID`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | **Obrigatória** |  |
-| `aggregateRating` | Média das avaliações da página | Recomendada |  |
-| `brand` | Marca | Recomendada |  |
-| `description` | Texto sobre o item | Recomendada |  |
-| `hasAdultConsideration` | Marca um produto adulto | Recomendada |  |
-| `hasVariant` | As variantes do produto | Recomendada |  |
-| `review` | Avaliações exibidas na página | Recomendada |  |
-| `variesBy` | O que muda entre as variantes | Recomendada | Um destes: `color`, `size`, `suggestedAge`, `suggestedGender`, `material`, `pattern` |
-| `productGroupID` | Seu código para o grupo inteiro | Recomendada: esta ou `hasVariant.inProductGroupWithID` |  |
-| `hasVariant.inProductGroupWithID` | Id do grupo de variantes | Recomendada: esta ou `productGroupID` |  |
+| `name` | **Obrigatória** | Nome | Texto |
+| `aggregateRating` | Recomendada | Média das avaliações da página | `AggregateRating` |
+| `brand` | Recomendada | Marca | `Brand` ou `Organization` |
+| `description` | Recomendada | Texto sobre o item | Texto ou `TextObject` |
+| `hasAdultConsideration` | Recomendada | Marca um produto adulto | `AdultOrientedEnumeration` |
+| `hasVariant` | Recomendada | As variantes do produto | `Product` |
+| `review` | Recomendada | Avaliações exibidas na página | `Review` |
+| `variesBy` | Recomendada | O que muda entre as variantes | Um destes: `color`, `size`, `suggestedAge`, `suggestedGender`, `material`, `pattern` |
+| `productGroupID` | Pelo menos uma recomendada, veja acima | Seu código para o grupo inteiro | Texto |
+| `hasVariant.inProductGroupWithID` | Pelo menos uma recomendada, veja acima | Id do grupo de variantes | Texto |
 
 ::: details Dentro de `brand`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | Recomendada |  |
+| `name` | Recomendada | Nome | Texto |
 
 :::
 
 ::: details Dentro de `aggregateRating`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `ratingCount` ou `reviewCount`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `ratingValue` | A nota | **Obrigatória** |  |
-| `bestRating` | Nota máxima da escala, 5 quando não informada | Recomendada |  |
-| `worstRating` | Nota mínima da escala, 1 quando não informada | Recomendada |  |
-| `ratingCount` | Quantas notas existem | **Obrigatória**: esta ou `reviewCount` |  |
-| `reviewCount` | Quantas avaliações escritas existem | **Obrigatória**: esta ou `ratingCount` |  |
+| `ratingValue` | **Obrigatória** | A nota | Número ou texto |
+| `bestRating` | Recomendada | Nota máxima da escala, 5 quando não informada | Número ou texto |
+| `worstRating` | Recomendada | Nota mínima da escala, 1 quando não informada | Número ou texto |
+| `ratingCount` | **Pelo menos uma**, veja acima | Quantas notas existem | Número inteiro |
+| `reviewCount` | **Pelo menos uma**, veja acima | Quantas avaliações escritas existem | Número inteiro |
 
 :::
 
 ::: details Dentro de `review`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `reviewRating`, `positiveNotes` ou `negativeNotes`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `author` | Quem escreveu | **Obrigatória** |  |
-| `datePublished` | Quando foi publicado | Recomendada | Data ISO 8601 completa |
-| `reviewRating` | A nota dada | **Obrigatória**: esta ou `positiveNotes`, `negativeNotes` |  |
-| `positiveNotes` | Pontos a favor, numa avaliação editorial | **Obrigatória**: esta ou `reviewRating`, `negativeNotes` |  |
-| `negativeNotes` | Pontos contra, numa avaliação editorial | **Obrigatória**: esta ou `reviewRating`, `positiveNotes` |  |
-| `author.name` | Nome | **Obrigatória** | Menos de 100 caracteres |
-| `negativeNotes.itemListElement` | Os itens, em ordem | **Obrigatória** | Pelo menos 2 itens quando `positiveNotes` não é informada |
-| `positiveNotes.itemListElement` | Os itens, em ordem | **Obrigatória** | Pelo menos 2 itens quando `negativeNotes` não é informada |
-| `reviewRating.ratingValue` | A nota | **Obrigatória** |  |
-| `reviewRating.bestRating` | Nota máxima da escala, 5 quando não informada | Recomendada |  |
-| `reviewRating.worstRating` | Nota mínima da escala, 1 quando não informada | Recomendada |  |
-| `positiveNotes.itemListElement.name` | Texto do item | **Obrigatória** |  |
-| `positiveNotes.itemListElement.position` | Posição na lista, começando em 1 | Recomendada |  |
-| `negativeNotes.itemListElement.name` | Texto do item | **Obrigatória** |  |
-| `negativeNotes.itemListElement.position` | Posição na lista, começando em 1 | Recomendada |  |
+| `author` | **Obrigatória** | Quem escreveu | `Organization` ou `Person` |
+| `datePublished` | Recomendada | Quando foi publicado | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `reviewRating` | **Pelo menos uma**, veja acima | A nota dada | `Rating` |
+| `positiveNotes` | **Pelo menos uma**, veja acima | Pontos a favor, numa avaliação editorial | `ItemList`, `ListItem`, texto ou `WebContent` |
+| `negativeNotes` | **Pelo menos uma**, veja acima | Pontos contra, numa avaliação editorial | `ItemList`, `ListItem`, texto ou `WebContent` |
+| `author.name` | **Obrigatória** | Nome | Menos de 100 caracteres |
+| `negativeNotes.itemListElement` | **Obrigatória** | Os itens, em ordem | Pelo menos 2 itens quando `positiveNotes` não é informada |
+| `positiveNotes.itemListElement` | **Obrigatória** | Os itens, em ordem | Pelo menos 2 itens quando `negativeNotes` não é informada |
+| `reviewRating.ratingValue` | **Obrigatória** | A nota | Número ou texto |
+| `reviewRating.bestRating` | Recomendada | Nota máxima da escala, 5 quando não informada | Número ou texto |
+| `reviewRating.worstRating` | Recomendada | Nota mínima da escala, 1 quando não informada | Número ou texto |
+| `positiveNotes.itemListElement.name` | **Obrigatória** | Texto do item | Texto |
+| `positiveNotes.itemListElement.position` | Recomendada | Posição na lista, começando em 1 | Número inteiro ou texto |
+| `negativeNotes.itemListElement.name` | **Obrigatória** | Texto do item | Texto |
+| `negativeNotes.itemListElement.position` | Recomendada | Posição na lista, começando em 1 | Número inteiro ou texto |
 
 :::
 
 ::: details Dentro de `hasVariant`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `name` ou `url`.
+- Pelo menos uma destas é recomendada: `sku`, `gtin`, `gtin8`, `gtin12`, `gtin13` ou `gtin14` quando `name` é informada.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | **Obrigatória**: esta ou `url` |  |
-| `url` | Endereço da página | **Obrigatória**: esta ou `name` | URL absoluta |
-| `sku` | Código do produto na sua loja | Recomendada: esta ou `gtin`, `gtin8`, `gtin12`, `gtin13`, `gtin14` quando `name` é informada | Sem espaços |
-| `offers` | Preço e disponibilidade | Recomendada quando `name` é informada<br>**Obrigatória** quando `name` é informada |  |
-| `gtin` | Número do código de barras, de qualquer tamanho | Recomendada: esta ou `sku`, `gtin8`, `gtin12`, `gtin13`, `gtin14` quando `name` é informada |  |
-| `gtin8` | Código de barras de 8 dígitos | Recomendada: esta ou `sku`, `gtin`, `gtin12`, `gtin13`, `gtin14` quando `name` é informada |  |
-| `gtin12` | Código de barras de 12 dígitos (UPC) | Recomendada: esta ou `sku`, `gtin`, `gtin8`, `gtin13`, `gtin14` quando `name` é informada |  |
-| `gtin13` | Código de barras de 13 dígitos (EAN) | Recomendada: esta ou `sku`, `gtin`, `gtin8`, `gtin12`, `gtin14` quando `name` é informada |  |
-| `gtin14` | Código de barras de 14 dígitos | Recomendada: esta ou `sku`, `gtin`, `gtin8`, `gtin12`, `gtin13` quando `name` é informada |  |
-| `image` | Endereço da imagem, ou um nó de imagem | **Obrigatória** quando `name` é informada | URL absoluta |
-| `brand.name` | Nome | **Obrigatória** |  |
-| `audience.suggestedGender` | Gênero a que o produto se destina | Recomendada |  |
-| `size` | Tamanho | Opcional | Texto simples também é aceito |
-| `size.name` | Nome | Recomendada |  |
-| `size.sizeGroup` | Grupo de tamanho, como plus size | Recomendada |  |
-| `size.sizeSystem` | Sistema de tamanhos de um país | Recomendada |  |
-| `hasCertification.issuedBy` | Quem emitiu | **Obrigatória** |  |
-| `hasCertification.name` | Nome | **Obrigatória** |  |
-| `hasCertification.certificationIdentification` | Código da certificação | Recomendada |  |
-| `hasCertification.certificationRating` | Nota dada pela certificação | Recomendada |  |
-| `hasCertification.issuedBy.name` | Nome | **Obrigatória** |  |
-| `hasCertification.certificationRating.ratingValue` | A nota | **Obrigatória** |  |
-| `subjectOf.encoding` | O arquivo 3D | **Obrigatória** |  |
-| `subjectOf.encoding.contentUrl` | Endereço do próprio arquivo | **Obrigatória** | URL absoluta |
+| `name` | **Pelo menos uma**, veja acima | Nome | Texto |
+| `url` | **Pelo menos uma**, veja acima | Endereço da página | URL absoluta |
+| `sku` | Pelo menos uma recomendada, veja acima | Código do produto na sua loja | Sem espaços |
+| `offers` | Recomendada quando `name` é informada<br>**Obrigatória** quando `name` é informada | Preço e disponibilidade | `Demand` ou `Offer` |
+| `gtin` | Pelo menos uma recomendada, veja acima | Número do código de barras, de qualquer tamanho | Texto ou URL |
+| `gtin8` | Pelo menos uma recomendada, veja acima | Código de barras de 8 dígitos | Texto |
+| `gtin12` | Pelo menos uma recomendada, veja acima | Código de barras de 12 dígitos (UPC) | Texto |
+| `gtin13` | Pelo menos uma recomendada, veja acima | Código de barras de 13 dígitos (EAN) | Texto |
+| `gtin14` | Pelo menos uma recomendada, veja acima | Código de barras de 14 dígitos | Texto |
+| `image` | **Obrigatória** quando `name` é informada | Endereço da imagem, ou um nó de imagem | URL absoluta |
+| `brand.name` | **Obrigatória** | Nome | Texto |
+| `audience.suggestedGender` | Recomendada | Gênero a que o produto se destina | `GenderType` ou texto |
+| `size` | Opcional | Tamanho | Texto simples também é aceito |
+| `size.name` | Recomendada | Nome | Texto |
+| `size.sizeGroup` | Recomendada | Grupo de tamanho, como plus size | `SizeGroupEnumeration` ou texto |
+| `size.sizeSystem` | Recomendada | Sistema de tamanhos de um país | `SizeSystemEnumeration` ou texto |
+| `hasCertification.issuedBy` | **Obrigatória** | Quem emitiu | `Organization` |
+| `hasCertification.name` | **Obrigatória** | Nome | Texto |
+| `hasCertification.certificationIdentification` | Recomendada | Código da certificação | `DefinedTerm` ou texto |
+| `hasCertification.certificationRating` | Recomendada | Nota dada pela certificação | `Rating` |
+| `hasCertification.issuedBy.name` | **Obrigatória** | Nome | Texto |
+| `hasCertification.certificationRating.ratingValue` | **Obrigatória** | A nota | Número ou texto |
+| `subjectOf.encoding` | **Obrigatória** | O arquivo 3D | `MediaObject` |
+| `subjectOf.encoding.contentUrl` | **Obrigatória** | Endereço do próprio arquivo | URL absoluta |
 
 :::
 
 ::: details Dentro de `hasVariant.offers`, quando é `Offer`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `shippingDetails.shippingRate.value` ou `shippingDetails.shippingRate.maxValue`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `availability` | Se pode ser comprado agora | Recomendada | Um destes: `BackOrder`, `Discontinued`, `InStock`, `InStoreOnly`, `LimitedAvailability`, `OnlineOnly`, `OutOfStock`, `PreOrder`, `PreSale`, `SoldOut` |
-| `hasMerchantReturnPolicy` | Política de devolução | Recomendada |  |
-| `itemCondition` | Novo, usado ou recondicionado | Recomendada | Um destes: `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
-| `priceValidUntil` | Último dia do preço | Recomendada | Data ISO 8601 completa |
-| `shippingDetails` | Como esta oferta é enviada | Recomendada |  |
-| `url` | Endereço da página | Recomendada | URL absoluta |
-| `validFrom` | Primeiro dia de validade | Recomendada | Data ISO 8601 completa |
-| `validThrough` | Último dia de validade | Recomendada | Data ISO 8601 completa |
-| `price` | Preço | **Obrigatória** quando nenhuma `priceSpecification` traz o preço sem `priceType` ou nível de fidelidade | Maior que 0 |
-| `priceCurrency` | Moeda do preço | **Obrigatória** quando `price` é informada | Código da moeda com três letras, como `BRL` |
-| `priceSpecification.validFrom` | Primeiro dia de validade | Opcional | Data ISO 8601 completa |
-| `priceSpecification.validThrough` | Último dia de validade | Opcional | Data ISO 8601 completa |
-| `priceSpecification.price` | Preço | **Obrigatória** quando `membershipPointsEarned` não é informada | Maior que 0 |
-| `priceSpecification.priceCurrency` | Moeda do preço | **Obrigatória** quando `price` é informada | Código da moeda com três letras, como `BRL` |
-| `priceSpecification.priceType` | Tipo de preço, como o de antes da promoção | Opcional | Um destes: `StrikethroughPrice`, `ListPrice` |
-| `priceSpecification.validForMemberTier` | Nível de fidelidade a que se aplica | **Obrigatória** quando `membershipPointsEarned` é informada |  |
-| `priceSpecification.referenceQuantity.value` | O valor | **Obrigatória** |  |
-| `priceSpecification.referenceQuantity.unitCode` | Unidade do valor | **Obrigatória** |  |
-| `priceSpecification.referenceQuantity.valueReference` | Unidade usada para comparar o preço | Recomendada |  |
-| `priceSpecification.referenceQuantity.valueReference.value` | O valor | **Obrigatória** |  |
-| `priceSpecification.referenceQuantity.valueReference.unitCode` | Unidade do valor | **Obrigatória** |  |
-| `hasMerchantReturnPolicy.applicableCountry` | Países em que a política vale | **Obrigatória** | Código do país com duas letras, como `BR` |
-| `hasMerchantReturnPolicy.returnPolicyCategory` | Se aceita devolução e por quanto tempo | **Obrigatória** | Um destes: `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
-| `hasMerchantReturnPolicy.itemCondition` | Novo, usado ou recondicionado | Opcional | Um destes: `DamagedCondition`, `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
-| `hasMerchantReturnPolicy.returnMethod` | Pelo correio, na loja ou em quiosque | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Um destes: `ReturnAtKiosk`, `ReturnByMail`, `ReturnInStore` |
-| `hasMerchantReturnPolicy.returnFees` | Quem paga a devolução | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
-| `hasMerchantReturnPolicy.refundType` | Reembolso, crédito ou troca | Opcional | Um destes: `ExchangeRefund`, `FullRefund`, `StoreCreditRefund` |
-| `hasMerchantReturnPolicy.returnLabelSource` | De onde vem a etiqueta de devolução | Opcional | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
-| `hasMerchantReturnPolicy.customerRemorseReturnFees` | Quem paga quando o cliente se arrepende | Opcional | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
-| `hasMerchantReturnPolicy.customerRemorseReturnLabelSource` | De onde vem a etiqueta nesse caso | Opcional | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
-| `hasMerchantReturnPolicy.itemDefectReturnFees` | Quem paga quando o produto tem defeito | Opcional | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
-| `hasMerchantReturnPolicy.itemDefectReturnLabelSource` | De onde vem a etiqueta nesse caso | Opcional | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
-| `hasMerchantReturnPolicy.returnPolicySeasonalOverride.returnPolicyCategory` | Se aceita devolução e por quanto tempo | Opcional | Um destes: `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
-| `hasMerchantReturnPolicy.merchantReturnDays` | Dias para devolver o produto | **Obrigatória** quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` |  |
-| `hasMerchantReturnPolicy.returnShippingFeesAmount` | Frete que o cliente paga | **Obrigatória** quando `returnFees` é `ReturnShippingFees`<br>**Não permitida** quando `returnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` |  |
-| `hasMerchantReturnPolicy.customerRemorseReturnShippingFeesAmount` | Frete cobrado nesse caso | **Obrigatória** quando `customerRemorseReturnFees` é `ReturnShippingFees`<br>**Não permitida** quando `customerRemorseReturnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` |  |
-| `hasMerchantReturnPolicy.itemDefectReturnShippingFeesAmount` | Frete cobrado nesse caso | **Obrigatória** quando `itemDefectReturnFees` é `ReturnShippingFees`<br>**Não permitida** quando `itemDefectReturnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` |  |
-| `shippingDetails.deliveryTime` | Quanto tempo leva a entrega | **Obrigatória** quando `hasShippingService` não é informada |  |
-| `shippingDetails.shippingDestination` | Onde é entregue | **Obrigatória** quando `hasShippingService` não é informada |  |
-| `shippingDetails.shippingRate` | Custo do frete | **Obrigatória** quando `hasShippingService` não é informada |  |
-| `shippingDetails.deliveryTime.handlingTime` | Tempo para preparar o pacote | Recomendada |  |
-| `shippingDetails.deliveryTime.transitTime` | Tempo de transporte | Recomendada |  |
-| `shippingDetails.deliveryTime.handlingTime.minValue` | Valor mínimo | **Obrigatória** |  |
-| `shippingDetails.deliveryTime.handlingTime.maxValue` | Valor máximo | **Obrigatória** |  |
-| `shippingDetails.deliveryTime.handlingTime.unitCode` | Unidade do valor | **Obrigatória** | Um destes: `DAY`, `d` |
-| `shippingDetails.deliveryTime.transitTime.minValue` | Valor mínimo | **Obrigatória** |  |
-| `shippingDetails.deliveryTime.transitTime.maxValue` | Valor máximo | **Obrigatória** |  |
-| `shippingDetails.deliveryTime.transitTime.unitCode` | Unidade do valor | **Obrigatória** | Um destes: `DAY`, `d` |
-| `shippingDetails.shippingDestination.addressCountry` | País | **Obrigatória** | Código do país com duas letras, como `BR` |
-| `shippingDetails.shippingDestination.postalCode` | CEP | **Não permitida** quando `addressRegion` é informada |  |
-| `shippingDetails.shippingRate.currency` | Moeda | **Obrigatória** |  |
-| `shippingDetails.shippingRate.value` | O valor | **Obrigatória**: esta ou `maxValue` |  |
-| `shippingDetails.shippingRate.maxValue` | Valor máximo | **Obrigatória**: esta ou `value` |  |
+| `availability` | Recomendada | Se pode ser comprado agora | Um destes: `BackOrder`, `Discontinued`, `InStock`, `InStoreOnly`, `LimitedAvailability`, `OnlineOnly`, `OutOfStock`, `PreOrder`, `PreSale`, `SoldOut` |
+| `hasMerchantReturnPolicy` | Recomendada | Política de devolução | `MerchantReturnPolicy` |
+| `itemCondition` | Recomendada | Novo, usado ou recondicionado | Um destes: `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
+| `priceValidUntil` | Recomendada | Último dia do preço | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `shippingDetails` | Recomendada | Como esta oferta é enviada | `OfferShippingDetails` |
+| `url` | Recomendada | Endereço da página | URL absoluta |
+| `validFrom` | Recomendada | Primeiro dia de validade | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `validThrough` | Recomendada | Último dia de validade | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `price` | **Obrigatória** quando nenhuma `priceSpecification` traz o preço sem `priceType` ou nível de fidelidade | Preço | Maior que 0 |
+| `priceCurrency` | **Obrigatória** quando `price` é informada | Moeda do preço | Código da moeda com três letras, como `BRL` |
+| `priceSpecification.validFrom` | Opcional | Primeiro dia de validade | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `priceSpecification.validThrough` | Opcional | Último dia de validade | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `priceSpecification.price` | **Obrigatória** quando `membershipPointsEarned` não é informada | Preço | Maior que 0 |
+| `priceSpecification.priceCurrency` | **Obrigatória** quando `price` é informada | Moeda do preço | Código da moeda com três letras, como `BRL` |
+| `priceSpecification.priceType` | Opcional | Tipo de preço, como o de antes da promoção | Um destes: `StrikethroughPrice`, `ListPrice` |
+| `priceSpecification.validForMemberTier` | **Obrigatória** quando `membershipPointsEarned` é informada | Nível de fidelidade a que se aplica | `MemberProgramTier` |
+| `priceSpecification.referenceQuantity.value` | **Obrigatória** | O valor | Verdadeiro ou falso, número, `QualitativeValue`, `StructuredValue` ou texto |
+| `priceSpecification.referenceQuantity.unitCode` | **Obrigatória** | Unidade do valor | Texto ou URL |
+| `priceSpecification.referenceQuantity.valueReference` | Recomendada | Unidade usada para comparar o preço | `DefinedTerm`, `Enumeration`, `MeasurementTypeEnumeration`, `PropertyValue`, `QualitativeValue`, `QuantitativeValue`, `StructuredValue` ou texto |
+| `priceSpecification.referenceQuantity.valueReference.value` | **Obrigatória** | O valor | Verdadeiro ou falso, número, `QualitativeValue`, `StructuredValue` ou texto |
+| `priceSpecification.referenceQuantity.valueReference.unitCode` | **Obrigatória** | Unidade do valor | Texto ou URL |
+| `hasMerchantReturnPolicy.applicableCountry` | **Obrigatória** | Países em que a política vale | Código do país com duas letras, como `BR` |
+| `hasMerchantReturnPolicy.returnPolicyCategory` | **Obrigatória** | Se aceita devolução e por quanto tempo | Um destes: `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
+| `hasMerchantReturnPolicy.itemCondition` | Opcional | Novo, usado ou recondicionado | Um destes: `DamagedCondition`, `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
+| `hasMerchantReturnPolicy.returnMethod` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Pelo correio, na loja ou em quiosque | Um destes: `ReturnAtKiosk`, `ReturnByMail`, `ReturnInStore` |
+| `hasMerchantReturnPolicy.returnFees` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Quem paga a devolução | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `hasMerchantReturnPolicy.refundType` | Opcional | Reembolso, crédito ou troca | Um destes: `ExchangeRefund`, `FullRefund`, `StoreCreditRefund` |
+| `hasMerchantReturnPolicy.returnLabelSource` | Opcional | De onde vem a etiqueta de devolução | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
+| `hasMerchantReturnPolicy.customerRemorseReturnFees` | Opcional | Quem paga quando o cliente se arrepende | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `hasMerchantReturnPolicy.customerRemorseReturnLabelSource` | Opcional | De onde vem a etiqueta nesse caso | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
+| `hasMerchantReturnPolicy.itemDefectReturnFees` | Opcional | Quem paga quando o produto tem defeito | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `hasMerchantReturnPolicy.itemDefectReturnLabelSource` | Opcional | De onde vem a etiqueta nesse caso | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
+| `hasMerchantReturnPolicy.returnPolicySeasonalOverride.returnPolicyCategory` | Opcional | Se aceita devolução e por quanto tempo | Um destes: `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
+| `hasMerchantReturnPolicy.merchantReturnDays` | **Obrigatória** quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` | Dias para devolver o produto | Data, data com hora ou número inteiro |
+| `hasMerchantReturnPolicy.returnShippingFeesAmount` | **Obrigatória** quando `returnFees` é `ReturnShippingFees`<br>**Não permitida** quando `returnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` | Frete que o cliente paga | `MonetaryAmount` |
+| `hasMerchantReturnPolicy.customerRemorseReturnShippingFeesAmount` | **Obrigatória** quando `customerRemorseReturnFees` é `ReturnShippingFees`<br>**Não permitida** quando `customerRemorseReturnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` | Frete cobrado nesse caso | `MonetaryAmount` |
+| `hasMerchantReturnPolicy.itemDefectReturnShippingFeesAmount` | **Obrigatória** quando `itemDefectReturnFees` é `ReturnShippingFees`<br>**Não permitida** quando `itemDefectReturnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` | Frete cobrado nesse caso | `MonetaryAmount` |
+| `shippingDetails.deliveryTime` | **Obrigatória** quando `hasShippingService` não é informada | Quanto tempo leva a entrega | `ShippingDeliveryTime` |
+| `shippingDetails.shippingDestination` | **Obrigatória** quando `hasShippingService` não é informada | Onde é entregue | `DefinedRegion` |
+| `shippingDetails.shippingRate` | **Obrigatória** quando `hasShippingService` não é informada | Custo do frete | `MonetaryAmount` ou `ShippingRateSettings` |
+| `shippingDetails.deliveryTime.handlingTime` | Recomendada | Tempo para preparar o pacote | `QuantitativeValue` ou `ServicePeriod` |
+| `shippingDetails.deliveryTime.transitTime` | Recomendada | Tempo de transporte | `QuantitativeValue` ou `ServicePeriod` |
+| `shippingDetails.deliveryTime.handlingTime.minValue` | **Obrigatória** | Valor mínimo | Número |
+| `shippingDetails.deliveryTime.handlingTime.maxValue` | **Obrigatória** | Valor máximo | Número |
+| `shippingDetails.deliveryTime.handlingTime.unitCode` | **Obrigatória** | Unidade do valor | Um destes: `DAY`, `d` |
+| `shippingDetails.deliveryTime.transitTime.minValue` | **Obrigatória** | Valor mínimo | Número |
+| `shippingDetails.deliveryTime.transitTime.maxValue` | **Obrigatória** | Valor máximo | Número |
+| `shippingDetails.deliveryTime.transitTime.unitCode` | **Obrigatória** | Unidade do valor | Um destes: `DAY`, `d` |
+| `shippingDetails.shippingDestination.addressCountry` | **Obrigatória** | País | Código do país com duas letras, como `BR` |
+| `shippingDetails.shippingDestination.postalCode` | **Não permitida** quando `addressRegion` é informada | CEP | Texto |
+| `shippingDetails.shippingRate.currency` | **Obrigatória** | Moeda | Texto |
+| `shippingDetails.shippingRate.value` | **Pelo menos uma**, veja acima | O valor | Verdadeiro ou falso, número, `QualitativeValue`, `StructuredValue` ou texto |
+| `shippingDetails.shippingRate.maxValue` | **Pelo menos uma**, veja acima | Valor máximo | Número |
 
 :::
 
 ::: details Dentro de `hasVariant.offers`, quando é `AggregateOffer`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `price` | Preço | **Obrigatória** |  |
-| `priceCurrency` | Moeda do preço | **Obrigatória** |  |
+| `price` | **Obrigatória** | Preço | Número ou texto |
+| `priceCurrency` | **Obrigatória** | Moeda do preço | Texto |
 
 :::
 

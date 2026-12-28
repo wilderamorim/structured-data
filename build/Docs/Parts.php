@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ElePHPant\StructuredData\Build\Docs;
 
+use ElePHPant\StructuredData\Build\Generator\Vocabulary;
 use ElePHPant\StructuredData\Recipes\Recipe;
 use ElePHPant\StructuredData\Recipes\Repeatable;
 use ElePHPant\StructuredData\StructuredData;
@@ -13,8 +14,8 @@ use ReflectionNamedType;
 use RuntimeException;
 
 /**
- * The parts of the documentation that come from the code: the property tables, the methods of the recipes and the
- * JSON of the examples. The pages include them, so what they show cannot differ from what the package does.
+ * The parts of the documentation that come from the code: the property tables, the methods of the recipes, the
+ * JSON of the examples and the structured data of the site itself. The pages include them, so what they show cannot differ from what the package does.
  */
 final readonly class Parts
 {
@@ -73,7 +74,8 @@ final readonly class Parts
     {
         /** @var array<string, array{en: string, pt: string}> $properties */
         $properties = require __DIR__ . '/properties.php';
-        $files = [];
+        $vocabulary = Vocabulary::fromFile($this->root . '/build/vocabulary/schemaorg-30.1.jsonld', '30.1');
+        $files = ['site.json' => (new Site($this->root))->json()];
 
         foreach (self::RECIPES as $name => [$method, $profiles]) {
             $files["json/{$name}.json"] = self::json($this->output($name)) . "\n";
@@ -88,6 +90,7 @@ final readonly class Parts
                         is_array($definition) ? $definition : [],
                         $language,
                         $properties,
+                        $vocabulary,
                     );
                 }
             }
@@ -118,11 +121,11 @@ final readonly class Parts
     }
 
     /**
-     * The JSON of a script element, or a JSON text, laid out for reading.
+     * The JSON of the script element of a page, or a JSON text, laid out for reading.
      */
     public static function json(string $output): string
     {
-        $json = preg_match('~^<script type="application/ld\+json"[^>]*>(.*)</script>$~sD', trim($output), $parts) === 1
+        $json = preg_match('~<script type="application/ld\+json"[^>]*>(.*?)</script>~s', $output, $parts) === 1
             ? $parts[1]
             : $output;
 

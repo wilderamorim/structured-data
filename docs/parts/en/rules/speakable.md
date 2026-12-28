@@ -1,14 +1,16 @@
 Generated from the rules of the `speakable` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/speakable), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `speakable` | The parts to be read aloud | **Required** |  |
+| `speakable` | **Required** | The parts to be read aloud | `SpeakableSpecification` or URL |
 
 ::: details Inside `speakable`, when it is `SpeakableSpecification`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `cssSelector` or `xPath`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `cssSelector` | CSS selector of the part of the page | **Required**: this or `xPath` |  |
-| `xPath` | XPath of the part of the page | **Required**: this or `cssSelector`<br>**Not allowed** when `cssSelector` is given |  |
+| `cssSelector` | **At least one**, see above | CSS selector of the part of the page | `CssSelectorType` |
+| `xPath` | **At least one**, see above<br>**Not allowed** when `cssSelector` is given | XPath of the part of the page | Text |
 
 :::

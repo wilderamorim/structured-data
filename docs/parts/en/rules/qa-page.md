@@ -1,53 +1,55 @@
 Generated from the rules of the `qa-page` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/qapage), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `mainEntity` | The question | **Required** |  |
+| `mainEntity` | **Required** | The question | `Thing` |
 
 ::: details Inside `mainEntity`, when it is `Question`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `acceptedAnswer` or `suggestedAnswer` when `answerCount` is above `0`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `name` | The question, in short | **Required** |  |
-| `answerCount` | How many answers there are | **Required** | Number |
-| `author` | Who wrote it | Recommended | Plain text is accepted too |
-| `datePublished` | When it was published | Recommended | Full ISO 8601 date |
-| `text` | The text | Recommended |  |
-| `upvoteCount` | Votes in favor | Recommended | Number |
-| `dateModified` | Last change | Optional | Full ISO 8601 date |
-| `commentCount` | How many comments there are | Optional | Number |
-| `digitalSourceType` | Says that a machine wrote it | Optional | One of `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
-| `acceptedAnswer` | The right or accepted answer | **Required**: this or `suggestedAnswer` when `answerCount` is above `0` |  |
-| `suggestedAnswer` | The other answers | **Required**: this or `acceptedAnswer` when `answerCount` is above `0` |  |
-| `author.name` | Name | Recommended |  |
-| `author.url` | Address of the page | Recommended | Absolute URL |
-| `comment.text` | The text | **Required** |  |
-| `comment.author` | Who wrote it | Recommended | Plain text is accepted too |
-| `comment.datePublished` | When it was published | Recommended | Full ISO 8601 date |
-| `comment.dateModified` | Last change | Optional | Full ISO 8601 date |
-| `comment.digitalSourceType` | Says that a machine wrote it | Optional | One of `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
-| `comment.author.name` | Name | Recommended |  |
-| `comment.author.url` | Address of the page | Recommended | Absolute URL |
-| `acceptedAnswer.text` | The text | **Required** |  |
-| `acceptedAnswer.author` | Who wrote it | Recommended | Plain text is accepted too |
-| `acceptedAnswer.datePublished` | When it was published | Recommended | Full ISO 8601 date |
-| `acceptedAnswer.url` | Address of the page | Recommended | Absolute URL |
-| `acceptedAnswer.dateModified` | Last change | Optional | Full ISO 8601 date |
-| `acceptedAnswer.upvoteCount` | Votes in favor | Optional | Number |
-| `acceptedAnswer.commentCount` | How many comments there are | Optional | Number |
-| `acceptedAnswer.digitalSourceType` | Says that a machine wrote it | Optional | One of `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
-| `acceptedAnswer.author.name` | Name | Recommended |  |
-| `acceptedAnswer.author.url` | Address of the page | Recommended | Absolute URL |
-| `suggestedAnswer.text` | The text | **Required** |  |
-| `suggestedAnswer.author` | Who wrote it | Recommended | Plain text is accepted too |
-| `suggestedAnswer.datePublished` | When it was published | Recommended | Full ISO 8601 date |
-| `suggestedAnswer.url` | Address of the page | Recommended | Absolute URL |
-| `suggestedAnswer.dateModified` | Last change | Optional | Full ISO 8601 date |
-| `suggestedAnswer.upvoteCount` | Votes in favor | Optional | Number |
-| `suggestedAnswer.commentCount` | How many comments there are | Optional | Number |
-| `suggestedAnswer.digitalSourceType` | Says that a machine wrote it | Optional | One of `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
-| `suggestedAnswer.author.name` | Name | Recommended |  |
-| `suggestedAnswer.author.url` | Address of the page | Recommended | Absolute URL |
+| `name` | **Required** | The question, in short | Text |
+| `answerCount` | **Required** | How many answers there are | Number |
+| `author` | Recommended | Who wrote it | Plain text is accepted too |
+| `datePublished` | Recommended | When it was published | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `text` | Recommended | The text | Text |
+| `upvoteCount` | Recommended | Votes in favor | Number |
+| `dateModified` | Optional | Last change | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `commentCount` | Optional | How many comments there are | Number |
+| `digitalSourceType` | Optional | Says that a machine wrote it | One of `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
+| `acceptedAnswer` | **At least one**, see above | The right or accepted answer | `Answer` or `ItemList` |
+| `suggestedAnswer` | **At least one**, see above | The other answers | `Answer` or `ItemList` |
+| `author.name` | Recommended | Name | Text |
+| `author.url` | Recommended | Address of the page | Absolute URL |
+| `comment.text` | **Required** | The text | Text |
+| `comment.author` | Recommended | Who wrote it | Plain text is accepted too |
+| `comment.datePublished` | Recommended | When it was published | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `comment.dateModified` | Optional | Last change | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `comment.digitalSourceType` | Optional | Says that a machine wrote it | One of `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
+| `comment.author.name` | Recommended | Name | Text |
+| `comment.author.url` | Recommended | Address of the page | Absolute URL |
+| `acceptedAnswer.text` | **Required** | The text | Text |
+| `acceptedAnswer.author` | Recommended | Who wrote it | Plain text is accepted too |
+| `acceptedAnswer.datePublished` | Recommended | When it was published | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `acceptedAnswer.url` | Recommended | Address of the page | Absolute URL |
+| `acceptedAnswer.dateModified` | Optional | Last change | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `acceptedAnswer.upvoteCount` | Optional | Votes in favor | Number |
+| `acceptedAnswer.commentCount` | Optional | How many comments there are | Number |
+| `acceptedAnswer.digitalSourceType` | Optional | Says that a machine wrote it | One of `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
+| `acceptedAnswer.author.name` | Recommended | Name | Text |
+| `acceptedAnswer.author.url` | Recommended | Address of the page | Absolute URL |
+| `suggestedAnswer.text` | **Required** | The text | Text |
+| `suggestedAnswer.author` | Recommended | Who wrote it | Plain text is accepted too |
+| `suggestedAnswer.datePublished` | Recommended | When it was published | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `suggestedAnswer.url` | Recommended | Address of the page | Absolute URL |
+| `suggestedAnswer.dateModified` | Optional | Last change | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `suggestedAnswer.upvoteCount` | Optional | Votes in favor | Number |
+| `suggestedAnswer.commentCount` | Optional | How many comments there are | Number |
+| `suggestedAnswer.digitalSourceType` | Optional | Says that a machine wrote it | One of `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
+| `suggestedAnswer.author.name` | Recommended | Name | Text |
+| `suggestedAnswer.author.url` | Recommended | Address of the page | Absolute URL |
 
 :::
 

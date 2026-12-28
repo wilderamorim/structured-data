@@ -24,7 +24,7 @@ final class PartsTest extends TestCase
         $files = (new Parts(self::ROOT))->files();
         $written = [];
 
-        foreach (glob(self::ROOT . '/docs/parts/{json,*/rules,*/methods}/*', GLOB_BRACE) ?: [] as $file) {
+        foreach (glob(self::ROOT . '/docs/parts/{site.json,json/*,*/rules/*,*/methods/*}', GLOB_BRACE) ?: [] as $file) {
             $written[substr($file, strlen(self::ROOT . '/docs/parts/'))] = (string) file_get_contents($file);
         }
 
@@ -93,6 +93,25 @@ final class PartsTest extends TestCase
             sort($explained[1]);
 
             self::assertSame($codes, $explained[1], $directory);
+        }
+    }
+
+    /** The site describes itself with the package. */
+    public function testTheStructuredDataOfTheSiteIsValid(): void
+    {
+        $site = json_decode((string) file_get_contents(self::ROOT . '/docs/parts/site.json'), true, flags: JSON_THROW_ON_ERROR);
+
+        self::assertIsArray($site);
+
+        $pages = array_values(array_filter(Pages::all(), static fn(string $path): bool => str_starts_with($path, 'docs/')));
+        $described = array_map(static fn(int|string $path): string => 'docs/' . $path, array_keys($site));
+        sort($described);
+
+        self::assertSame($pages, $described);
+
+        foreach ($site as $path => $json) {
+            self::assertIsString($json);
+            self::assertSame('', implode("\n", (new Validator())->validateJson($json)->errors()), (string) $path);
         }
     }
 

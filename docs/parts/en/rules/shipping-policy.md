@@ -1,69 +1,80 @@
 Generated from the rules of the `shipping-policy` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/shipping-policy), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `shippingConditions` | Cost and time, by destination or order value | **Required** |  |
-| `name` | Name | Recommended |  |
-| `description` | Text about the item | Recommended |  |
-| `fulfillmentType` | Delivery or collection point | Recommended |  |
-| `handlingTime` | Time to prepare the parcel | Recommended |  |
-| `validForMemberTier` | Member tier it is for | Recommended |  |
+| `shippingConditions` | **Required** | Cost and time, by destination or order value | `ShippingConditions` |
+| `name` | Recommended | Name | Text |
+| `description` | Recommended | Text about the item | Text or `TextObject` |
+| `fulfillmentType` | Recommended | Delivery or collection point | `FulfillmentTypeEnumeration` |
+| `handlingTime` | Recommended | Time to prepare the parcel | `QuantitativeValue` or `ServicePeriod` |
+| `validForMemberTier` | Recommended | Member tier it is for | `MemberProgramTier` |
 
 ::: details Inside `handlingTime`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `duration.value` or `duration.maxValue`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `businessDays` | Days that count for the time | Recommended |  |
-| `cutoffTime` | Orders after this time count for the next day | Recommended |  |
-| `duration` | How long it lasts | Recommended |  |
-| `duration.unitCode` | Unit of the value | **Required** | One of `DAY`, `d` |
-| `duration.value` | The value | **Required**: this or `maxValue` |  |
-| `duration.maxValue` | Highest value | **Required**: this or `value`<br>**Not allowed** when `value` is given |  |
-| `duration.minValue` | Lowest value | **Not allowed** when `value` is given |  |
+| `businessDays` | Recommended | Days that count for the time | `DayOfWeek` or `OpeningHoursSpecification` |
+| `cutoffTime` | Recommended | Orders after this time count for the next day | Time |
+| `duration` | Recommended | How long it lasts | `Duration` or `QuantitativeValue` |
+| `duration.unitCode` | **Required** | Unit of the value | One of `DAY`, `d` |
+| `duration.value` | **At least one**, see above | The value | True or false, number, `QualitativeValue`, `StructuredValue` or text |
+| `duration.maxValue` | **At least one**, see above<br>**Not allowed** when `value` is given | Highest value | Number |
+| `duration.minValue` | **Not allowed** when `value` is given | Lowest value | Number |
 
 :::
 
 ::: details Inside `shippingConditions`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `weight.minValue` or `weight.maxValue`.
+- At least one of these is **required**: `numItems.minValue` or `numItems.maxValue`.
+- At least one of these is **required**: `orderValue.minValue` or `orderValue.maxValue`.
+- At least one of these is **required**: `seasonalOverride.validFrom` or `seasonalOverride.validThrough`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `shippingRate` | Cost of shipping | **Not allowed** when `doesNotShip` is `true` |  |
-| `transitTime` | Time on the way | **Not allowed** when `doesNotShip` is `true` |  |
-| `shippingDestination.addressCountry` | Country | **Required** | Two-letter country code, such as `BR` |
-| `shippingDestination.postalCode` | Postal code | **Not allowed** when `addressRegion` is given |  |
-| `shippingOrigin.addressCountry` | Country | **Required** | Two-letter country code, such as `BR` |
-| `shippingOrigin.postalCode` | Postal code | **Not allowed** when `addressRegion` is given |  |
-| `weight.minValue` | Lowest value | **Required**: this or `maxValue` |  |
-| `weight.maxValue` | Highest value | **Required**: this or `minValue` |  |
-| `weight.unitCode` | Unit of the value | Optional | One of `LBR`, `KGM` |
-| `numItems.minValue` | Lowest value | **Required**: this or `maxValue` |  |
-| `numItems.maxValue` | Highest value | **Required**: this or `minValue` |  |
-| `orderValue.currency` | Currency | **Required** |  |
-| `orderValue.minValue` | Lowest value | **Required**: this or `maxValue` |  |
-| `orderValue.maxValue` | Highest value | **Required**: this or `minValue` |  |
-| `transitTime.businessDays` | Days that count for the time | Recommended |  |
-| `transitTime.duration` | How long it lasts | Recommended |  |
-| `seasonalOverride.validFrom` | First day it is valid | **Required**: this or `validThrough` | Full ISO 8601 date |
-| `seasonalOverride.validThrough` | Last day it is valid | **Required**: this or `validFrom` | Full ISO 8601 date |
+| `shippingRate` | **Not allowed** when `doesNotShip` is `true` | Cost of shipping | `MonetaryAmount` or `ShippingRateSettings` |
+| `transitTime` | **Not allowed** when `doesNotShip` is `true` | Time on the way | `QuantitativeValue` or `ServicePeriod` |
+| `shippingDestination.addressCountry` | **Required** | Country | Two-letter country code, such as `BR` |
+| `shippingDestination.postalCode` | **Not allowed** when `addressRegion` is given | Postal code | Text |
+| `shippingOrigin.addressCountry` | **Required** | Country | Two-letter country code, such as `BR` |
+| `shippingOrigin.postalCode` | **Not allowed** when `addressRegion` is given | Postal code | Text |
+| `weight.minValue` | **At least one**, see above | Lowest value | Number |
+| `weight.maxValue` | **At least one**, see above | Highest value | Number |
+| `weight.unitCode` | Optional | Unit of the value | One of `LBR`, `KGM` |
+| `numItems.minValue` | **At least one**, see above | Lowest value | Number |
+| `numItems.maxValue` | **At least one**, see above | Highest value | Number |
+| `orderValue.currency` | **Required** | Currency | Text |
+| `orderValue.minValue` | **At least one**, see above | Lowest value | Number |
+| `orderValue.maxValue` | **At least one**, see above | Highest value | Number |
+| `transitTime.businessDays` | Recommended | Days that count for the time | `DayOfWeek` or `OpeningHoursSpecification` |
+| `transitTime.duration` | Recommended | How long it lasts | `Duration` or `QuantitativeValue` |
+| `seasonalOverride.validFrom` | **At least one**, see above | First day it is valid | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `seasonalOverride.validThrough` | **At least one**, see above | Last day it is valid | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
 
 :::
 
 ::: details Inside `shippingConditions.shippingRate`, when it is `MonetaryAmount`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `value` or `maxValue`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `currency` | Currency | **Required** |  |
-| `value` | The value | **Required**: this or `maxValue` |  |
-| `maxValue` | Highest value | **Required**: this or `value`<br>**Not allowed** when `value` is given |  |
+| `currency` | **Required** | Currency | Text |
+| `value` | **At least one**, see above | The value | True or false, number, `QualitativeValue`, `StructuredValue` or text |
+| `maxValue` | **At least one**, see above<br>**Not allowed** when `value` is given | Highest value | Number |
 
 :::
 
 ::: details Inside `shippingConditions.shippingRate`, when it is `ShippingRateSettings`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `orderPercentage` or `weightPercentage`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `orderPercentage` | Shipping as a fraction of the order value | **Required**: this or `weightPercentage` |  |
-| `weightPercentage` | Shipping as a fraction of the weight | **Required**: this or `orderPercentage` |  |
+| `orderPercentage` | **At least one**, see above | Shipping as a fraction of the order value | Number |
+| `weightPercentage` | **At least one**, see above | Shipping as a fraction of the weight | Number |
 
 :::
 

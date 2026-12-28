@@ -1,75 +1,77 @@
 Gerado das regras do perfil `job-posting`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/job-posting), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `datePosted` | Quando a vaga foi publicada | **Obrigatória** | Data ISO 8601 completa |
-| `description` | A descrição completa da vaga, em HTML | **Obrigatória** |  |
-| `hiringOrganization` | A empresa que contrata | **Obrigatória** |  |
-| `title` | O cargo | **Obrigatória** |  |
-| `baseSalary` | Quanto o empregador paga | Recomendada |  |
-| `directApply` | Se dá para se candidatar nesta página | Recomendada |  |
-| `employmentType` | Integral, meio período, contrato e outros | Recomendada | Um destes: `FULL_TIME`, `PART_TIME`, `CONTRACTOR`, `TEMPORARY`, `INTERN`, `VOLUNTEER`, `PER_DIEM`, `OTHER` |
-| `identifier` | O número da vaga na empresa | Recomendada |  |
-| `validThrough` | Quando a vaga expira | Recomendada | Data ISO 8601 completa |
-| `jobLocationType` | Marca a vaga totalmente remota | Opcional | Só `TELECOMMUTE` |
-| `jobLocation` | Onde a pessoa trabalha | **Obrigatória** quando `jobLocationType` não é informada<br>**Obrigatória** quando `jobLocationType` é informada e `applicantLocationRequirements` não é um `Country` |  |
-| `applicantLocationRequirements` | Onde pode morar quem se candidata à vaga remota | Recomendada quando `jobLocationType` é informada |  |
-| `experienceRequirements` | Experiência pedida | **Obrigatória** quando `experienceInPlaceOfEducation` é `true` |  |
-| `educationRequirements` | Escolaridade pedida | **Obrigatória** quando `experienceInPlaceOfEducation` é `true` |  |
+| `datePosted` | **Obrigatória** | Quando a vaga foi publicada | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `description` | **Obrigatória** | A descrição completa da vaga, em HTML | Texto ou `TextObject` |
+| `hiringOrganization` | **Obrigatória** | A empresa que contrata | `Organization` ou `Person` |
+| `title` | **Obrigatória** | O cargo | Texto |
+| `baseSalary` | Recomendada | Quanto o empregador paga | `MonetaryAmount`, número ou `PriceSpecification` |
+| `directApply` | Recomendada | Se dá para se candidatar nesta página | Verdadeiro ou falso |
+| `employmentType` | Recomendada | Integral, meio período, contrato e outros | Um destes: `FULL_TIME`, `PART_TIME`, `CONTRACTOR`, `TEMPORARY`, `INTERN`, `VOLUNTEER`, `PER_DIEM`, `OTHER` |
+| `identifier` | Recomendada | O número da vaga na empresa | `PropertyValue`, texto ou URL |
+| `validThrough` | Recomendada | Quando a vaga expira | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `jobLocationType` | Opcional | Marca a vaga totalmente remota | Só `TELECOMMUTE` |
+| `jobLocation` | **Obrigatória** quando `jobLocationType` não é informada<br>**Obrigatória** quando `jobLocationType` é informada e `applicantLocationRequirements` não é um `Country` | Onde a pessoa trabalha | `Place` |
+| `applicantLocationRequirements` | Recomendada quando `jobLocationType` é informada | Onde pode morar quem se candidata à vaga remota | `AdministrativeArea` |
+| `experienceRequirements` | **Obrigatória** quando `experienceInPlaceOfEducation` é `true` | Experiência pedida | `OccupationalExperienceRequirements` ou texto |
+| `educationRequirements` | **Obrigatória** quando `experienceInPlaceOfEducation` é `true` | Escolaridade pedida | `EducationalOccupationalCredential` ou texto |
 
 ::: details Dentro de `hiringOrganization`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | **Obrigatória** |  |
+| `name` | **Obrigatória** | Nome | Texto |
 
 :::
 
 ::: details Dentro de `jobLocation`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `address` | Endereço postal | **Obrigatória** |  |
+| `address` | **Obrigatória** | Endereço postal | `PostalAddress` ou texto |
 
 :::
 
 ::: details Dentro de `jobLocation.address`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `addressCountry` | País | **Obrigatória** |  |
-| `addressLocality` | Cidade | Recomendada |  |
-| `addressRegion` | Estado ou região | Recomendada |  |
-| `postalCode` | CEP | Recomendada |  |
-| `streetAddress` | Rua e número | Recomendada |  |
+| `addressCountry` | **Obrigatória** | País | `Country` ou texto |
+| `addressLocality` | Recomendada | Cidade | Texto |
+| `addressRegion` | Recomendada | Estado ou região | `AdministrativeArea` ou texto |
+| `postalCode` | Recomendada | CEP | Texto |
+| `streetAddress` | Recomendada | Rua e número | Texto |
 
 :::
 
 ::: details Dentro de `applicantLocationRequirements`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | **Obrigatória** |  |
+| `name` | **Obrigatória** | Nome | Texto |
 
 :::
 
 ::: details Dentro de `baseSalary`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `currency` | Moeda | Recomendada |  |
-| `value` | O valor | Recomendada |  |
+| `currency` | Recomendada | Moeda | Texto |
+| `value` | Recomendada | O valor | Verdadeiro ou falso, número, `QualitativeValue`, `StructuredValue` ou texto |
 
 :::
 
 ::: details Dentro de `baseSalary.value`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é recomendada: `value` ou `minValue`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `unitText` | Período do pagamento: hora, mês, ano | Recomendada | Um destes: `HOUR`, `DAY`, `WEEK`, `MONTH`, `YEAR` |
-| `value` | O valor | Recomendada: esta ou `minValue` | Número |
-| `minValue` | Valor mínimo | Recomendada: esta ou `value` | Número |
-| `maxValue` | Valor máximo | Opcional | Número |
+| `unitText` | Recomendada | Período do pagamento: hora, mês, ano | Um destes: `HOUR`, `DAY`, `WEEK`, `MONTH`, `YEAR` |
+| `value` | Pelo menos uma recomendada, veja acima | O valor | Número |
+| `minValue` | Pelo menos uma recomendada, veja acima | Valor mínimo | Número |
+| `maxValue` | Opcional | Valor máximo | Número |
 
 :::
 
@@ -77,9 +79,9 @@ Gerado das regras do perfil `job-posting`, que seguem [esta página do Google](h
 
 Texto simples também é aceito. Quando é um nó:
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `credentialCategory` | Escolaridade pedida | Opcional | Um destes: `high school`, `associate degree`, `bachelor degree`, `professional certificate`, `postgraduate degree` |
+| `credentialCategory` | Opcional | Escolaridade pedida | Um destes: `high school`, `associate degree`, `bachelor degree`, `professional certificate`, `postgraduate degree` |
 
 :::
 
@@ -87,8 +89,8 @@ Texto simples também é aceito. Quando é um nó:
 
 Texto simples também é aceito. Quando é um nó:
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `monthsOfExperience` | Meses de experiência | Opcional | Número |
+| `monthsOfExperience` | Opcional | Meses de experiência | Número |
 
 :::

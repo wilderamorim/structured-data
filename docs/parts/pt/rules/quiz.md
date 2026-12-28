@@ -1,27 +1,27 @@
 Gerado das regras do perfil `quiz`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/education-qa), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `hasPart` | Os cartões | **Obrigatória** |  |
-| `about.name` | Nome | Recomendada |  |
-| `educationalAlignment` | Assunto e nível escolar | Recomendada |  |
+| `hasPart` | **Obrigatória** | Os cartões | `CreativeWork` |
+| `about.name` | Recomendada | Nome | Texto |
+| `educationalAlignment` | Recomendada | Assunto e nível escolar | `AlignmentObject` |
 
 ::: details Dentro de `hasPart`, quando é `Question`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `acceptedAnswer` | A resposta certa ou aceita | **Obrigatória** |  |
-| `eduQuestionType` | Tipo de questão | **Obrigatória** | Só `Flashcard` |
-| `text` | O texto | **Obrigatória** |  |
-| `acceptedAnswer.text` | O texto | **Obrigatória** |  |
+| `acceptedAnswer` | **Obrigatória** | A resposta certa ou aceita | `Answer` ou `ItemList` |
+| `eduQuestionType` | **Obrigatória** | Tipo de questão | Só `Flashcard` |
+| `text` | **Obrigatória** | O texto | Texto |
+| `acceptedAnswer.text` | **Obrigatória** | O texto | Texto |
 
 :::
 
 ::: details Dentro de `educationalAlignment`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `alignmentType` | Como os cartões se ligam ao assunto ou à série | Recomendada |  |
-| `targetName` | Nome do assunto ou da série | Recomendada |  |
+| `alignmentType` | Recomendada | Como os cartões se ligam ao assunto ou à série | Texto |
+| `targetName` | Recomendada | Nome do assunto ou da série | Texto |
 
 :::

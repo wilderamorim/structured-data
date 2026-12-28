@@ -1,98 +1,100 @@
 Generated from the rules of the `carousel-beta` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/carousels-beta), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `itemListElement` | The items, in order | **Required** | At least 3 items |
+| `itemListElement` | **Required** | The items, in order | At least 3 items |
 
 ::: details Inside `itemListElement`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `item` | The page or thing in this position | **Required** |  |
-| `position` | Place in the list, starting at 1 | **Required** | Number |
+| `item` | **Required** | The page or thing in this position | `Thing` |
+| `position` | **Required** | Place in the list, starting at 1 | Number |
 
 :::
 
 ::: details Inside `itemListElement.item`
 
-| Property | What it is | Level | Format |
+- At least one of these is recommended: `aggregateRating.ratingCount` or `aggregateRating.reviewCount`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `image` | Image address, or an image node | **Required** | Absolute URL |
-| `name` | Name | **Required** |  |
-| `url` | Address of the page | **Required** | Absolute URL |
-| `aggregateRating.ratingValue` | The rating | Recommended |  |
-| `aggregateRating.ratingCount` | How many ratings there are | Recommended: this or `aggregateRating.reviewCount` |  |
-| `aggregateRating.reviewCount` | How many written reviews there are | Recommended: this or `aggregateRating.ratingCount` |  |
+| `image` | **Required** | Image address, or an image node | Absolute URL |
+| `name` | **Required** | Name | Text |
+| `url` | **Required** | Address of the page | Absolute URL |
+| `aggregateRating.ratingValue` | Recommended | The rating | Number or text |
+| `aggregateRating.ratingCount` | At least one recommended, see above | How many ratings there are | Whole number |
+| `aggregateRating.reviewCount` | At least one recommended, see above | How many written reviews there are | Whole number |
 
 :::
 
 ::: details Inside `itemListElement.item`, when it is `LocalBusiness`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `priceRange` | How expensive it is, such as $$ | Recommended |  |
+| `priceRange` | Recommended | How expensive it is, such as $$ | Text |
 
 :::
 
 ::: details Inside `itemListElement.item`, when it is `Restaurant`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `priceRange` | How expensive it is, such as $$ | Recommended |  |
-| `servesCuisine` | Kind of food | Recommended |  |
+| `priceRange` | Recommended | How expensive it is, such as $$ | Text |
+| `servesCuisine` | Recommended | Kind of food | Text |
 
 :::
 
 ::: details Inside `itemListElement.item`, when it is `Product`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `offers` | Price and availability | Recommended |  |
+| `offers` | Recommended | Price and availability | `Demand` or `Offer` |
 
 :::
 
 ::: details Inside `itemListElement.item.offers`, when it is `Offer`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `price` | Price | Recommended | Number |
-| `priceCurrency` | Currency of the price | Recommended |  |
+| `price` | Recommended | Price | Number |
+| `priceCurrency` | Recommended | Currency of the price | Text |
 
 :::
 
 ::: details Inside `itemListElement.item.offers`, when it is `AggregateOffer`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `lowPrice` | Lowest price | Recommended | Number |
-| `highPrice` | Highest price | Recommended | Number |
-| `priceCurrency` | Currency of the price | Recommended |  |
+| `lowPrice` | Recommended | Lowest price | Number |
+| `highPrice` | Recommended | Highest price | Number |
+| `priceCurrency` | Recommended | Currency of the price | Text |
 
 :::
 
 ::: details Inside `itemListElement.item`, when it is `Event`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `offers` | Price and availability | Recommended |  |
+| `offers` | Recommended | Price and availability | `Demand` or `Offer` |
 
 :::
 
 ::: details Inside `itemListElement.item.offers`, when it is `Offer`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `price` | Price | Recommended | Number |
-| `priceCurrency` | Currency of the price | Recommended |  |
+| `price` | Recommended | Price | Number |
+| `priceCurrency` | Recommended | Currency of the price | Text |
 
 :::
 
 ::: details Inside `itemListElement.item.offers`, when it is `AggregateOffer`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `lowPrice` | Lowest price | Recommended | Number |
-| `highPrice` | Highest price | Recommended | Number |
-| `priceCurrency` | Currency of the price | Recommended |  |
+| `lowPrice` | Recommended | Lowest price | Number |
+| `highPrice` | Recommended | Highest price | Number |
+| `priceCurrency` | Recommended | Currency of the price | Text |
 
 :::

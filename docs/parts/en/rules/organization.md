@@ -1,137 +1,149 @@
 Generated from the rules of the `organization` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/organization), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+- At least one of these is recommended: `iso6523Code`, `duns` or `leiCode`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `address` | Postal address | Recommended |  |
-| `alternateName` | Another name it is known by | Recommended |  |
-| `contactPoint` | A way to reach the company | Recommended |  |
-| `description` | Text about the item | Recommended |  |
-| `email` | E-mail address | Recommended |  |
-| `foundingDate` | When the company was founded | Recommended | ISO 8601 date |
-| `globalLocationNumber` | GS1 location number (GLN) | Recommended |  |
-| `hasMemberProgram` | Loyalty program | Recommended |  |
-| `hasMerchantReturnPolicy` | Return policy | Recommended |  |
-| `hasShippingService` | Shipping policy | Recommended |  |
-| `legalName` | Registered name | Recommended |  |
-| `logo` | Logo | Recommended | Absolute URL |
-| `naics` | NAICS code of the activity | Recommended |  |
-| `name` | Name | Recommended |  |
-| `numberOfEmployees` | How many people work there | Recommended |  |
-| `sameAs` | Other pages about the same thing, such as profiles | Recommended | Absolute URL |
-| `taxID` | Tax id, such as the CNPJ | Recommended |  |
-| `telephone` | Phone, with country and area code | Recommended |  |
-| `url` | Address of the page | Recommended | Absolute URL |
-| `vatID` | VAT number | Recommended |  |
-| `iso6523Code` | Company identifier in the ISO 6523 format | Recommended: this or `duns`, `leiCode` |  |
-| `duns` | D-U-N-S number | Recommended: this or `iso6523Code`, `leiCode` |  |
-| `leiCode` | LEI code | Recommended: this or `iso6523Code`, `duns` |  |
+| `address` | Recommended | Postal address | `PostalAddress` or text |
+| `alternateName` | Recommended | Another name it is known by | Text |
+| `contactPoint` | Recommended | A way to reach the company | `ContactPoint` |
+| `description` | Recommended | Text about the item | Text or `TextObject` |
+| `email` | Recommended | E-mail address | Text |
+| `foundingDate` | Recommended | When the company was founded | ISO 8601 date, such as `2026-12-28` |
+| `globalLocationNumber` | Recommended | GS1 location number (GLN) | Text |
+| `hasMemberProgram` | Recommended | Loyalty program | `MemberProgram` |
+| `hasMerchantReturnPolicy` | Recommended | Return policy | `MerchantReturnPolicy` |
+| `hasShippingService` | Recommended | Shipping policy | `ShippingService` |
+| `legalName` | Recommended | Registered name | Text |
+| `logo` | Recommended | Logo | Absolute URL |
+| `naics` | Recommended | NAICS code of the activity | Text |
+| `name` | Recommended | Name | Text |
+| `numberOfEmployees` | Recommended | How many people work there | `QuantitativeValue` |
+| `sameAs` | Recommended | Other pages about the same thing, such as profiles | Absolute URL |
+| `taxID` | Recommended | Tax id, such as the CNPJ | Text |
+| `telephone` | Recommended | Phone, with country and area code | Text |
+| `url` | Recommended | Address of the page | Absolute URL |
+| `vatID` | Recommended | VAT number | Text |
+| `iso6523Code` | At least one recommended, see above | Company identifier in the ISO 6523 format | Text |
+| `duns` | At least one recommended, see above | D-U-N-S number | Text |
+| `leiCode` | At least one recommended, see above | LEI code | Text |
 
 ::: details Inside `address`
 
 Plain text is accepted too. When it is a node:
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `addressCountry` | Country | Recommended |  |
-| `addressLocality` | City | Recommended |  |
-| `addressRegion` | State or region | Recommended |  |
-| `postalCode` | Postal code | Recommended |  |
-| `streetAddress` | Street and number | Recommended |  |
+| `addressCountry` | Recommended | Country | `Country` or text |
+| `addressLocality` | Recommended | City | Text |
+| `addressRegion` | Recommended | State or region | `AdministrativeArea` or text |
+| `postalCode` | Recommended | Postal code | Text |
+| `streetAddress` | Recommended | Street and number | Text |
 
 :::
 
 ::: details Inside `contactPoint`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `email` | E-mail address | Recommended |  |
-| `telephone` | Phone, with country and area code | Recommended |  |
+| `email` | Recommended | E-mail address | Text |
+| `telephone` | Recommended | Phone, with country and area code | Text |
 
 :::
 
 ::: details Inside `hasMerchantReturnPolicy`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `merchantReturnLink` | Page with the return policy | Optional | Absolute URL |
-| `applicableCountry` | Countries where the policy is valid | **Required** when `merchantReturnLink` is missing | Two-letter country code, such as `BR` |
-| `returnPolicyCountry` | Country the product is sent back to | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | Two-letter country code, such as `BR` |
-| `returnPolicyCategory` | Whether returns are accepted and for how long | **Required** when `merchantReturnLink` is missing | One of `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
-| `itemCondition` | New, used or refurbished | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | One of `DamagedCondition`, `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
-| `returnMethod` | By mail, in the store or at a kiosk | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | One of `ReturnAtKiosk`, `ReturnByMail`, `ReturnInStore` |
-| `returnFees` | Who pays for the return | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
-| `refundType` | Refund, credit or exchange | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | One of `ExchangeRefund`, `FullRefund`, `StoreCreditRefund` |
-| `returnLabelSource` | Where the return label comes from | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | One of `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
-| `customerRemorseReturnFees` | Who pays when the customer changes their mind | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
-| `customerRemorseReturnLabelSource` | Where the label comes from in that case | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | One of `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
-| `itemDefectReturnFees` | Who pays when the product is defective | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
-| `itemDefectReturnLabelSource` | Where the label comes from in that case | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | One of `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
-| `returnPolicySeasonalOverride.returnPolicyCategory` | Whether returns are accepted and for how long | **Required** | One of `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
-| `merchantReturnDays` | Days to return the product | **Required** when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` |  |
-| `restockingFee` | Fee kept from the refund | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` |  |
-| `returnShippingFeesAmount` | Shipping the customer pays | **Required** when `returnFees` is `ReturnShippingFees`<br>**Not allowed** when `returnFees` is `FreeReturn` or `ReturnFeesCustomerResponsibility` |  |
-| `customerRemorseReturnShippingFeesAmount` | Shipping charged in that case | **Required** when `customerRemorseReturnFees` is `ReturnShippingFees`<br>**Not allowed** when `customerRemorseReturnFees` is `FreeReturn` or `ReturnFeesCustomerResponsibility` |  |
-| `itemDefectReturnShippingFeesAmount` | Shipping charged in that case | **Required** when `itemDefectReturnFees` is `ReturnShippingFees`<br>**Not allowed** when `itemDefectReturnFees` is `FreeReturn` or `ReturnFeesCustomerResponsibility` |  |
-| `returnPolicySeasonalOverride.startDate` | When it starts | Recommended | Full ISO 8601 date |
-| `returnPolicySeasonalOverride.endDate` | When it ends | Recommended | Full ISO 8601 date |
-| `returnPolicySeasonalOverride.merchantReturnDays` | Days to return the product | **Required** when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` |  |
+| `merchantReturnLink` | Optional | Page with the return policy | Absolute URL |
+| `applicableCountry` | **Required** when `merchantReturnLink` is missing | Countries where the policy is valid | Two-letter country code, such as `BR` |
+| `returnPolicyCountry` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | Country the product is sent back to | Two-letter country code, such as `BR` |
+| `returnPolicyCategory` | **Required** when `merchantReturnLink` is missing | Whether returns are accepted and for how long | One of `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
+| `itemCondition` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | New, used or refurbished | One of `DamagedCondition`, `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
+| `returnMethod` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | By mail, in the store or at a kiosk | One of `ReturnAtKiosk`, `ReturnByMail`, `ReturnInStore` |
+| `returnFees` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | Who pays for the return | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `refundType` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | Refund, credit or exchange | One of `ExchangeRefund`, `FullRefund`, `StoreCreditRefund` |
+| `returnLabelSource` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | Where the return label comes from | One of `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
+| `customerRemorseReturnFees` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | Who pays when the customer changes their mind | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `customerRemorseReturnLabelSource` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | Where the label comes from in that case | One of `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
+| `itemDefectReturnFees` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | Who pays when the product is defective | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `itemDefectReturnLabelSource` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | Where the label comes from in that case | One of `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
+| `returnPolicySeasonalOverride.returnPolicyCategory` | **Required** | Whether returns are accepted and for how long | One of `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
+| `merchantReturnDays` | **Required** when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` | Days to return the product | Date, date with time or whole number |
+| `restockingFee` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | Fee kept from the refund | `MonetaryAmount` or number |
+| `returnShippingFeesAmount` | **Required** when `returnFees` is `ReturnShippingFees`<br>**Not allowed** when `returnFees` is `FreeReturn` or `ReturnFeesCustomerResponsibility` | Shipping the customer pays | `MonetaryAmount` |
+| `customerRemorseReturnShippingFeesAmount` | **Required** when `customerRemorseReturnFees` is `ReturnShippingFees`<br>**Not allowed** when `customerRemorseReturnFees` is `FreeReturn` or `ReturnFeesCustomerResponsibility` | Shipping charged in that case | `MonetaryAmount` |
+| `itemDefectReturnShippingFeesAmount` | **Required** when `itemDefectReturnFees` is `ReturnShippingFees`<br>**Not allowed** when `itemDefectReturnFees` is `FreeReturn` or `ReturnFeesCustomerResponsibility` | Shipping charged in that case | `MonetaryAmount` |
+| `returnPolicySeasonalOverride.startDate` | Recommended | When it starts | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `returnPolicySeasonalOverride.endDate` | Recommended | When it ends | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `returnPolicySeasonalOverride.merchantReturnDays` | **Required** when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` | Days to return the product | Date, date with time or whole number |
 
 :::
 
 ::: details Inside `hasShippingService`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `handlingTime.duration.value` or `handlingTime.duration.maxValue`.
+- At least one of these is **required**: `shippingConditions.weight.minValue` or `shippingConditions.weight.maxValue`.
+- At least one of these is **required**: `shippingConditions.numItems.minValue` or `shippingConditions.numItems.maxValue`.
+- At least one of these is **required**: `shippingConditions.orderValue.minValue` or `shippingConditions.orderValue.maxValue`.
+- At least one of these is **required**: `shippingConditions.seasonalOverride.validFrom` or `shippingConditions.seasonalOverride.validThrough`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `shippingConditions` | Cost and time, by destination or order value | **Required** |  |
-| `name` | Name | Recommended |  |
-| `description` | Text about the item | Recommended |  |
-| `fulfillmentType` | Delivery or collection point | Recommended |  |
-| `handlingTime` | Time to prepare the parcel | Recommended |  |
-| `validForMemberTier` | Member tier it is for | Recommended |  |
-| `handlingTime.businessDays` | Days that count for the time | Recommended |  |
-| `handlingTime.cutoffTime` | Orders after this time count for the next day | Recommended |  |
-| `handlingTime.duration` | How long it lasts | Recommended |  |
-| `handlingTime.duration.unitCode` | Unit of the value | **Required** | One of `DAY`, `d` |
-| `handlingTime.duration.value` | The value | **Required**: this or `maxValue` |  |
-| `handlingTime.duration.maxValue` | Highest value | **Required**: this or `value`<br>**Not allowed** when `value` is given |  |
-| `handlingTime.duration.minValue` | Lowest value | **Not allowed** when `value` is given |  |
-| `shippingConditions.shippingRate` | Cost of shipping | **Not allowed** when `doesNotShip` is `true` |  |
-| `shippingConditions.transitTime` | Time on the way | **Not allowed** when `doesNotShip` is `true` |  |
-| `shippingConditions.shippingDestination.addressCountry` | Country | **Required** | Two-letter country code, such as `BR` |
-| `shippingConditions.shippingDestination.postalCode` | Postal code | **Not allowed** when `addressRegion` is given |  |
-| `shippingConditions.shippingOrigin.addressCountry` | Country | **Required** | Two-letter country code, such as `BR` |
-| `shippingConditions.shippingOrigin.postalCode` | Postal code | **Not allowed** when `addressRegion` is given |  |
-| `shippingConditions.weight.minValue` | Lowest value | **Required**: this or `maxValue` |  |
-| `shippingConditions.weight.maxValue` | Highest value | **Required**: this or `minValue` |  |
-| `shippingConditions.weight.unitCode` | Unit of the value | Optional | One of `LBR`, `KGM` |
-| `shippingConditions.numItems.minValue` | Lowest value | **Required**: this or `maxValue` |  |
-| `shippingConditions.numItems.maxValue` | Highest value | **Required**: this or `minValue` |  |
-| `shippingConditions.orderValue.currency` | Currency | **Required** |  |
-| `shippingConditions.orderValue.minValue` | Lowest value | **Required**: this or `maxValue` |  |
-| `shippingConditions.orderValue.maxValue` | Highest value | **Required**: this or `minValue` |  |
-| `shippingConditions.transitTime.businessDays` | Days that count for the time | Recommended |  |
-| `shippingConditions.transitTime.duration` | How long it lasts | Recommended |  |
-| `shippingConditions.seasonalOverride.validFrom` | First day it is valid | **Required**: this or `validThrough` | Full ISO 8601 date |
-| `shippingConditions.seasonalOverride.validThrough` | Last day it is valid | **Required**: this or `validFrom` | Full ISO 8601 date |
+| `shippingConditions` | **Required** | Cost and time, by destination or order value | `ShippingConditions` |
+| `name` | Recommended | Name | Text |
+| `description` | Recommended | Text about the item | Text or `TextObject` |
+| `fulfillmentType` | Recommended | Delivery or collection point | `FulfillmentTypeEnumeration` |
+| `handlingTime` | Recommended | Time to prepare the parcel | `QuantitativeValue` or `ServicePeriod` |
+| `validForMemberTier` | Recommended | Member tier it is for | `MemberProgramTier` |
+| `handlingTime.businessDays` | Recommended | Days that count for the time | `DayOfWeek` or `OpeningHoursSpecification` |
+| `handlingTime.cutoffTime` | Recommended | Orders after this time count for the next day | Time |
+| `handlingTime.duration` | Recommended | How long it lasts | `Duration` or `QuantitativeValue` |
+| `handlingTime.duration.unitCode` | **Required** | Unit of the value | One of `DAY`, `d` |
+| `handlingTime.duration.value` | **At least one**, see above | The value | True or false, number, `QualitativeValue`, `StructuredValue` or text |
+| `handlingTime.duration.maxValue` | **At least one**, see above<br>**Not allowed** when `value` is given | Highest value | Number |
+| `handlingTime.duration.minValue` | **Not allowed** when `value` is given | Lowest value | Number |
+| `shippingConditions.shippingRate` | **Not allowed** when `doesNotShip` is `true` | Cost of shipping | `MonetaryAmount` or `ShippingRateSettings` |
+| `shippingConditions.transitTime` | **Not allowed** when `doesNotShip` is `true` | Time on the way | `QuantitativeValue` or `ServicePeriod` |
+| `shippingConditions.shippingDestination.addressCountry` | **Required** | Country | Two-letter country code, such as `BR` |
+| `shippingConditions.shippingDestination.postalCode` | **Not allowed** when `addressRegion` is given | Postal code | Text |
+| `shippingConditions.shippingOrigin.addressCountry` | **Required** | Country | Two-letter country code, such as `BR` |
+| `shippingConditions.shippingOrigin.postalCode` | **Not allowed** when `addressRegion` is given | Postal code | Text |
+| `shippingConditions.weight.minValue` | **At least one**, see above | Lowest value | Number |
+| `shippingConditions.weight.maxValue` | **At least one**, see above | Highest value | Number |
+| `shippingConditions.weight.unitCode` | Optional | Unit of the value | One of `LBR`, `KGM` |
+| `shippingConditions.numItems.minValue` | **At least one**, see above | Lowest value | Number |
+| `shippingConditions.numItems.maxValue` | **At least one**, see above | Highest value | Number |
+| `shippingConditions.orderValue.currency` | **Required** | Currency | Text |
+| `shippingConditions.orderValue.minValue` | **At least one**, see above | Lowest value | Number |
+| `shippingConditions.orderValue.maxValue` | **At least one**, see above | Highest value | Number |
+| `shippingConditions.transitTime.businessDays` | Recommended | Days that count for the time | `DayOfWeek` or `OpeningHoursSpecification` |
+| `shippingConditions.transitTime.duration` | Recommended | How long it lasts | `Duration` or `QuantitativeValue` |
+| `shippingConditions.seasonalOverride.validFrom` | **At least one**, see above | First day it is valid | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `shippingConditions.seasonalOverride.validThrough` | **At least one**, see above | Last day it is valid | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
 
 :::
 
 ::: details Inside `hasShippingService.shippingConditions.shippingRate`, when it is `MonetaryAmount`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `value` or `maxValue`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `currency` | Currency | **Required** |  |
-| `value` | The value | **Required**: this or `maxValue` |  |
-| `maxValue` | Highest value | **Required**: this or `value`<br>**Not allowed** when `value` is given |  |
+| `currency` | **Required** | Currency | Text |
+| `value` | **At least one**, see above | The value | True or false, number, `QualitativeValue`, `StructuredValue` or text |
+| `maxValue` | **At least one**, see above<br>**Not allowed** when `value` is given | Highest value | Number |
 
 :::
 
 ::: details Inside `hasShippingService.shippingConditions.shippingRate`, when it is `ShippingRateSettings`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `orderPercentage` or `weightPercentage`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `orderPercentage` | Shipping as a fraction of the order value | **Required**: this or `weightPercentage` |  |
-| `weightPercentage` | Shipping as a fraction of the weight | **Required**: this or `orderPercentage` |  |
+| `orderPercentage` | **At least one**, see above | Shipping as a fraction of the order value | Number |
+| `weightPercentage` | **At least one**, see above | Shipping as a fraction of the weight | Number |
 
 :::
 
@@ -139,16 +151,16 @@ Inside `hasShippingService.shippingConditions.transitTime.duration`: the same ru
 
 ::: details Inside `hasMemberProgram`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `name` | Name | **Required** |  |
-| `description` | Text about the item | **Required** |  |
-| `hasTiers` | The levels of the program | **Required** |  |
-| `url` | Address of the page | Recommended | Absolute URL |
-| `hasTiers.name` | Name | **Required** |  |
-| `hasTiers.hasTierBenefit` | What members of the tier get | **Required** | One of `TierBenefitLoyaltyPoints`, `TierBenefitLoyaltyPrice` |
-| `hasTiers.hasTierRequirement` | What it takes to join the tier | Recommended |  |
-| `hasTiers.url` | Address of the page | Recommended | Absolute URL |
-| `hasTiers.membershipPointsEarned` | Points a member earns | Recommended when `hasTierBenefit` is `TierBenefitLoyaltyPoints` |  |
+| `name` | **Required** | Name | Text |
+| `description` | **Required** | Text about the item | Text or `TextObject` |
+| `hasTiers` | **Required** | The levels of the program | `MemberProgramTier` |
+| `url` | Recommended | Address of the page | Absolute URL |
+| `hasTiers.name` | **Required** | Name | Text |
+| `hasTiers.hasTierBenefit` | **Required** | What members of the tier get | One of `TierBenefitLoyaltyPoints`, `TierBenefitLoyaltyPrice` |
+| `hasTiers.hasTierRequirement` | Recommended | What it takes to join the tier | `CreditCard`, `MonetaryAmount`, text or `UnitPriceSpecification` |
+| `hasTiers.url` | Recommended | Address of the page | Absolute URL |
+| `hasTiers.membershipPointsEarned` | Recommended when `hasTierBenefit` is `TierBenefitLoyaltyPoints` | Points a member earns | Number or `QuantitativeValue` |
 
 :::

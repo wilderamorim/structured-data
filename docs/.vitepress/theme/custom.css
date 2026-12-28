@@ -25,7 +25,7 @@
 }
 
 .VPHome .vp-doc {
-  max-width: 960px;
+  max-width: 1152px;
   margin: 0 auto;
 }
 
@@ -66,6 +66,24 @@
 
 .vp-doc td:nth-child(4) {
   min-width: 220px;
+}
+
+/* On a phone the name of the property may break, so that its level is on the screen. */
+@media (max-width: 639px) {
+  .vp-doc td:first-child {
+    min-width: 116px;
+    max-width: 156px;
+  }
+
+  .vp-doc td:first-child code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .vp-doc td,
+  .vp-doc th {
+    padding: 8px 10px;
+  }
 }
 
 .vp-doc summary code {

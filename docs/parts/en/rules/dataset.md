@@ -1,22 +1,22 @@
 Generated from the rules of the `dataset` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/dataset), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `description` | Text about the item | **Required** | 50 to 5000 characters |
-| `name` | Name | **Required** |  |
-| `creator` | Who made it | Recommended |  |
-| `identifier` | A code that identifies it | Recommended |  |
-| `isAccessibleForFree` | Whether it is free to read or use | Recommended |  |
-| `keywords` | Search words | Recommended |  |
-| `license` | Page with the licence | Recommended | Absolute URL |
+| `description` | **Required** | Text about the item | 50 to 5000 characters |
+| `name` | **Required** | Name | Text |
+| `creator` | Recommended | Who made it | `Organization` or `Person` |
+| `identifier` | Recommended | A code that identifies it | `PropertyValue`, text or URL |
+| `isAccessibleForFree` | Recommended | Whether it is free to read or use | True or false |
+| `keywords` | Recommended | Search words | `DefinedTerm`, text or URL |
+| `license` | Recommended | Page with the licence | Absolute URL |
 
 ::: details Inside `creator`
 
 Plain text is accepted too. When it is a node:
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `name` | Name | Recommended |  |
+| `name` | Recommended | Name | Text |
 
 :::
 
@@ -24,9 +24,9 @@ Plain text is accepted too. When it is a node:
 
 Plain text is accepted too. When it is a node:
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `name` | Name | Recommended |  |
+| `name` | Recommended | Name | Text |
 
 :::
 
@@ -34,10 +34,10 @@ Plain text is accepted too. When it is a node:
 
 Plain text is accepted too. When it is a node:
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `name` | Name | **Required** |  |
-| `description` | Text about the item | **Required** | 50 to 5000 characters |
+| `name` | **Required** | Name | Text |
+| `description` | **Required** | Text about the item | 50 to 5000 characters |
 
 :::
 
@@ -45,18 +45,18 @@ Plain text is accepted too. When it is a node:
 
 Plain text is accepted too. When it is a node:
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `name` | Name | **Required** |  |
-| `description` | Text about the item | **Required** | 50 to 5000 characters |
+| `name` | **Required** | Name | Text |
+| `description` | **Required** | Text about the item | 50 to 5000 characters |
 
 :::
 
 ::: details Inside `distribution`, when it is `DataDownload`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `contentUrl` | Address of the file itself | **Required** | Absolute URL |
-| `encodingFormat` | File format, such as CSV | Recommended |  |
+| `contentUrl` | **Required** | Address of the file itself | Absolute URL |
+| `encodingFormat` | Recommended | File format, such as CSV | Text or URL |
 
 :::

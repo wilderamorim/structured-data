@@ -1,18 +1,20 @@
 Generated from the rules of the `employer-rating` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/employer-rating), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `ratingCount` or `reviewCount`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `itemReviewed` | What was rated | **Required** |  |
-| `ratingValue` | The rating | **Required** |  |
-| `bestRating` | Top of the rating scale, 5 when left out | Recommended | Number |
-| `worstRating` | Bottom of the rating scale, 1 when left out | Recommended | Number |
-| `ratingCount` | How many ratings there are | **Required**: this or `reviewCount` | Number |
-| `reviewCount` | How many written reviews there are | **Required**: this or `ratingCount` | Number |
+| `itemReviewed` | **Required** | What was rated | `Thing` |
+| `ratingValue` | **Required** | The rating | Number or text |
+| `bestRating` | Recommended | Top of the rating scale, 5 when left out | Number |
+| `worstRating` | Recommended | Bottom of the rating scale, 1 when left out | Number |
+| `ratingCount` | **At least one**, see above | How many ratings there are | Number |
+| `reviewCount` | **At least one**, see above | How many written reviews there are | Number |
 
 ::: details Inside `itemReviewed`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `name` | Name | **Required** |  |
+| `name` | **Required** | Name | Text |
 
 :::

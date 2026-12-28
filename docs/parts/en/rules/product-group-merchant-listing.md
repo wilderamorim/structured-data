@@ -1,157 +1,168 @@
 Generated from the rules of the `product-group-merchant-listing` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/product-variants), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+- At least one of these is recommended: `productGroupID` or `hasVariant.inProductGroupWithID`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `name` | Name | **Required** |  |
-| `aggregateRating` | Average of the ratings on the page | Recommended |  |
-| `brand` | Brand | Recommended |  |
-| `description` | Text about the item | Recommended |  |
-| `hasAdultConsideration` | Marks a product for adults | Recommended |  |
-| `hasVariant` | The variants of the product | Recommended |  |
-| `review` | Reviews shown on the page | Recommended |  |
-| `variesBy` | What changes between variants | Recommended | One of `color`, `size`, `suggestedAge`, `suggestedGender`, `material`, `pattern` |
-| `productGroupID` | Your code for the whole group | Recommended: this or `hasVariant.inProductGroupWithID` |  |
-| `hasVariant.inProductGroupWithID` | Id of the group of variants | Recommended: this or `productGroupID` |  |
+| `name` | **Required** | Name | Text |
+| `aggregateRating` | Recommended | Average of the ratings on the page | `AggregateRating` |
+| `brand` | Recommended | Brand | `Brand` or `Organization` |
+| `description` | Recommended | Text about the item | Text or `TextObject` |
+| `hasAdultConsideration` | Recommended | Marks a product for adults | `AdultOrientedEnumeration` |
+| `hasVariant` | Recommended | The variants of the product | `Product` |
+| `review` | Recommended | Reviews shown on the page | `Review` |
+| `variesBy` | Recommended | What changes between variants | One of `color`, `size`, `suggestedAge`, `suggestedGender`, `material`, `pattern` |
+| `productGroupID` | At least one recommended, see above | Your code for the whole group | Text |
+| `hasVariant.inProductGroupWithID` | At least one recommended, see above | Id of the group of variants | Text |
 
 ::: details Inside `brand`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `name` | Name | Recommended |  |
+| `name` | Recommended | Name | Text |
 
 :::
 
 ::: details Inside `aggregateRating`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `ratingCount` or `reviewCount`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `ratingValue` | The rating | **Required** |  |
-| `bestRating` | Top of the rating scale, 5 when left out | Recommended |  |
-| `worstRating` | Bottom of the rating scale, 1 when left out | Recommended |  |
-| `ratingCount` | How many ratings there are | **Required**: this or `reviewCount` |  |
-| `reviewCount` | How many written reviews there are | **Required**: this or `ratingCount` |  |
+| `ratingValue` | **Required** | The rating | Number or text |
+| `bestRating` | Recommended | Top of the rating scale, 5 when left out | Number or text |
+| `worstRating` | Recommended | Bottom of the rating scale, 1 when left out | Number or text |
+| `ratingCount` | **At least one**, see above | How many ratings there are | Whole number |
+| `reviewCount` | **At least one**, see above | How many written reviews there are | Whole number |
 
 :::
 
 ::: details Inside `review`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `reviewRating`, `positiveNotes` or `negativeNotes`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `author` | Who wrote it | **Required** |  |
-| `datePublished` | When it was published | Recommended | Full ISO 8601 date |
-| `reviewRating` | The rating given | **Required**: this or `positiveNotes`, `negativeNotes` |  |
-| `positiveNotes` | Points in favor, in an editorial review | **Required**: this or `reviewRating`, `negativeNotes` |  |
-| `negativeNotes` | Points against, in an editorial review | **Required**: this or `reviewRating`, `positiveNotes` |  |
-| `author.name` | Name | **Required** | Shorter than 100 characters |
-| `negativeNotes.itemListElement` | The items, in order | **Required** | At least 2 items when `positiveNotes` is missing |
-| `positiveNotes.itemListElement` | The items, in order | **Required** | At least 2 items when `negativeNotes` is missing |
-| `reviewRating.ratingValue` | The rating | **Required** |  |
-| `reviewRating.bestRating` | Top of the rating scale, 5 when left out | Recommended |  |
-| `reviewRating.worstRating` | Bottom of the rating scale, 1 when left out | Recommended |  |
-| `positiveNotes.itemListElement.name` | Text of the item | **Required** |  |
-| `positiveNotes.itemListElement.position` | Place in the list, starting at 1 | Recommended |  |
-| `negativeNotes.itemListElement.name` | Text of the item | **Required** |  |
-| `negativeNotes.itemListElement.position` | Place in the list, starting at 1 | Recommended |  |
+| `author` | **Required** | Who wrote it | `Organization` or `Person` |
+| `datePublished` | Recommended | When it was published | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `reviewRating` | **At least one**, see above | The rating given | `Rating` |
+| `positiveNotes` | **At least one**, see above | Points in favor, in an editorial review | `ItemList`, `ListItem`, text or `WebContent` |
+| `negativeNotes` | **At least one**, see above | Points against, in an editorial review | `ItemList`, `ListItem`, text or `WebContent` |
+| `author.name` | **Required** | Name | Shorter than 100 characters |
+| `negativeNotes.itemListElement` | **Required** | The items, in order | At least 2 items when `positiveNotes` is missing |
+| `positiveNotes.itemListElement` | **Required** | The items, in order | At least 2 items when `negativeNotes` is missing |
+| `reviewRating.ratingValue` | **Required** | The rating | Number or text |
+| `reviewRating.bestRating` | Recommended | Top of the rating scale, 5 when left out | Number or text |
+| `reviewRating.worstRating` | Recommended | Bottom of the rating scale, 1 when left out | Number or text |
+| `positiveNotes.itemListElement.name` | **Required** | Text of the item | Text |
+| `positiveNotes.itemListElement.position` | Recommended | Place in the list, starting at 1 | Whole number or text |
+| `negativeNotes.itemListElement.name` | **Required** | Text of the item | Text |
+| `negativeNotes.itemListElement.position` | Recommended | Place in the list, starting at 1 | Whole number or text |
 
 :::
 
 ::: details Inside `hasVariant`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `name` or `url`.
+- At least one of these is recommended: `sku`, `gtin`, `gtin8`, `gtin12`, `gtin13` or `gtin14` when `name` is given.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `name` | Name | **Required**: this or `url` |  |
-| `url` | Address of the page | **Required**: this or `name` | Absolute URL |
-| `sku` | Your own code of the product | Recommended: this or `gtin`, `gtin8`, `gtin12`, `gtin13`, `gtin14` when `name` is given | No spaces |
-| `offers` | Price and availability | Recommended when `name` is given<br>**Required** when `name` is given |  |
-| `gtin` | Barcode number, of any length | Recommended: this or `sku`, `gtin8`, `gtin12`, `gtin13`, `gtin14` when `name` is given |  |
-| `gtin8` | Barcode number of 8 digits | Recommended: this or `sku`, `gtin`, `gtin12`, `gtin13`, `gtin14` when `name` is given |  |
-| `gtin12` | Barcode number of 12 digits (UPC) | Recommended: this or `sku`, `gtin`, `gtin8`, `gtin13`, `gtin14` when `name` is given |  |
-| `gtin13` | Barcode number of 13 digits (EAN) | Recommended: this or `sku`, `gtin`, `gtin8`, `gtin12`, `gtin14` when `name` is given |  |
-| `gtin14` | Barcode number of 14 digits | Recommended: this or `sku`, `gtin`, `gtin8`, `gtin12`, `gtin13` when `name` is given |  |
-| `image` | Image address, or an image node | **Required** when `name` is given | Absolute URL |
-| `brand.name` | Name | **Required** |  |
-| `audience.suggestedGender` | Gender the product is for | Recommended |  |
-| `size` | Size | Optional | Plain text is accepted too |
-| `size.name` | Name | Recommended |  |
-| `size.sizeGroup` | Size group, such as plus size | Recommended |  |
-| `size.sizeSystem` | Size system of a country | Recommended |  |
-| `hasCertification.issuedBy` | Who issued it | **Required** |  |
-| `hasCertification.name` | Name | **Required** |  |
-| `hasCertification.certificationIdentification` | Code of the certification | Recommended |  |
-| `hasCertification.certificationRating` | Grade given by the certification | Recommended |  |
-| `hasCertification.issuedBy.name` | Name | **Required** |  |
-| `hasCertification.certificationRating.ratingValue` | The rating | **Required** |  |
-| `subjectOf.encoding` | The 3D file | **Required** |  |
-| `subjectOf.encoding.contentUrl` | Address of the file itself | **Required** | Absolute URL |
+| `name` | **At least one**, see above | Name | Text |
+| `url` | **At least one**, see above | Address of the page | Absolute URL |
+| `sku` | At least one recommended, see above | Your own code of the product | No spaces |
+| `offers` | Recommended when `name` is given<br>**Required** when `name` is given | Price and availability | `Demand` or `Offer` |
+| `gtin` | At least one recommended, see above | Barcode number, of any length | Text or URL |
+| `gtin8` | At least one recommended, see above | Barcode number of 8 digits | Text |
+| `gtin12` | At least one recommended, see above | Barcode number of 12 digits (UPC) | Text |
+| `gtin13` | At least one recommended, see above | Barcode number of 13 digits (EAN) | Text |
+| `gtin14` | At least one recommended, see above | Barcode number of 14 digits | Text |
+| `image` | **Required** when `name` is given | Image address, or an image node | Absolute URL |
+| `brand.name` | **Required** | Name | Text |
+| `audience.suggestedGender` | Recommended | Gender the product is for | `GenderType` or text |
+| `size` | Optional | Size | Plain text is accepted too |
+| `size.name` | Recommended | Name | Text |
+| `size.sizeGroup` | Recommended | Size group, such as plus size | `SizeGroupEnumeration` or text |
+| `size.sizeSystem` | Recommended | Size system of a country | `SizeSystemEnumeration` or text |
+| `hasCertification.issuedBy` | **Required** | Who issued it | `Organization` |
+| `hasCertification.name` | **Required** | Name | Text |
+| `hasCertification.certificationIdentification` | Recommended | Code of the certification | `DefinedTerm` or text |
+| `hasCertification.certificationRating` | Recommended | Grade given by the certification | `Rating` |
+| `hasCertification.issuedBy.name` | **Required** | Name | Text |
+| `hasCertification.certificationRating.ratingValue` | **Required** | The rating | Number or text |
+| `subjectOf.encoding` | **Required** | The 3D file | `MediaObject` |
+| `subjectOf.encoding.contentUrl` | **Required** | Address of the file itself | Absolute URL |
 
 :::
 
 ::: details Inside `hasVariant.offers`, when it is `Offer`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `shippingDetails.shippingRate.value` or `shippingDetails.shippingRate.maxValue`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `availability` | Whether it can be bought now | Recommended | One of `BackOrder`, `Discontinued`, `InStock`, `InStoreOnly`, `LimitedAvailability`, `OnlineOnly`, `OutOfStock`, `PreOrder`, `PreSale`, `SoldOut` |
-| `hasMerchantReturnPolicy` | Return policy | Recommended |  |
-| `itemCondition` | New, used or refurbished | Recommended | One of `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
-| `priceValidUntil` | Last day of the price | Recommended | Full ISO 8601 date |
-| `shippingDetails` | How this offer ships | Recommended |  |
-| `url` | Address of the page | Recommended | Absolute URL |
-| `validFrom` | First day it is valid | Recommended | Full ISO 8601 date |
-| `validThrough` | Last day it is valid | Recommended | Full ISO 8601 date |
-| `price` | Price | **Required** when no `priceSpecification` has the price without a `priceType` or a member tier | Greater than 0 |
-| `priceCurrency` | Currency of the price | **Required** when `price` is given | Three-letter currency code, such as `BRL` |
-| `priceSpecification.validFrom` | First day it is valid | Optional | Full ISO 8601 date |
-| `priceSpecification.validThrough` | Last day it is valid | Optional | Full ISO 8601 date |
-| `priceSpecification.price` | Price | **Required** when `membershipPointsEarned` is missing | Greater than 0 |
-| `priceSpecification.priceCurrency` | Currency of the price | **Required** when `price` is given | Three-letter currency code, such as `BRL` |
-| `priceSpecification.priceType` | Kind of price, such as the one before a sale | Optional | One of `StrikethroughPrice`, `ListPrice` |
-| `priceSpecification.validForMemberTier` | Member tier it is for | **Required** when `membershipPointsEarned` is given |  |
-| `priceSpecification.referenceQuantity.value` | The value | **Required** |  |
-| `priceSpecification.referenceQuantity.unitCode` | Unit of the value | **Required** |  |
-| `priceSpecification.referenceQuantity.valueReference` | Unit the price is compared by | Recommended |  |
-| `priceSpecification.referenceQuantity.valueReference.value` | The value | **Required** |  |
-| `priceSpecification.referenceQuantity.valueReference.unitCode` | Unit of the value | **Required** |  |
-| `hasMerchantReturnPolicy.applicableCountry` | Countries where the policy is valid | **Required** | Two-letter country code, such as `BR` |
-| `hasMerchantReturnPolicy.returnPolicyCategory` | Whether returns are accepted and for how long | **Required** | One of `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
-| `hasMerchantReturnPolicy.itemCondition` | New, used or refurbished | Optional | One of `DamagedCondition`, `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
-| `hasMerchantReturnPolicy.returnMethod` | By mail, in the store or at a kiosk | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | One of `ReturnAtKiosk`, `ReturnByMail`, `ReturnInStore` |
-| `hasMerchantReturnPolicy.returnFees` | Who pays for the return | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
-| `hasMerchantReturnPolicy.refundType` | Refund, credit or exchange | Optional | One of `ExchangeRefund`, `FullRefund`, `StoreCreditRefund` |
-| `hasMerchantReturnPolicy.returnLabelSource` | Where the return label comes from | Optional | One of `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
-| `hasMerchantReturnPolicy.customerRemorseReturnFees` | Who pays when the customer changes their mind | Optional | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
-| `hasMerchantReturnPolicy.customerRemorseReturnLabelSource` | Where the label comes from in that case | Optional | One of `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
-| `hasMerchantReturnPolicy.itemDefectReturnFees` | Who pays when the product is defective | Optional | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
-| `hasMerchantReturnPolicy.itemDefectReturnLabelSource` | Where the label comes from in that case | Optional | One of `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
-| `hasMerchantReturnPolicy.returnPolicySeasonalOverride.returnPolicyCategory` | Whether returns are accepted and for how long | Optional | One of `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
-| `hasMerchantReturnPolicy.merchantReturnDays` | Days to return the product | **Required** when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` |  |
-| `hasMerchantReturnPolicy.returnShippingFeesAmount` | Shipping the customer pays | **Required** when `returnFees` is `ReturnShippingFees`<br>**Not allowed** when `returnFees` is `FreeReturn` or `ReturnFeesCustomerResponsibility` |  |
-| `hasMerchantReturnPolicy.customerRemorseReturnShippingFeesAmount` | Shipping charged in that case | **Required** when `customerRemorseReturnFees` is `ReturnShippingFees`<br>**Not allowed** when `customerRemorseReturnFees` is `FreeReturn` or `ReturnFeesCustomerResponsibility` |  |
-| `hasMerchantReturnPolicy.itemDefectReturnShippingFeesAmount` | Shipping charged in that case | **Required** when `itemDefectReturnFees` is `ReturnShippingFees`<br>**Not allowed** when `itemDefectReturnFees` is `FreeReturn` or `ReturnFeesCustomerResponsibility` |  |
-| `shippingDetails.deliveryTime` | How long delivery takes | **Required** when `hasShippingService` is missing |  |
-| `shippingDetails.shippingDestination` | Where it is delivered | **Required** when `hasShippingService` is missing |  |
-| `shippingDetails.shippingRate` | Cost of shipping | **Required** when `hasShippingService` is missing |  |
-| `shippingDetails.deliveryTime.handlingTime` | Time to prepare the parcel | Recommended |  |
-| `shippingDetails.deliveryTime.transitTime` | Time on the way | Recommended |  |
-| `shippingDetails.deliveryTime.handlingTime.minValue` | Lowest value | **Required** |  |
-| `shippingDetails.deliveryTime.handlingTime.maxValue` | Highest value | **Required** |  |
-| `shippingDetails.deliveryTime.handlingTime.unitCode` | Unit of the value | **Required** | One of `DAY`, `d` |
-| `shippingDetails.deliveryTime.transitTime.minValue` | Lowest value | **Required** |  |
-| `shippingDetails.deliveryTime.transitTime.maxValue` | Highest value | **Required** |  |
-| `shippingDetails.deliveryTime.transitTime.unitCode` | Unit of the value | **Required** | One of `DAY`, `d` |
-| `shippingDetails.shippingDestination.addressCountry` | Country | **Required** | Two-letter country code, such as `BR` |
-| `shippingDetails.shippingDestination.postalCode` | Postal code | **Not allowed** when `addressRegion` is given |  |
-| `shippingDetails.shippingRate.currency` | Currency | **Required** |  |
-| `shippingDetails.shippingRate.value` | The value | **Required**: this or `maxValue` |  |
-| `shippingDetails.shippingRate.maxValue` | Highest value | **Required**: this or `value` |  |
+| `availability` | Recommended | Whether it can be bought now | One of `BackOrder`, `Discontinued`, `InStock`, `InStoreOnly`, `LimitedAvailability`, `OnlineOnly`, `OutOfStock`, `PreOrder`, `PreSale`, `SoldOut` |
+| `hasMerchantReturnPolicy` | Recommended | Return policy | `MerchantReturnPolicy` |
+| `itemCondition` | Recommended | New, used or refurbished | One of `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
+| `priceValidUntil` | Recommended | Last day of the price | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `shippingDetails` | Recommended | How this offer ships | `OfferShippingDetails` |
+| `url` | Recommended | Address of the page | Absolute URL |
+| `validFrom` | Recommended | First day it is valid | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `validThrough` | Recommended | Last day it is valid | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `price` | **Required** when no `priceSpecification` has the price without a `priceType` or a member tier | Price | Greater than 0 |
+| `priceCurrency` | **Required** when `price` is given | Currency of the price | Three-letter currency code, such as `BRL` |
+| `priceSpecification.validFrom` | Optional | First day it is valid | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `priceSpecification.validThrough` | Optional | Last day it is valid | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `priceSpecification.price` | **Required** when `membershipPointsEarned` is missing | Price | Greater than 0 |
+| `priceSpecification.priceCurrency` | **Required** when `price` is given | Currency of the price | Three-letter currency code, such as `BRL` |
+| `priceSpecification.priceType` | Optional | Kind of price, such as the one before a sale | One of `StrikethroughPrice`, `ListPrice` |
+| `priceSpecification.validForMemberTier` | **Required** when `membershipPointsEarned` is given | Member tier it is for | `MemberProgramTier` |
+| `priceSpecification.referenceQuantity.value` | **Required** | The value | True or false, number, `QualitativeValue`, `StructuredValue` or text |
+| `priceSpecification.referenceQuantity.unitCode` | **Required** | Unit of the value | Text or URL |
+| `priceSpecification.referenceQuantity.valueReference` | Recommended | Unit the price is compared by | `DefinedTerm`, `Enumeration`, `MeasurementTypeEnumeration`, `PropertyValue`, `QualitativeValue`, `QuantitativeValue`, `StructuredValue` or text |
+| `priceSpecification.referenceQuantity.valueReference.value` | **Required** | The value | True or false, number, `QualitativeValue`, `StructuredValue` or text |
+| `priceSpecification.referenceQuantity.valueReference.unitCode` | **Required** | Unit of the value | Text or URL |
+| `hasMerchantReturnPolicy.applicableCountry` | **Required** | Countries where the policy is valid | Two-letter country code, such as `BR` |
+| `hasMerchantReturnPolicy.returnPolicyCategory` | **Required** | Whether returns are accepted and for how long | One of `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
+| `hasMerchantReturnPolicy.itemCondition` | Optional | New, used or refurbished | One of `DamagedCondition`, `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
+| `hasMerchantReturnPolicy.returnMethod` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | By mail, in the store or at a kiosk | One of `ReturnAtKiosk`, `ReturnByMail`, `ReturnInStore` |
+| `hasMerchantReturnPolicy.returnFees` | Recommended when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` or `MerchantReturnUnlimitedWindow` | Who pays for the return | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `hasMerchantReturnPolicy.refundType` | Optional | Refund, credit or exchange | One of `ExchangeRefund`, `FullRefund`, `StoreCreditRefund` |
+| `hasMerchantReturnPolicy.returnLabelSource` | Optional | Where the return label comes from | One of `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
+| `hasMerchantReturnPolicy.customerRemorseReturnFees` | Optional | Who pays when the customer changes their mind | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `hasMerchantReturnPolicy.customerRemorseReturnLabelSource` | Optional | Where the label comes from in that case | One of `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
+| `hasMerchantReturnPolicy.itemDefectReturnFees` | Optional | Who pays when the product is defective | One of `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `hasMerchantReturnPolicy.itemDefectReturnLabelSource` | Optional | Where the label comes from in that case | One of `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
+| `hasMerchantReturnPolicy.returnPolicySeasonalOverride.returnPolicyCategory` | Optional | Whether returns are accepted and for how long | One of `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
+| `hasMerchantReturnPolicy.merchantReturnDays` | **Required** when `returnPolicyCategory` is `MerchantReturnFiniteReturnWindow` | Days to return the product | Date, date with time or whole number |
+| `hasMerchantReturnPolicy.returnShippingFeesAmount` | **Required** when `returnFees` is `ReturnShippingFees`<br>**Not allowed** when `returnFees` is `FreeReturn` or `ReturnFeesCustomerResponsibility` | Shipping the customer pays | `MonetaryAmount` |
+| `hasMerchantReturnPolicy.customerRemorseReturnShippingFeesAmount` | **Required** when `customerRemorseReturnFees` is `ReturnShippingFees`<br>**Not allowed** when `customerRemorseReturnFees` is `FreeReturn` or `ReturnFeesCustomerResponsibility` | Shipping charged in that case | `MonetaryAmount` |
+| `hasMerchantReturnPolicy.itemDefectReturnShippingFeesAmount` | **Required** when `itemDefectReturnFees` is `ReturnShippingFees`<br>**Not allowed** when `itemDefectReturnFees` is `FreeReturn` or `ReturnFeesCustomerResponsibility` | Shipping charged in that case | `MonetaryAmount` |
+| `shippingDetails.deliveryTime` | **Required** when `hasShippingService` is missing | How long delivery takes | `ShippingDeliveryTime` |
+| `shippingDetails.shippingDestination` | **Required** when `hasShippingService` is missing | Where it is delivered | `DefinedRegion` |
+| `shippingDetails.shippingRate` | **Required** when `hasShippingService` is missing | Cost of shipping | `MonetaryAmount` or `ShippingRateSettings` |
+| `shippingDetails.deliveryTime.handlingTime` | Recommended | Time to prepare the parcel | `QuantitativeValue` or `ServicePeriod` |
+| `shippingDetails.deliveryTime.transitTime` | Recommended | Time on the way | `QuantitativeValue` or `ServicePeriod` |
+| `shippingDetails.deliveryTime.handlingTime.minValue` | **Required** | Lowest value | Number |
+| `shippingDetails.deliveryTime.handlingTime.maxValue` | **Required** | Highest value | Number |
+| `shippingDetails.deliveryTime.handlingTime.unitCode` | **Required** | Unit of the value | One of `DAY`, `d` |
+| `shippingDetails.deliveryTime.transitTime.minValue` | **Required** | Lowest value | Number |
+| `shippingDetails.deliveryTime.transitTime.maxValue` | **Required** | Highest value | Number |
+| `shippingDetails.deliveryTime.transitTime.unitCode` | **Required** | Unit of the value | One of `DAY`, `d` |
+| `shippingDetails.shippingDestination.addressCountry` | **Required** | Country | Two-letter country code, such as `BR` |
+| `shippingDetails.shippingDestination.postalCode` | **Not allowed** when `addressRegion` is given | Postal code | Text |
+| `shippingDetails.shippingRate.currency` | **Required** | Currency | Text |
+| `shippingDetails.shippingRate.value` | **At least one**, see above | The value | True or false, number, `QualitativeValue`, `StructuredValue` or text |
+| `shippingDetails.shippingRate.maxValue` | **At least one**, see above | Highest value | Number |
 
 :::
 
 ::: details Inside `hasVariant.offers`, when it is `AggregateOffer`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `price` | Price | **Required** |  |
-| `priceCurrency` | Currency of the price | **Required** |  |
+| `price` | **Required** | Price | Number or text |
+| `priceCurrency` | **Required** | Currency of the price | Text |
 
 :::
 

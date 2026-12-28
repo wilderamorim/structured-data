@@ -1,45 +1,45 @@
 Gerado das regras do perfil `food-establishment`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/local-business), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `address` | Endereço postal | **Obrigatória** |  |
-| `name` | Nome | **Obrigatória** |  |
-| `geo` | Coordenadas | Recomendada |  |
-| `openingHoursSpecification` | Horários de funcionamento | Recomendada |  |
-| `priceRange` | Faixa de preço, como $$ | Recomendada | Menos de 100 caracteres |
-| `telephone` | Telefone, com país e DDD | Recomendada |  |
-| `url` | Endereço da página | Recomendada | URL absoluta |
-| `menu` | Endereço do cardápio | Recomendada | URL absoluta |
-| `servesCuisine` | Tipo de comida | Recomendada |  |
+| `address` | **Obrigatória** | Endereço postal | `PostalAddress` ou texto |
+| `name` | **Obrigatória** | Nome | Texto |
+| `geo` | Recomendada | Coordenadas | `GeoCoordinates` ou `GeoShape` |
+| `openingHoursSpecification` | Recomendada | Horários de funcionamento | `OpeningHoursSpecification` |
+| `priceRange` | Recomendada | Faixa de preço, como $$ | Menos de 100 caracteres |
+| `telephone` | Recomendada | Telefone, com país e DDD | Texto |
+| `url` | Recomendada | Endereço da página | URL absoluta |
+| `menu` | Recomendada | Endereço do cardápio | URL absoluta |
+| `servesCuisine` | Recomendada | Tipo de comida | Texto |
 
 ::: details Dentro de `openingHoursSpecification`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `opens` | Horário de abertura | Recomendada | Horário, como `08:00` |
-| `closes` | Horário de fechamento | Recomendada | Horário, como `08:00` |
-| `validFrom` | Primeiro dia de validade | Opcional | Data ISO 8601 completa |
-| `validThrough` | Último dia de validade | Opcional | Data ISO 8601 completa |
-| `dayOfWeek` | Dias da semana | Recomendada quando `validFrom` não é informada | Um destes: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`, `PublicHolidays` |
+| `opens` | Recomendada | Horário de abertura | Horário, como `08:00` |
+| `closes` | Recomendada | Horário de fechamento | Horário, como `08:00` |
+| `validFrom` | Opcional | Primeiro dia de validade | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `validThrough` | Opcional | Último dia de validade | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `dayOfWeek` | Recomendada quando `validFrom` não é informada | Dias da semana | Um destes: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`, `PublicHolidays` |
 
 :::
 
 ::: details Dentro de `geo`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `latitude` | Latitude | Recomendada | Número |
-| `longitude` | Longitude | Recomendada | Número |
+| `latitude` | Recomendada | Latitude | Número |
+| `longitude` | Recomendada | Longitude | Número |
 
 :::
 
 ::: details Dentro de `department`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | **Obrigatória** |  |
-| `menu` | Endereço do cardápio | Opcional | URL absoluta |
-| `priceRange` | Faixa de preço, como $$ | Opcional | Menos de 100 caracteres |
+| `name` | **Obrigatória** | Nome | Texto |
+| `menu` | Opcional | Endereço do cardápio | URL absoluta |
+| `priceRange` | Opcional | Faixa de preço, como $$ | Menos de 100 caracteres |
 
 :::
 
@@ -49,113 +49,125 @@ Dentro de `department.geo`: as mesmas regras de `geo`.
 
 ::: details Dentro de `aggregateRating`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `ratingCount` ou `reviewCount`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `ratingValue` | A nota | **Obrigatória** |  |
-| `bestRating` | Nota máxima da escala, 5 quando não informada | Recomendada |  |
-| `worstRating` | Nota mínima da escala, 1 quando não informada | Recomendada |  |
-| `ratingCount` | Quantas notas existem | **Obrigatória**: esta ou `reviewCount` |  |
-| `reviewCount` | Quantas avaliações escritas existem | **Obrigatória**: esta ou `ratingCount` |  |
+| `ratingValue` | **Obrigatória** | A nota | Número ou texto |
+| `bestRating` | Recomendada | Nota máxima da escala, 5 quando não informada | Número ou texto |
+| `worstRating` | Recomendada | Nota mínima da escala, 1 quando não informada | Número ou texto |
+| `ratingCount` | **Pelo menos uma**, veja acima | Quantas notas existem | Número inteiro |
+| `reviewCount` | **Pelo menos uma**, veja acima | Quantas avaliações escritas existem | Número inteiro |
 
 :::
 
 ::: details Dentro de `review`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `author` | Quem escreveu | **Obrigatória** |  |
-| `reviewRating` | A nota dada | **Obrigatória** |  |
-| `datePublished` | Quando foi publicado | Recomendada | Data ISO 8601 completa |
-| `author.name` | Nome | **Obrigatória** | Menos de 100 caracteres |
-| `reviewRating.ratingValue` | A nota | **Obrigatória** |  |
-| `reviewRating.bestRating` | Nota máxima da escala, 5 quando não informada | Recomendada |  |
-| `reviewRating.worstRating` | Nota mínima da escala, 1 quando não informada | Recomendada |  |
+| `author` | **Obrigatória** | Quem escreveu | `Organization` ou `Person` |
+| `reviewRating` | **Obrigatória** | A nota dada | `Rating` |
+| `datePublished` | Recomendada | Quando foi publicado | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `author.name` | **Obrigatória** | Nome | Menos de 100 caracteres |
+| `reviewRating.ratingValue` | **Obrigatória** | A nota | Número ou texto |
+| `reviewRating.bestRating` | Recomendada | Nota máxima da escala, 5 quando não informada | Número ou texto |
+| `reviewRating.worstRating` | Recomendada | Nota mínima da escala, 1 quando não informada | Número ou texto |
 
 :::
 
 ::: details Dentro de `hasMerchantReturnPolicy`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `merchantReturnLink` | Página com a política de devolução | Opcional | URL absoluta |
-| `applicableCountry` | Países em que a política vale | **Obrigatória** quando `merchantReturnLink` não é informada | Código do país com duas letras, como `BR` |
-| `returnPolicyCountry` | País para onde o produto volta | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Código do país com duas letras, como `BR` |
-| `returnPolicyCategory` | Se aceita devolução e por quanto tempo | **Obrigatória** quando `merchantReturnLink` não é informada | Um destes: `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
-| `itemCondition` | Novo, usado ou recondicionado | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Um destes: `DamagedCondition`, `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
-| `returnMethod` | Pelo correio, na loja ou em quiosque | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Um destes: `ReturnAtKiosk`, `ReturnByMail`, `ReturnInStore` |
-| `returnFees` | Quem paga a devolução | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
-| `refundType` | Reembolso, crédito ou troca | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Um destes: `ExchangeRefund`, `FullRefund`, `StoreCreditRefund` |
-| `returnLabelSource` | De onde vem a etiqueta de devolução | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
-| `customerRemorseReturnFees` | Quem paga quando o cliente se arrepende | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
-| `customerRemorseReturnLabelSource` | De onde vem a etiqueta nesse caso | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
-| `itemDefectReturnFees` | Quem paga quando o produto tem defeito | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
-| `itemDefectReturnLabelSource` | De onde vem a etiqueta nesse caso | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
-| `returnPolicySeasonalOverride.returnPolicyCategory` | Se aceita devolução e por quanto tempo | **Obrigatória** | Um destes: `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
-| `merchantReturnDays` | Dias para devolver o produto | **Obrigatória** quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` |  |
-| `restockingFee` | Taxa descontada do reembolso | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` |  |
-| `returnShippingFeesAmount` | Frete que o cliente paga | **Obrigatória** quando `returnFees` é `ReturnShippingFees`<br>**Não permitida** quando `returnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` |  |
-| `customerRemorseReturnShippingFeesAmount` | Frete cobrado nesse caso | **Obrigatória** quando `customerRemorseReturnFees` é `ReturnShippingFees`<br>**Não permitida** quando `customerRemorseReturnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` |  |
-| `itemDefectReturnShippingFeesAmount` | Frete cobrado nesse caso | **Obrigatória** quando `itemDefectReturnFees` é `ReturnShippingFees`<br>**Não permitida** quando `itemDefectReturnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` |  |
-| `returnPolicySeasonalOverride.startDate` | Quando começa | Recomendada | Data ISO 8601 completa |
-| `returnPolicySeasonalOverride.endDate` | Quando termina | Recomendada | Data ISO 8601 completa |
-| `returnPolicySeasonalOverride.merchantReturnDays` | Dias para devolver o produto | **Obrigatória** quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` |  |
+| `merchantReturnLink` | Opcional | Página com a política de devolução | URL absoluta |
+| `applicableCountry` | **Obrigatória** quando `merchantReturnLink` não é informada | Países em que a política vale | Código do país com duas letras, como `BR` |
+| `returnPolicyCountry` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | País para onde o produto volta | Código do país com duas letras, como `BR` |
+| `returnPolicyCategory` | **Obrigatória** quando `merchantReturnLink` não é informada | Se aceita devolução e por quanto tempo | Um destes: `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
+| `itemCondition` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Novo, usado ou recondicionado | Um destes: `DamagedCondition`, `NewCondition`, `RefurbishedCondition`, `UsedCondition` |
+| `returnMethod` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Pelo correio, na loja ou em quiosque | Um destes: `ReturnAtKiosk`, `ReturnByMail`, `ReturnInStore` |
+| `returnFees` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Quem paga a devolução | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `refundType` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Reembolso, crédito ou troca | Um destes: `ExchangeRefund`, `FullRefund`, `StoreCreditRefund` |
+| `returnLabelSource` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | De onde vem a etiqueta de devolução | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
+| `customerRemorseReturnFees` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Quem paga quando o cliente se arrepende | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `customerRemorseReturnLabelSource` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | De onde vem a etiqueta nesse caso | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
+| `itemDefectReturnFees` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Quem paga quando o produto tem defeito | Um destes: `FreeReturn`, `ReturnFeesCustomerResponsibility`, `ReturnShippingFees` |
+| `itemDefectReturnLabelSource` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | De onde vem a etiqueta nesse caso | Um destes: `ReturnLabelCustomerResponsibility`, `ReturnLabelDownloadAndPrint`, `ReturnLabelInBox` |
+| `returnPolicySeasonalOverride.returnPolicyCategory` | **Obrigatória** | Se aceita devolução e por quanto tempo | Um destes: `MerchantReturnFiniteReturnWindow`, `MerchantReturnNotPermitted`, `MerchantReturnUnlimitedWindow` |
+| `merchantReturnDays` | **Obrigatória** quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` | Dias para devolver o produto | Data, data com hora ou número inteiro |
+| `restockingFee` | Recomendada quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` ou `MerchantReturnUnlimitedWindow` | Taxa descontada do reembolso | `MonetaryAmount` ou número |
+| `returnShippingFeesAmount` | **Obrigatória** quando `returnFees` é `ReturnShippingFees`<br>**Não permitida** quando `returnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` | Frete que o cliente paga | `MonetaryAmount` |
+| `customerRemorseReturnShippingFeesAmount` | **Obrigatória** quando `customerRemorseReturnFees` é `ReturnShippingFees`<br>**Não permitida** quando `customerRemorseReturnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` | Frete cobrado nesse caso | `MonetaryAmount` |
+| `itemDefectReturnShippingFeesAmount` | **Obrigatória** quando `itemDefectReturnFees` é `ReturnShippingFees`<br>**Não permitida** quando `itemDefectReturnFees` é `FreeReturn` ou `ReturnFeesCustomerResponsibility` | Frete cobrado nesse caso | `MonetaryAmount` |
+| `returnPolicySeasonalOverride.startDate` | Recomendada | Quando começa | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `returnPolicySeasonalOverride.endDate` | Recomendada | Quando termina | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `returnPolicySeasonalOverride.merchantReturnDays` | **Obrigatória** quando `returnPolicyCategory` é `MerchantReturnFiniteReturnWindow` | Dias para devolver o produto | Data, data com hora ou número inteiro |
 
 :::
 
 ::: details Dentro de `hasShippingService`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `handlingTime.duration.value` ou `handlingTime.duration.maxValue`.
+- Pelo menos uma destas é **obrigatória**: `shippingConditions.weight.minValue` ou `shippingConditions.weight.maxValue`.
+- Pelo menos uma destas é **obrigatória**: `shippingConditions.numItems.minValue` ou `shippingConditions.numItems.maxValue`.
+- Pelo menos uma destas é **obrigatória**: `shippingConditions.orderValue.minValue` ou `shippingConditions.orderValue.maxValue`.
+- Pelo menos uma destas é **obrigatória**: `shippingConditions.seasonalOverride.validFrom` ou `shippingConditions.seasonalOverride.validThrough`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `shippingConditions` | Custo e prazo, por destino ou valor do pedido | **Obrigatória** |  |
-| `name` | Nome | Recomendada |  |
-| `description` | Texto sobre o item | Recomendada |  |
-| `fulfillmentType` | Entrega ou ponto de retirada | Recomendada |  |
-| `handlingTime` | Tempo para preparar o pacote | Recomendada |  |
-| `validForMemberTier` | Nível de fidelidade a que se aplica | Recomendada |  |
-| `handlingTime.businessDays` | Dias que contam no prazo | Recomendada |  |
-| `handlingTime.cutoffTime` | Pedidos depois desse horário contam para o dia seguinte | Recomendada |  |
-| `handlingTime.duration` | Quanto tempo dura | Recomendada |  |
-| `handlingTime.duration.unitCode` | Unidade do valor | **Obrigatória** | Um destes: `DAY`, `d` |
-| `handlingTime.duration.value` | O valor | **Obrigatória**: esta ou `maxValue` |  |
-| `handlingTime.duration.maxValue` | Valor máximo | **Obrigatória**: esta ou `value`<br>**Não permitida** quando `value` é informada |  |
-| `handlingTime.duration.minValue` | Valor mínimo | **Não permitida** quando `value` é informada |  |
-| `shippingConditions.shippingRate` | Custo do frete | **Não permitida** quando `doesNotShip` é `true` |  |
-| `shippingConditions.transitTime` | Tempo de transporte | **Não permitida** quando `doesNotShip` é `true` |  |
-| `shippingConditions.shippingDestination.addressCountry` | País | **Obrigatória** | Código do país com duas letras, como `BR` |
-| `shippingConditions.shippingDestination.postalCode` | CEP | **Não permitida** quando `addressRegion` é informada |  |
-| `shippingConditions.shippingOrigin.addressCountry` | País | **Obrigatória** | Código do país com duas letras, como `BR` |
-| `shippingConditions.shippingOrigin.postalCode` | CEP | **Não permitida** quando `addressRegion` é informada |  |
-| `shippingConditions.weight.minValue` | Valor mínimo | **Obrigatória**: esta ou `maxValue` |  |
-| `shippingConditions.weight.maxValue` | Valor máximo | **Obrigatória**: esta ou `minValue` |  |
-| `shippingConditions.weight.unitCode` | Unidade do valor | Opcional | Um destes: `LBR`, `KGM` |
-| `shippingConditions.numItems.minValue` | Valor mínimo | **Obrigatória**: esta ou `maxValue` |  |
-| `shippingConditions.numItems.maxValue` | Valor máximo | **Obrigatória**: esta ou `minValue` |  |
-| `shippingConditions.orderValue.currency` | Moeda | **Obrigatória** |  |
-| `shippingConditions.orderValue.minValue` | Valor mínimo | **Obrigatória**: esta ou `maxValue` |  |
-| `shippingConditions.orderValue.maxValue` | Valor máximo | **Obrigatória**: esta ou `minValue` |  |
-| `shippingConditions.transitTime.businessDays` | Dias que contam no prazo | Recomendada |  |
-| `shippingConditions.transitTime.duration` | Quanto tempo dura | Recomendada |  |
-| `shippingConditions.seasonalOverride.validFrom` | Primeiro dia de validade | **Obrigatória**: esta ou `validThrough` | Data ISO 8601 completa |
-| `shippingConditions.seasonalOverride.validThrough` | Último dia de validade | **Obrigatória**: esta ou `validFrom` | Data ISO 8601 completa |
+| `shippingConditions` | **Obrigatória** | Custo e prazo, por destino ou valor do pedido | `ShippingConditions` |
+| `name` | Recomendada | Nome | Texto |
+| `description` | Recomendada | Texto sobre o item | Texto ou `TextObject` |
+| `fulfillmentType` | Recomendada | Entrega ou ponto de retirada | `FulfillmentTypeEnumeration` |
+| `handlingTime` | Recomendada | Tempo para preparar o pacote | `QuantitativeValue` ou `ServicePeriod` |
+| `validForMemberTier` | Recomendada | Nível de fidelidade a que se aplica | `MemberProgramTier` |
+| `handlingTime.businessDays` | Recomendada | Dias que contam no prazo | `DayOfWeek` ou `OpeningHoursSpecification` |
+| `handlingTime.cutoffTime` | Recomendada | Pedidos depois desse horário contam para o dia seguinte | Horário |
+| `handlingTime.duration` | Recomendada | Quanto tempo dura | `Duration` ou `QuantitativeValue` |
+| `handlingTime.duration.unitCode` | **Obrigatória** | Unidade do valor | Um destes: `DAY`, `d` |
+| `handlingTime.duration.value` | **Pelo menos uma**, veja acima | O valor | Verdadeiro ou falso, número, `QualitativeValue`, `StructuredValue` ou texto |
+| `handlingTime.duration.maxValue` | **Pelo menos uma**, veja acima<br>**Não permitida** quando `value` é informada | Valor máximo | Número |
+| `handlingTime.duration.minValue` | **Não permitida** quando `value` é informada | Valor mínimo | Número |
+| `shippingConditions.shippingRate` | **Não permitida** quando `doesNotShip` é `true` | Custo do frete | `MonetaryAmount` ou `ShippingRateSettings` |
+| `shippingConditions.transitTime` | **Não permitida** quando `doesNotShip` é `true` | Tempo de transporte | `QuantitativeValue` ou `ServicePeriod` |
+| `shippingConditions.shippingDestination.addressCountry` | **Obrigatória** | País | Código do país com duas letras, como `BR` |
+| `shippingConditions.shippingDestination.postalCode` | **Não permitida** quando `addressRegion` é informada | CEP | Texto |
+| `shippingConditions.shippingOrigin.addressCountry` | **Obrigatória** | País | Código do país com duas letras, como `BR` |
+| `shippingConditions.shippingOrigin.postalCode` | **Não permitida** quando `addressRegion` é informada | CEP | Texto |
+| `shippingConditions.weight.minValue` | **Pelo menos uma**, veja acima | Valor mínimo | Número |
+| `shippingConditions.weight.maxValue` | **Pelo menos uma**, veja acima | Valor máximo | Número |
+| `shippingConditions.weight.unitCode` | Opcional | Unidade do valor | Um destes: `LBR`, `KGM` |
+| `shippingConditions.numItems.minValue` | **Pelo menos uma**, veja acima | Valor mínimo | Número |
+| `shippingConditions.numItems.maxValue` | **Pelo menos uma**, veja acima | Valor máximo | Número |
+| `shippingConditions.orderValue.currency` | **Obrigatória** | Moeda | Texto |
+| `shippingConditions.orderValue.minValue` | **Pelo menos uma**, veja acima | Valor mínimo | Número |
+| `shippingConditions.orderValue.maxValue` | **Pelo menos uma**, veja acima | Valor máximo | Número |
+| `shippingConditions.transitTime.businessDays` | Recomendada | Dias que contam no prazo | `DayOfWeek` ou `OpeningHoursSpecification` |
+| `shippingConditions.transitTime.duration` | Recomendada | Quanto tempo dura | `Duration` ou `QuantitativeValue` |
+| `shippingConditions.seasonalOverride.validFrom` | **Pelo menos uma**, veja acima | Primeiro dia de validade | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `shippingConditions.seasonalOverride.validThrough` | **Pelo menos uma**, veja acima | Último dia de validade | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
 
 :::
 
 ::: details Dentro de `hasShippingService.shippingConditions.shippingRate`, quando é `MonetaryAmount`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `value` ou `maxValue`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `currency` | Moeda | **Obrigatória** |  |
-| `value` | O valor | **Obrigatória**: esta ou `maxValue` |  |
-| `maxValue` | Valor máximo | **Obrigatória**: esta ou `value`<br>**Não permitida** quando `value` é informada |  |
+| `currency` | **Obrigatória** | Moeda | Texto |
+| `value` | **Pelo menos uma**, veja acima | O valor | Verdadeiro ou falso, número, `QualitativeValue`, `StructuredValue` ou texto |
+| `maxValue` | **Pelo menos uma**, veja acima<br>**Não permitida** quando `value` é informada | Valor máximo | Número |
 
 :::
 
 ::: details Dentro de `hasShippingService.shippingConditions.shippingRate`, quando é `ShippingRateSettings`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `orderPercentage` ou `weightPercentage`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `orderPercentage` | Frete como fração do valor do pedido | **Obrigatória**: esta ou `weightPercentage` |  |
-| `weightPercentage` | Frete como fração do peso | **Obrigatória**: esta ou `orderPercentage` |  |
+| `orderPercentage` | **Pelo menos uma**, veja acima | Frete como fração do valor do pedido | Número |
+| `weightPercentage` | **Pelo menos uma**, veja acima | Frete como fração do peso | Número |
 
 :::
 
@@ -163,16 +175,16 @@ Dentro de `hasShippingService.shippingConditions.transitTime.duration`: as mesma
 
 ::: details Dentro de `hasMemberProgram`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | **Obrigatória** |  |
-| `description` | Texto sobre o item | **Obrigatória** |  |
-| `hasTiers` | Os níveis do programa | **Obrigatória** |  |
-| `url` | Endereço da página | Recomendada | URL absoluta |
-| `hasTiers.name` | Nome | **Obrigatória** |  |
-| `hasTiers.hasTierBenefit` | O que o nível dá aos membros | **Obrigatória** | Um destes: `TierBenefitLoyaltyPoints`, `TierBenefitLoyaltyPrice` |
-| `hasTiers.hasTierRequirement` | O que é preciso para entrar no nível | Recomendada |  |
-| `hasTiers.url` | Endereço da página | Recomendada | URL absoluta |
-| `hasTiers.membershipPointsEarned` | Pontos que o membro ganha | Recomendada quando `hasTierBenefit` é `TierBenefitLoyaltyPoints` |  |
+| `name` | **Obrigatória** | Nome | Texto |
+| `description` | **Obrigatória** | Texto sobre o item | Texto ou `TextObject` |
+| `hasTiers` | **Obrigatória** | Os níveis do programa | `MemberProgramTier` |
+| `url` | Recomendada | Endereço da página | URL absoluta |
+| `hasTiers.name` | **Obrigatória** | Nome | Texto |
+| `hasTiers.hasTierBenefit` | **Obrigatória** | O que o nível dá aos membros | Um destes: `TierBenefitLoyaltyPoints`, `TierBenefitLoyaltyPrice` |
+| `hasTiers.hasTierRequirement` | Recomendada | O que é preciso para entrar no nível | `CreditCard`, `MonetaryAmount`, texto ou `UnitPriceSpecification` |
+| `hasTiers.url` | Recomendada | Endereço da página | URL absoluta |
+| `hasTiers.membershipPointsEarned` | Recomendada quando `hasTierBenefit` é `TierBenefitLoyaltyPoints` | Pontos que o membro ganha | Número ou `QuantitativeValue` |
 
 :::

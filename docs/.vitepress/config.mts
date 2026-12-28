@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig, type DefaultTheme } from 'vitepress'
 
 const repository = 'https://github.com/wilderamorim/structured-data'
@@ -153,6 +154,11 @@ const search: DefaultTheme.LocalSearchOptions = {
 
 const site = 'https://wilderamorim.github.io/structured-data/'
 
+// The structured data of this site, written by the package with "composer docs".
+const structuredData: Record<string, string> = JSON.parse(
+  readFileSync(new URL('../parts/site.json', import.meta.url), 'utf8'),
+)
+
 export default defineConfig({
   title: 'Structured Data',
   base: '/structured-data/',
@@ -163,11 +169,30 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/structured-data/logo.svg' }],
     ['meta', { name: 'theme-color', content: '#0f766e' }],
   ],
-  transformHead: ({ pageData, siteData }) => [
-    ['meta', { property: 'og:title', content: pageData.title || siteData.title }],
-    ['meta', { property: 'og:description', content: pageData.description || siteData.description }],
-    ['meta', { property: 'og:type', content: 'website' }],
-  ],
+  transformHead: ({ pageData, siteData, title, description }) => {
+    const page = pageData.relativePath
+    const json = structuredData[page]
+    const url = site + page.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+
+    // The 404 page has no address of its own.
+    if (json === undefined) {
+      return []
+    }
+
+    return [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:type', content: 'website' }],
+      ['meta', { property: 'og:site_name', content: siteData.title }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: pageData.title || title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { property: 'og:image', content: `${site}og.png` }],
+      ['meta', { property: 'og:image:width', content: '1200' }],
+      ['meta', { property: 'og:image:height', content: '630' }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+      ['script', { type: 'application/ld+json' }, json],
+    ]
+  },
   markdown: { theme: { light: 'github-light-high-contrast', dark: 'github-dark' } },
   themeConfig: {
     logo: '/logo.svg',
@@ -189,6 +214,12 @@ export default defineConfig({
         sidebar: sidebar('en'),
         editLink: { pattern: `${repository}/edit/master/docs/:path`, text: 'Edit this page' },
         footer: { message: 'MIT License. Vocabulary by schema.org, CC BY-SA 3.0.', copyright: 'Wilder Amorim' },
+        notFound: {
+          title: 'PAGE NOT FOUND',
+          quote: 'The address may have changed. The search finds any page of this site.',
+          linkText: 'Go to the home page',
+          linkLabel: 'Go to the home page',
+        },
       },
     },
     pt: {

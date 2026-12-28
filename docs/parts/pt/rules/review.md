@@ -1,29 +1,29 @@
 Gerado das regras do perfil `review`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/review-snippet), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `author` | Quem escreveu | **Obrigatória** |  |
-| `reviewRating` | A nota dada | **Obrigatória** |  |
-| `itemReviewed` | O que foi avaliado | **Obrigatória** |  |
-| `itemReviewed.name` | Nome | **Obrigatória** |  |
-| `itemReviewed.@type` | O tipo do schema.org | **Obrigatória** |  |
-| `datePublished` | Quando foi publicado | Recomendada | Data ISO 8601 completa |
-| `author.name` | Nome | Opcional | Menos de 100 caracteres |
+| `author` | **Obrigatória** | Quem escreveu | `Organization` ou `Person` |
+| `reviewRating` | **Obrigatória** | A nota dada | `Rating` |
+| `itemReviewed` | **Obrigatória** | O que foi avaliado | `Thing` |
+| `itemReviewed.name` | **Obrigatória** | Nome | Texto |
+| `itemReviewed.@type` | **Obrigatória** | O tipo do schema.org | Nome de um tipo do schema.org |
+| `datePublished` | Recomendada | Quando foi publicado | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `author.name` | Opcional | Nome | Menos de 100 caracteres |
 
 ::: details Dentro de `author`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `name` | Nome | **Obrigatória** |  |
+| `name` | **Obrigatória** | Nome | Texto |
 
 :::
 
 ::: details Dentro de `reviewRating`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `ratingValue` | A nota | **Obrigatória** |  |
-| `bestRating` | Nota máxima da escala, 5 quando não informada | Recomendada |  |
-| `worstRating` | Nota mínima da escala, 1 quando não informada | Recomendada |  |
+| `ratingValue` | **Obrigatória** | A nota | Número ou texto |
+| `bestRating` | Recomendada | Nota máxima da escala, 5 quando não informada | Número ou texto |
+| `worstRating` | Recomendada | Nota mínima da escala, 1 quando não informada | Número ou texto |
 
 :::

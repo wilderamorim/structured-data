@@ -1,81 +1,86 @@
 Gerado das regras do perfil `vacation-rental`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/vacation-rental), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `latitude` ou `geo.latitude`.
+- Pelo menos uma destas é **obrigatória**: `longitude` ou `geo.longitude`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `containsPlace` | Os quartos ou o lugar inteiro alugado | **Obrigatória** |  |
-| `containsPlace.occupancy` | Quantos hóspedes cabem | **Obrigatória** |  |
-| `containsPlace.occupancy.value` | O valor | **Obrigatória** |  |
-| `identifier` | Um código que identifica o item | **Obrigatória** |  |
-| `image` | Endereço da imagem, ou um nó de imagem | **Obrigatória** | URL absoluta<br>Pelo menos 8 itens |
-| `name` | Nome | **Obrigatória** |  |
-| `additionalType` | Um tipo mais específico, em texto | Recomendada |  |
-| `address` | Endereço postal | Recomendada |  |
-| `aggregateRating` | Média das avaliações da página | Recomendada |  |
-| `brand` | Marca | Recomendada |  |
-| `checkinTime` | Horário mais cedo de entrada | Recomendada |  |
-| `checkoutTime` | Horário limite de saída | Recomendada |  |
-| `containsPlace.additionalType` | Um tipo mais específico, em texto | Recomendada | Um destes: `EntirePlace`, `PrivateRoom`, `SharedRoom` |
-| `containsPlace.amenityFeature` | O que o lugar oferece, como wifi | Recomendada |  |
-| `containsPlace.bed` | As camas, por tipo | Recomendada |  |
-| `containsPlace.floorSize` | Área do lugar | Recomendada |  |
-| `containsPlace.numberOfBathroomsTotal` | Quantos banheiros | Recomendada |  |
-| `containsPlace.numberOfBedrooms` | Quantos quartos | Recomendada |  |
-| `containsPlace.numberOfRooms` | Quantos cômodos | Recomendada |  |
-| `description` | Texto sobre o item | Recomendada |  |
-| `knowsLanguage` | Idiomas que o anfitrião fala | Recomendada |  |
-| `review` | Avaliações exibidas na página | Recomendada |  |
-| `latitude` | Latitude | **Obrigatória**: esta ou `geo.latitude` | Número |
-| `geo.latitude` | Latitude | **Obrigatória**: esta ou `latitude` | Número |
-| `longitude` | Longitude | **Obrigatória**: esta ou `geo.longitude` | Número |
-| `geo.longitude` | Longitude | **Obrigatória**: esta ou `longitude` | Número |
-| `containsPlace.amenityFeature.name` | Nome | Opcional | Um destes: `ac`, `airportShuttle`, `balcony`, `beachAccess`, `childFriendly`, `crib`, `elevator`, `fireplace`, `freeBreakfast`, `gymFitnessEquipment`, `heating`, `hotTub`, `instantBookable`, `ironingBoard`, `kitchen`, `microwave`, `outdoorGrill`, `ovenStove`, `patio`, `petsAllowed`, `pool`, `privateBeachAccess`, `selfCheckinCheckout`, `smokingAllowed`, `tv`, `washerDryer`, `wheelchairAccessible`, `wifi`, `internetType`, `parkingType`, `poolType`, `licenseNum` |
-| `containsPlace.floorSize.unitCode` | Unidade do valor | Opcional | Um destes: `FTK`, `SQFT`, `MTK`, `SQM` |
-| `review.contentReferenceTime` | Quando começou a estadia avaliada | **Obrigatória** quando `address.addressCountry` é `FR` |  |
+| `containsPlace` | **Obrigatória** | Os quartos ou o lugar inteiro alugado | `Place` |
+| `containsPlace.occupancy` | **Obrigatória** | Quantos hóspedes cabem | `QuantitativeValue` |
+| `containsPlace.occupancy.value` | **Obrigatória** | O valor | Verdadeiro ou falso, número, `QualitativeValue`, `StructuredValue` ou texto |
+| `identifier` | **Obrigatória** | Um código que identifica o item | `PropertyValue`, texto ou URL |
+| `image` | **Obrigatória** | Endereço da imagem, ou um nó de imagem | URL absoluta<br>Pelo menos 8 itens |
+| `name` | **Obrigatória** | Nome | Texto |
+| `additionalType` | Recomendada | Um tipo mais específico, em texto | Texto ou URL |
+| `address` | Recomendada | Endereço postal | `PostalAddress` ou texto |
+| `aggregateRating` | Recomendada | Média das avaliações da página | `AggregateRating` |
+| `brand` | Recomendada | Marca | `Brand` ou `Organization` |
+| `checkinTime` | Recomendada | Horário mais cedo de entrada | Data com hora ou horário |
+| `checkoutTime` | Recomendada | Horário limite de saída | Data com hora ou horário |
+| `containsPlace.additionalType` | Recomendada | Um tipo mais específico, em texto | Um destes: `EntirePlace`, `PrivateRoom`, `SharedRoom` |
+| `containsPlace.amenityFeature` | Recomendada | O que o lugar oferece, como wifi | `LocationFeatureSpecification` |
+| `containsPlace.bed` | Recomendada | As camas, por tipo | `BedDetails`, `BedType` ou texto |
+| `containsPlace.floorSize` | Recomendada | Área do lugar | `QuantitativeValue` |
+| `containsPlace.numberOfBathroomsTotal` | Recomendada | Quantos banheiros | Número inteiro |
+| `containsPlace.numberOfBedrooms` | Recomendada | Quantos quartos | Número ou `QuantitativeValue` |
+| `containsPlace.numberOfRooms` | Recomendada | Quantos cômodos | Número ou `QuantitativeValue` |
+| `description` | Recomendada | Texto sobre o item | Texto ou `TextObject` |
+| `knowsLanguage` | Recomendada | Idiomas que o anfitrião fala | `Language` ou texto |
+| `review` | Recomendada | Avaliações exibidas na página | `Review` |
+| `latitude` | **Pelo menos uma**, veja acima | Latitude | Número |
+| `geo.latitude` | **Pelo menos uma**, veja acima | Latitude | Número |
+| `longitude` | **Pelo menos uma**, veja acima | Longitude | Número |
+| `geo.longitude` | **Pelo menos uma**, veja acima | Longitude | Número |
+| `containsPlace.amenityFeature.name` | Opcional | Nome | Um destes: `ac`, `airportShuttle`, `balcony`, `beachAccess`, `childFriendly`, `crib`, `elevator`, `fireplace`, `freeBreakfast`, `gymFitnessEquipment`, `heating`, `hotTub`, `instantBookable`, `ironingBoard`, `kitchen`, `microwave`, `outdoorGrill`, `ovenStove`, `patio`, `petsAllowed`, `pool`, `privateBeachAccess`, `selfCheckinCheckout`, `smokingAllowed`, `tv`, `washerDryer`, `wheelchairAccessible`, `wifi`, `internetType`, `parkingType`, `poolType`, `licenseNum` |
+| `containsPlace.floorSize.unitCode` | Opcional | Unidade do valor | Um destes: `FTK`, `SQFT`, `MTK`, `SQM` |
+| `review.contentReferenceTime` | **Obrigatória** quando `address.addressCountry` é `FR` | Quando começou a estadia avaliada | Data com hora |
 
 ::: details Dentro de `address`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `addressCountry` | País | Recomendada |  |
-| `addressLocality` | Cidade | Recomendada |  |
-| `addressRegion` | Estado ou região | Recomendada |  |
-| `postalCode` | CEP | Recomendada |  |
-| `streetAddress` | Rua e número | Recomendada |  |
+| `addressCountry` | Recomendada | País | `Country` ou texto |
+| `addressLocality` | Recomendada | Cidade | Texto |
+| `addressRegion` | Recomendada | Estado ou região | `AdministrativeArea` ou texto |
+| `postalCode` | Recomendada | CEP | Texto |
+| `streetAddress` | Recomendada | Rua e número | Texto |
 
 :::
 
 ::: details Dentro de `containsPlace.bed`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `numberOfBeds` | Quantas camas desse tipo | Recomendada | Número |
-| `typeOfBed` | Tipo de cama | Recomendada |  |
+| `numberOfBeds` | Recomendada | Quantas camas desse tipo | Número |
+| `typeOfBed` | Recomendada | Tipo de cama | `BedType` ou texto |
 
 :::
 
 ::: details Dentro de `aggregateRating`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `ratingCount` ou `reviewCount`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `ratingValue` | A nota | **Obrigatória** |  |
-| `bestRating` | Nota máxima da escala, 5 quando não informada | Recomendada |  |
-| `worstRating` | Nota mínima da escala, 1 quando não informada | Recomendada |  |
-| `ratingCount` | Quantas notas existem | **Obrigatória**: esta ou `reviewCount` |  |
-| `reviewCount` | Quantas avaliações escritas existem | **Obrigatória**: esta ou `ratingCount` |  |
+| `ratingValue` | **Obrigatória** | A nota | Número ou texto |
+| `bestRating` | Recomendada | Nota máxima da escala, 5 quando não informada | Número ou texto |
+| `worstRating` | Recomendada | Nota mínima da escala, 1 quando não informada | Número ou texto |
+| `ratingCount` | **Pelo menos uma**, veja acima | Quantas notas existem | Número inteiro |
+| `reviewCount` | **Pelo menos uma**, veja acima | Quantas avaliações escritas existem | Número inteiro |
 
 :::
 
 ::: details Dentro de `review`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `author` | Quem escreveu | **Obrigatória** |  |
-| `reviewRating` | A nota dada | **Obrigatória** |  |
-| `datePublished` | Quando foi publicado | **Obrigatória** | Data ISO 8601 completa |
-| `contentReferenceTime` | Quando começou a estadia avaliada | Opcional | Data ISO 8601 completa |
-| `author.name` | Nome | **Obrigatória** | Menos de 100 caracteres |
-| `reviewRating.ratingValue` | A nota | **Obrigatória** |  |
-| `reviewRating.bestRating` | Nota máxima da escala, 5 quando não informada | Recomendada |  |
-| `reviewRating.worstRating` | Nota mínima da escala, 1 quando não informada | Recomendada |  |
+| `author` | **Obrigatória** | Quem escreveu | `Organization` ou `Person` |
+| `reviewRating` | **Obrigatória** | A nota dada | `Rating` |
+| `datePublished` | **Obrigatória** | Quando foi publicado | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `contentReferenceTime` | Opcional | Quando começou a estadia avaliada | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
+| `author.name` | **Obrigatória** | Nome | Menos de 100 caracteres |
+| `reviewRating.ratingValue` | **Obrigatória** | A nota | Número ou texto |
+| `reviewRating.bestRating` | Recomendada | Nota máxima da escala, 5 quando não informada | Número ou texto |
+| `reviewRating.worstRating` | Recomendada | Nota mínima da escala, 1 quando não informada | Número ou texto |
 
 :::

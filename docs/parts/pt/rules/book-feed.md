@@ -1,33 +1,35 @@
 Gerado das regras do perfil `book-feed`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/book), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `dataFeedElement` | Os livros ou bibliotecas do feed | **Obrigatória** |  |
-| `dateModified` | Última alteração | **Obrigatória** | Data ISO 8601 completa |
+| `dataFeedElement` | **Obrigatória** | Os livros ou bibliotecas do feed | `DataFeedItem`, texto ou `Thing` |
+| `dateModified` | **Obrigatória** | Última alteração | Data ISO 8601 com ano, mês e dia, como `2026-12-28` ou `2026-12-28T09:30:00-03:00` |
 
 ::: details Dentro de `dataFeedElement`, quando é `Book`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é **obrigatória**: `workExample.isbn` ou `workExample.identifier`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `@id` | Identificador permanente do item, uma URL no seu domínio | **Obrigatória** |  |
-| `author` | Quem escreveu | **Obrigatória** |  |
-| `name` | Nome | **Obrigatória** |  |
-| `url` | Endereço da página | **Obrigatória** | URL absoluta |
-| `workExample` | As edições do livro | **Obrigatória** |  |
-| `sameAs` | Outras páginas sobre a mesma coisa, como perfis | Recomendada | URL absoluta |
-| `author.@type` | O tipo do schema.org | **Obrigatória** |  |
-| `author.name` | Nome | **Obrigatória** |  |
-| `author.sameAs` | Outras páginas sobre a mesma coisa, como perfis | Recomendada | URL absoluta |
-| `workExample.@id` | Identificador permanente do item, uma URL no seu domínio | **Obrigatória** |  |
-| `workExample.bookFormat` | Brochura, e-book e outros | **Obrigatória** | Um destes: `AudiobookFormat`, `EBook`, `Hardcover`, `Paperback` |
-| `workExample.inLanguage` | Idioma | **Obrigatória** | Código do idioma com duas letras, como `pt` |
-| `workExample.potentialAction` | O que dá para fazer a partir daqui | **Obrigatória** |  |
-| `workExample.isbn` | ISBN | **Obrigatória**: esta ou `identifier` | ISBN de 13 dígitos |
-| `workExample.identifier` | Um código que identifica o item | **Obrigatória**: esta ou `isbn` |  |
-| `workExample.url` | Endereço da página | Opcional | URL absoluta |
-| `workExample.sameAs` | Outras páginas sobre a mesma coisa, como perfis | Opcional | URL absoluta |
-| `workExample.identifier.propertyID` | Tipo do identificador | **Obrigatória** | Um destes: `OCLC_NUMBER`, `LCCN`, `JP_E-CODE` |
-| `workExample.identifier.value` | O valor | **Obrigatória** |  |
+| `@id` | **Obrigatória** | Identificador permanente do item, uma URL no seu domínio | URL |
+| `author` | **Obrigatória** | Quem escreveu | `Organization` ou `Person` |
+| `name` | **Obrigatória** | Nome | Texto |
+| `url` | **Obrigatória** | Endereço da página | URL absoluta |
+| `workExample` | **Obrigatória** | As edições do livro | `CreativeWork` |
+| `sameAs` | Recomendada | Outras páginas sobre a mesma coisa, como perfis | URL absoluta |
+| `author.@type` | **Obrigatória** | O tipo do schema.org | Nome de um tipo do schema.org |
+| `author.name` | **Obrigatória** | Nome | Texto |
+| `author.sameAs` | Recomendada | Outras páginas sobre a mesma coisa, como perfis | URL absoluta |
+| `workExample.@id` | **Obrigatória** | Identificador permanente do item, uma URL no seu domínio | URL |
+| `workExample.bookFormat` | **Obrigatória** | Brochura, e-book e outros | Um destes: `AudiobookFormat`, `EBook`, `Hardcover`, `Paperback` |
+| `workExample.inLanguage` | **Obrigatória** | Idioma | Código do idioma com duas letras, como `pt` |
+| `workExample.potentialAction` | **Obrigatória** | O que dá para fazer a partir daqui | `Action` |
+| `workExample.isbn` | **Pelo menos uma**, veja acima | ISBN | ISBN de 13 dígitos |
+| `workExample.identifier` | **Pelo menos uma**, veja acima | Um código que identifica o item | `PropertyValue`, texto ou URL |
+| `workExample.url` | Opcional | Endereço da página | URL absoluta |
+| `workExample.sameAs` | Opcional | Outras páginas sobre a mesma coisa, como perfis | URL absoluta |
+| `workExample.identifier.propertyID` | **Obrigatória** | Tipo do identificador | Um destes: `OCLC_NUMBER`, `LCCN`, `JP_E-CODE` |
+| `workExample.identifier.value` | **Obrigatória** | O valor | Verdadeiro ou falso, número, `QualitativeValue`, `StructuredValue` ou texto |
 
 :::
 
@@ -35,52 +37,52 @@ Dentro de `dataFeedElement.workExample.author`: as mesmas regras de `dataFeedEle
 
 ::: details Dentro de `dataFeedElement.workExample.potentialAction`, quando é `ReadAction`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `target` | O endereço da ação | **Obrigatória** |  |
-| `expectsAcceptanceOf` | A oferta por trás da ação | **Obrigatória** |  |
-| `target.urlTemplate` | Endereço que a ação abre | **Obrigatória** | URL absoluta |
-| `target.actionPlatform` | Plataformas em que o endereço funciona | **Obrigatória** | Um destes: `DesktopWebPlatform`, `AndroidPlatform`, `IOSPlatform` |
-| `expectsAcceptanceOf.category` | Como o leitor consegue o livro | **Obrigatória** | Um destes: `nologinrequired`, `free`, `subscription`, `rental`, `purchase` |
-| `expectsAcceptanceOf.eligibleRegion` | Países em que a oferta vale | **Obrigatória** |  |
-| `expectsAcceptanceOf.availabilityStarts` | Quando passa a estar disponível | Recomendada | Data ISO 8601 |
-| `expectsAcceptanceOf.availabilityEnds` | Quando deixa de estar disponível | Recomendada | Data ISO 8601 |
-| `expectsAcceptanceOf.price` | Preço | **Obrigatória** quando `category` é `purchase` ou `rental` | Número |
-| `expectsAcceptanceOf.priceCurrency` | Moeda do preço | Recomendada quando `category` é `purchase` ou `rental` |  |
-| `expectsAcceptanceOf.eligibleRegion.name` | Nome | **Obrigatória** |  |
+| `target` | **Obrigatória** | O endereço da ação | `EntryPoint` ou URL |
+| `expectsAcceptanceOf` | **Obrigatória** | A oferta por trás da ação | `Offer` |
+| `target.urlTemplate` | **Obrigatória** | Endereço que a ação abre | URL absoluta |
+| `target.actionPlatform` | **Obrigatória** | Plataformas em que o endereço funciona | Um destes: `DesktopWebPlatform`, `AndroidPlatform`, `IOSPlatform` |
+| `expectsAcceptanceOf.category` | **Obrigatória** | Como o leitor consegue o livro | Um destes: `nologinrequired`, `free`, `subscription`, `rental`, `purchase` |
+| `expectsAcceptanceOf.eligibleRegion` | **Obrigatória** | Países em que a oferta vale | `GeoShape`, `Place` ou texto |
+| `expectsAcceptanceOf.availabilityStarts` | Recomendada | Quando passa a estar disponível | Data ISO 8601, como `2026-12-28` |
+| `expectsAcceptanceOf.availabilityEnds` | Recomendada | Quando deixa de estar disponível | Data ISO 8601, como `2026-12-28` |
+| `expectsAcceptanceOf.price` | **Obrigatória** quando `category` é `purchase` ou `rental` | Preço | Número |
+| `expectsAcceptanceOf.priceCurrency` | Recomendada quando `category` é `purchase` ou `rental` | Moeda do preço | Texto |
+| `expectsAcceptanceOf.eligibleRegion.name` | **Obrigatória** | Nome | Texto |
 
 :::
 
 ::: details Dentro de `dataFeedElement.workExample.potentialAction`, quando é `BorrowAction`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `target` | O endereço da ação | **Obrigatória** |  |
-| `lender` | A biblioteca que empresta | **Obrigatória** |  |
-| `target.urlTemplate` | Endereço que a ação abre | **Obrigatória** | URL absoluta |
-| `target.actionPlatform` | Plataformas em que o endereço funciona | **Obrigatória** | Um destes: `DesktopWebPlatform`, `AndroidPlatform`, `IOSPlatform` |
-| `lender.@id` | Identificador permanente do item, uma URL no seu domínio | **Obrigatória** |  |
+| `target` | **Obrigatória** | O endereço da ação | `EntryPoint` ou URL |
+| `lender` | **Obrigatória** | A biblioteca que empresta | `Organization` ou `Person` |
+| `target.urlTemplate` | **Obrigatória** | Endereço que a ação abre | URL absoluta |
+| `target.actionPlatform` | **Obrigatória** | Plataformas em que o endereço funciona | Um destes: `DesktopWebPlatform`, `AndroidPlatform`, `IOSPlatform` |
+| `lender.@id` | **Obrigatória** | Identificador permanente do item, uma URL no seu domínio | URL |
 
 :::
 
 ::: details Dentro de `dataFeedElement`, quando é `LibrarySystem`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `@id` | Identificador permanente do item, uma URL no seu domínio | **Obrigatória** |  |
-| `additionalProperty` | O tipo de biblioteca | **Obrigatória** |  |
-| `member` | As unidades do sistema de bibliotecas | **Obrigatória** |  |
-| `name` | Nome | **Obrigatória** |  |
-| `url` | Endereço da página | **Obrigatória** | URL absoluta |
-| `additionalProperty.name` | Nome | **Obrigatória** | Só `librarytype` |
-| `additionalProperty.value` | O valor | **Obrigatória** | Um destes: `public`, `academic`, `corporate`, `government`, `school`, `special` |
-| `member.@id` | Identificador permanente do item, uma URL no seu domínio | **Obrigatória** |  |
-| `member.name` | Nome | **Obrigatória** |  |
-| `member.location` | Endereço da unidade | **Obrigatória** |  |
-| `member.location.addressCountry` | País | **Obrigatória** |  |
-| `member.location.streetAddress` | Rua e número | Recomendada |  |
-| `member.location.addressLocality` | Cidade | Recomendada |  |
-| `member.location.addressRegion` | Estado ou região | Recomendada |  |
-| `member.location.postalCode` | CEP | Recomendada |  |
+| `@id` | **Obrigatória** | Identificador permanente do item, uma URL no seu domínio | URL |
+| `additionalProperty` | **Obrigatória** | O tipo de biblioteca | `PropertyValue` |
+| `member` | **Obrigatória** | As unidades do sistema de bibliotecas | `Organization` ou `Person` |
+| `name` | **Obrigatória** | Nome | Texto |
+| `url` | **Obrigatória** | Endereço da página | URL absoluta |
+| `additionalProperty.name` | **Obrigatória** | Nome | Só `librarytype` |
+| `additionalProperty.value` | **Obrigatória** | O valor | Um destes: `public`, `academic`, `corporate`, `government`, `school`, `special` |
+| `member.@id` | **Obrigatória** | Identificador permanente do item, uma URL no seu domínio | URL |
+| `member.name` | **Obrigatória** | Nome | Texto |
+| `member.location` | **Obrigatória** | Endereço da unidade | `Place`, `PostalAddress`, texto ou `VirtualLocation` |
+| `member.location.addressCountry` | **Obrigatória** | País | `Country` ou texto |
+| `member.location.streetAddress` | Recomendada | Rua e número | Texto |
+| `member.location.addressLocality` | Recomendada | Cidade | Texto |
+| `member.location.addressRegion` | Recomendada | Estado ou região | `AdministrativeArea` ou texto |
+| `member.location.postalCode` | Recomendada | CEP | Texto |
 
 :::

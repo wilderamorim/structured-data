@@ -1,75 +1,77 @@
 Generated from the rules of the `job-posting` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/job-posting), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `datePosted` | When the job was published | **Required** | Full ISO 8601 date |
-| `description` | The whole job description, in HTML | **Required** |  |
-| `hiringOrganization` | The company that is hiring | **Required** |  |
-| `title` | The job title | **Required** |  |
-| `baseSalary` | What the employer pays | Recommended |  |
-| `directApply` | Whether people can apply on this page | Recommended |  |
-| `employmentType` | Full time, part time, contract and so on | Recommended | One of `FULL_TIME`, `PART_TIME`, `CONTRACTOR`, `TEMPORARY`, `INTERN`, `VOLUNTEER`, `PER_DIEM`, `OTHER` |
-| `identifier` | The number of the job in the company | Recommended |  |
-| `validThrough` | When the job expires | Recommended | Full ISO 8601 date |
-| `jobLocationType` | Marks a fully remote job | Optional | Only `TELECOMMUTE` |
-| `jobLocation` | Where the person works | **Required** when `jobLocationType` is missing<br>**Required** when `jobLocationType` is given and `applicantLocationRequirements` is not a `Country` |  |
-| `applicantLocationRequirements` | Where applicants of a remote job may live | Recommended when `jobLocationType` is given |  |
-| `experienceRequirements` | Experience asked for | **Required** when `experienceInPlaceOfEducation` is `true` |  |
-| `educationRequirements` | Education asked for | **Required** when `experienceInPlaceOfEducation` is `true` |  |
+| `datePosted` | **Required** | When the job was published | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `description` | **Required** | The whole job description, in HTML | Text or `TextObject` |
+| `hiringOrganization` | **Required** | The company that is hiring | `Organization` or `Person` |
+| `title` | **Required** | The job title | Text |
+| `baseSalary` | Recommended | What the employer pays | `MonetaryAmount`, number or `PriceSpecification` |
+| `directApply` | Recommended | Whether people can apply on this page | True or false |
+| `employmentType` | Recommended | Full time, part time, contract and so on | One of `FULL_TIME`, `PART_TIME`, `CONTRACTOR`, `TEMPORARY`, `INTERN`, `VOLUNTEER`, `PER_DIEM`, `OTHER` |
+| `identifier` | Recommended | The number of the job in the company | `PropertyValue`, text or URL |
+| `validThrough` | Recommended | When the job expires | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `jobLocationType` | Optional | Marks a fully remote job | Only `TELECOMMUTE` |
+| `jobLocation` | **Required** when `jobLocationType` is missing<br>**Required** when `jobLocationType` is given and `applicantLocationRequirements` is not a `Country` | Where the person works | `Place` |
+| `applicantLocationRequirements` | Recommended when `jobLocationType` is given | Where applicants of a remote job may live | `AdministrativeArea` |
+| `experienceRequirements` | **Required** when `experienceInPlaceOfEducation` is `true` | Experience asked for | `OccupationalExperienceRequirements` or text |
+| `educationRequirements` | **Required** when `experienceInPlaceOfEducation` is `true` | Education asked for | `EducationalOccupationalCredential` or text |
 
 ::: details Inside `hiringOrganization`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `name` | Name | **Required** |  |
+| `name` | **Required** | Name | Text |
 
 :::
 
 ::: details Inside `jobLocation`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `address` | Postal address | **Required** |  |
+| `address` | **Required** | Postal address | `PostalAddress` or text |
 
 :::
 
 ::: details Inside `jobLocation.address`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `addressCountry` | Country | **Required** |  |
-| `addressLocality` | City | Recommended |  |
-| `addressRegion` | State or region | Recommended |  |
-| `postalCode` | Postal code | Recommended |  |
-| `streetAddress` | Street and number | Recommended |  |
+| `addressCountry` | **Required** | Country | `Country` or text |
+| `addressLocality` | Recommended | City | Text |
+| `addressRegion` | Recommended | State or region | `AdministrativeArea` or text |
+| `postalCode` | Recommended | Postal code | Text |
+| `streetAddress` | Recommended | Street and number | Text |
 
 :::
 
 ::: details Inside `applicantLocationRequirements`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `name` | Name | **Required** |  |
+| `name` | **Required** | Name | Text |
 
 :::
 
 ::: details Inside `baseSalary`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `currency` | Currency | Recommended |  |
-| `value` | The value | Recommended |  |
+| `currency` | Recommended | Currency | Text |
+| `value` | Recommended | The value | True or false, number, `QualitativeValue`, `StructuredValue` or text |
 
 :::
 
 ::: details Inside `baseSalary.value`
 
-| Property | What it is | Level | Format |
+- At least one of these is recommended: `value` or `minValue`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `unitText` | Pay period: hour, month, year | Recommended | One of `HOUR`, `DAY`, `WEEK`, `MONTH`, `YEAR` |
-| `value` | The value | Recommended: this or `minValue` | Number |
-| `minValue` | Lowest value | Recommended: this or `value` | Number |
-| `maxValue` | Highest value | Optional | Number |
+| `unitText` | Recommended | Pay period: hour, month, year | One of `HOUR`, `DAY`, `WEEK`, `MONTH`, `YEAR` |
+| `value` | At least one recommended, see above | The value | Number |
+| `minValue` | At least one recommended, see above | Lowest value | Number |
+| `maxValue` | Optional | Highest value | Number |
 
 :::
 
@@ -77,9 +79,9 @@ Generated from the rules of the `job-posting` profile, which follow [this Google
 
 Plain text is accepted too. When it is a node:
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `credentialCategory` | Level of education asked for | Optional | One of `high school`, `associate degree`, `bachelor degree`, `professional certificate`, `postgraduate degree` |
+| `credentialCategory` | Optional | Level of education asked for | One of `high school`, `associate degree`, `bachelor degree`, `professional certificate`, `postgraduate degree` |
 
 :::
 
@@ -87,8 +89,8 @@ Plain text is accepted too. When it is a node:
 
 Plain text is accepted too. When it is a node:
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `monthsOfExperience` | Months of experience | Optional | Number |
+| `monthsOfExperience` | Optional | Months of experience | Number |
 
 :::

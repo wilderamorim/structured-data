@@ -1,98 +1,100 @@
 Gerado das regras do perfil `carousel-beta`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/carousels-beta), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `itemListElement` | Os itens, em ordem | **Obrigatória** | Pelo menos 3 itens |
+| `itemListElement` | **Obrigatória** | Os itens, em ordem | Pelo menos 3 itens |
 
 ::: details Dentro de `itemListElement`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `item` | A página ou coisa nesta posição | **Obrigatória** |  |
-| `position` | Posição na lista, começando em 1 | **Obrigatória** | Número |
+| `item` | **Obrigatória** | A página ou coisa nesta posição | `Thing` |
+| `position` | **Obrigatória** | Posição na lista, começando em 1 | Número |
 
 :::
 
 ::: details Dentro de `itemListElement.item`
 
-| Propriedade | O que é | Nível | Formato |
+- Pelo menos uma destas é recomendada: `aggregateRating.ratingCount` ou `aggregateRating.reviewCount`.
+
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `image` | Endereço da imagem, ou um nó de imagem | **Obrigatória** | URL absoluta |
-| `name` | Nome | **Obrigatória** |  |
-| `url` | Endereço da página | **Obrigatória** | URL absoluta |
-| `aggregateRating.ratingValue` | A nota | Recomendada |  |
-| `aggregateRating.ratingCount` | Quantas notas existem | Recomendada: esta ou `aggregateRating.reviewCount` |  |
-| `aggregateRating.reviewCount` | Quantas avaliações escritas existem | Recomendada: esta ou `aggregateRating.ratingCount` |  |
+| `image` | **Obrigatória** | Endereço da imagem, ou um nó de imagem | URL absoluta |
+| `name` | **Obrigatória** | Nome | Texto |
+| `url` | **Obrigatória** | Endereço da página | URL absoluta |
+| `aggregateRating.ratingValue` | Recomendada | A nota | Número ou texto |
+| `aggregateRating.ratingCount` | Pelo menos uma recomendada, veja acima | Quantas notas existem | Número inteiro |
+| `aggregateRating.reviewCount` | Pelo menos uma recomendada, veja acima | Quantas avaliações escritas existem | Número inteiro |
 
 :::
 
 ::: details Dentro de `itemListElement.item`, quando é `LocalBusiness`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `priceRange` | Faixa de preço, como $$ | Recomendada |  |
+| `priceRange` | Recomendada | Faixa de preço, como $$ | Texto |
 
 :::
 
 ::: details Dentro de `itemListElement.item`, quando é `Restaurant`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `priceRange` | Faixa de preço, como $$ | Recomendada |  |
-| `servesCuisine` | Tipo de comida | Recomendada |  |
+| `priceRange` | Recomendada | Faixa de preço, como $$ | Texto |
+| `servesCuisine` | Recomendada | Tipo de comida | Texto |
 
 :::
 
 ::: details Dentro de `itemListElement.item`, quando é `Product`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `offers` | Preço e disponibilidade | Recomendada |  |
+| `offers` | Recomendada | Preço e disponibilidade | `Demand` ou `Offer` |
 
 :::
 
 ::: details Dentro de `itemListElement.item.offers`, quando é `Offer`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `price` | Preço | Recomendada | Número |
-| `priceCurrency` | Moeda do preço | Recomendada |  |
+| `price` | Recomendada | Preço | Número |
+| `priceCurrency` | Recomendada | Moeda do preço | Texto |
 
 :::
 
 ::: details Dentro de `itemListElement.item.offers`, quando é `AggregateOffer`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `lowPrice` | Menor preço | Recomendada | Número |
-| `highPrice` | Maior preço | Recomendada | Número |
-| `priceCurrency` | Moeda do preço | Recomendada |  |
+| `lowPrice` | Recomendada | Menor preço | Número |
+| `highPrice` | Recomendada | Maior preço | Número |
+| `priceCurrency` | Recomendada | Moeda do preço | Texto |
 
 :::
 
 ::: details Dentro de `itemListElement.item`, quando é `Event`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `offers` | Preço e disponibilidade | Recomendada |  |
+| `offers` | Recomendada | Preço e disponibilidade | `Demand` ou `Offer` |
 
 :::
 
 ::: details Dentro de `itemListElement.item.offers`, quando é `Offer`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `price` | Preço | Recomendada | Número |
-| `priceCurrency` | Moeda do preço | Recomendada |  |
+| `price` | Recomendada | Preço | Número |
+| `priceCurrency` | Recomendada | Moeda do preço | Texto |
 
 :::
 
 ::: details Dentro de `itemListElement.item.offers`, quando é `AggregateOffer`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `lowPrice` | Menor preço | Recomendada | Número |
-| `highPrice` | Maior preço | Recomendada | Número |
-| `priceCurrency` | Moeda do preço | Recomendada |  |
+| `lowPrice` | Recomendada | Menor preço | Número |
+| `highPrice` | Recomendada | Maior preço | Número |
+| `priceCurrency` | Recomendada | Moeda do preço | Texto |
 
 :::

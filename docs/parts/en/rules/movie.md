@@ -1,46 +1,48 @@
 Generated from the rules of the `movie` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/movie), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `image` | Image address, or an image node | **Required** | Absolute URL |
-| `name` | Name | **Required** |  |
-| `aggregateRating` | Average of the ratings on the page | Recommended |  |
-| `dateCreated` | Release date | Recommended | Full ISO 8601 date |
-| `director` | Director | Recommended |  |
-| `review` | Reviews shown on the page | Recommended |  |
+| `image` | **Required** | Image address, or an image node | Absolute URL |
+| `name` | **Required** | Name | Text |
+| `aggregateRating` | Recommended | Average of the ratings on the page | `AggregateRating` |
+| `dateCreated` | Recommended | Release date | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `director` | Recommended | Director | `Person` |
+| `review` | Recommended | Reviews shown on the page | `Review` |
 
 ::: details Inside `director`
 
 Plain text is accepted too. When it is a node:
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `name` | Name | Recommended |  |
+| `name` | Recommended | Name | Text |
 
 :::
 
 ::: details Inside `aggregateRating`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `ratingCount` or `reviewCount`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `ratingValue` | The rating | **Required** |  |
-| `bestRating` | Top of the rating scale, 5 when left out | Recommended |  |
-| `worstRating` | Bottom of the rating scale, 1 when left out | Recommended |  |
-| `ratingCount` | How many ratings there are | **Required**: this or `reviewCount` |  |
-| `reviewCount` | How many written reviews there are | **Required**: this or `ratingCount` |  |
+| `ratingValue` | **Required** | The rating | Number or text |
+| `bestRating` | Recommended | Top of the rating scale, 5 when left out | Number or text |
+| `worstRating` | Recommended | Bottom of the rating scale, 1 when left out | Number or text |
+| `ratingCount` | **At least one**, see above | How many ratings there are | Whole number |
+| `reviewCount` | **At least one**, see above | How many written reviews there are | Whole number |
 
 :::
 
 ::: details Inside `review`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `author` | Who wrote it | **Required** |  |
-| `reviewRating` | The rating given | **Required** |  |
-| `datePublished` | When it was published | Recommended | Full ISO 8601 date |
-| `author.name` | Name | **Required** | Shorter than 100 characters |
-| `reviewRating.ratingValue` | The rating | **Required** |  |
-| `reviewRating.bestRating` | Top of the rating scale, 5 when left out | Recommended |  |
-| `reviewRating.worstRating` | Bottom of the rating scale, 1 when left out | Recommended |  |
+| `author` | **Required** | Who wrote it | `Organization` or `Person` |
+| `reviewRating` | **Required** | The rating given | `Rating` |
+| `datePublished` | Recommended | When it was published | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `author.name` | **Required** | Name | Shorter than 100 characters |
+| `reviewRating.ratingValue` | **Required** | The rating | Number or text |
+| `reviewRating.bestRating` | Recommended | Top of the rating scale, 5 when left out | Number or text |
+| `reviewRating.worstRating` | Recommended | Bottom of the rating scale, 1 when left out | Number or text |
 
 :::

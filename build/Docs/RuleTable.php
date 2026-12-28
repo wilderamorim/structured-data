@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ElePHPant\StructuredData\Build\Docs;
 
+use ElePHPant\StructuredData\Build\Generator\Vocabulary;
 use ElePHPant\StructuredData\Validation\NodeInspector;
 use ElePHPant\StructuredData\Validation\Profile;
 use LogicException;
@@ -20,6 +21,9 @@ final class RuleTable
     /** @var array<string, array{levels: list<string>, notes: list<string>}> */
     private array $rows = [];
 
+    /** @var list<string> what the current table says about several properties at once, such as "at least one of" */
+    private array $groups = [];
+
     /** @var list<string> */
     private array $sections = [];
 
@@ -33,17 +37,23 @@ final class RuleTable
         private readonly string $profile,
         private readonly Language $language,
         private readonly array $properties,
+        private readonly Vocabulary $vocabulary,
     ) {}
 
     /**
      * @param array<array-key, mixed> $definition the contents of the rule file
      * @param array<string, array{en: string, pt: string}> $properties what each property means
      */
-    public static function render(string $profile, array $definition, Language $language, array $properties): string
-    {
+    public static function render(
+        string $profile,
+        array $definition,
+        Language $language,
+        array $properties,
+        Vocabulary $vocabulary,
+    ): string {
         // A definition the validator would refuse must not be documented.
         $loaded = Profile::fromArray($profile, $definition);
-        $table = new self($profile, $language, $properties);
+        $table = new self($profile, $language, $properties, $vocabulary);
         $table->collect($definition, '', []);
         $main = $table->rows('');
         $table->sections($definition, '');
@@ -70,9 +80,9 @@ final class RuleTable
             $lines[] = sprintf(
                 '| `%s` | %s | %s | %s |',
                 $path,
-                $this->meaning($prefix . $path),
                 implode('<br>', array_unique($row['levels'])) ?: $this->language->text('optional'),
-                implode('<br>', $notes),
+                $this->meaning($prefix . $path),
+                implode('<br>', $notes === [] ? [$this->values($path)] : $notes),
             );
         }
 
@@ -80,7 +90,7 @@ final class RuleTable
             array_unshift($lines, $this->language->text('columns'), '|---|---|---|---|');
         }
 
-        return implode("\n", $lines);
+        return implode("\n\n", array_filter([implode("\n", $this->groups), implode("\n", $lines)]));
     }
 
     /**
@@ -111,9 +121,13 @@ final class RuleTable
             foreach (self::sets($rules[$key] ?? []) as $group) {
                 $group = self::strings($group);
 
+                $names = array_map(static fn(string $path): string => '`' . $base . $path . '`', $group);
+                $last = array_pop($names);
+                $list = implode(', ', $names) . $this->language->text('or') . $last;
+                $this->groups[] = '- ' . $qualified('', $this->language->text($key, $list)) . '.';
+
                 foreach ($group as $path) {
-                    $others = array_map(static fn(string $other): string => '`' . $other . '`', array_diff($group, [$path]));
-                    $this->level($base . $path, $qualified($path, $this->language->text($key, implode(', ', $others))));
+                    $this->level($base . $path, $this->language->text($key . 'Row'));
                 }
             }
         }
@@ -177,12 +191,12 @@ final class RuleTable
         $types = self::strings($set['types'] ?? []);
         $title = $this->language->text($types === [] ? 'inside' : 'inside_type', $path, implode('`, `', $types));
         $position = count($this->sections);
-        $outer = $this->rows;
-        $this->rows = [];
+        [$rows, $groups] = [$this->rows, $this->groups];
+        [$this->rows, $this->groups] = [[], []];
         $this->collect($set, '', []);
         $this->deeper($set, $path . '.', '');
         $table = $this->rows($path . '.');
-        $this->rows = $outer;
+        [$this->rows, $this->groups] = [$rows, $groups];
 
         if (($set['allowText'] ?? false) === true) {
             $table = $this->language->text('allow_text') . ($table === '' ? '' : "\n\n" . $table);
@@ -285,6 +299,27 @@ final class RuleTable
             in_array($name, self::strings($constants['URL_PROPERTIES'] ?? []), true) => [$this->language->text('url')],
             default => [],
         };
+    }
+
+    /**
+     * What schema.org takes in this property, for the ones no rule says more about.
+     */
+    private function values(string $path): string
+    {
+        $name = substr($path, (int) strrpos('.' . $path, '.'));
+
+        if (str_starts_with($name, '@')) {
+            return $this->language->text($name);
+        }
+
+        $values = array_map(
+            fn(string $range): string => $this->language->kind($range) ?? '`' . $range . '`',
+            ($this->vocabulary->properties[$name] ?? null)->ranges ?? ['Text'],
+        );
+        $values = array_values(array_unique($values));
+        $last = array_pop($values);
+
+        return ucfirst($values === [] ? (string) $last : implode(', ', $values) . $this->language->text('or') . $last);
     }
 
     /**

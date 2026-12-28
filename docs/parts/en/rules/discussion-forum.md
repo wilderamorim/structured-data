@@ -1,50 +1,55 @@
 Generated from the rules of the `discussion-forum` profile, which follow [this Google page](https://developers.google.com/search/docs/appearance/structured-data/discussion-forum), checked on 2026-12-28.
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `text`, `image`, `video` or `url`.
+- At least one of these is recommended: `text`, `image` or `video`.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `author` | Who wrote it | **Required** |  |
-| `datePublished` | When it was published | **Required** | Full ISO 8601 date |
-| `url` | Address of the page | Recommended<br>**Required**: this or `text`, `image`, `video` | Absolute URL |
-| `text` | The text | **Required**: this or `image`, `video`, `url`<br>Recommended: this or `image`, `video` |  |
-| `image` | Image address, or an image node | **Required**: this or `text`, `video`, `url`<br>Recommended: this or `text`, `video` | Absolute URL |
-| `video` | Video | **Required**: this or `text`, `image`, `url`<br>Recommended: this or `text`, `image` |  |
-| `dateModified` | Last change | Optional | Full ISO 8601 date |
-| `commentCount` | How many comments there are | Optional | Number |
-| `digitalSourceType` | Says that a machine wrote it | Optional | One of `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
-| `creativeWorkStatus` | Says that the text was deleted | Optional | Only `Deleted` |
+| `author` | **Required** | Who wrote it | `Organization` or `Person` |
+| `datePublished` | **Required** | When it was published | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `url` | Recommended<br>**At least one**, see above | Address of the page | Absolute URL |
+| `text` | **At least one**, see above<br>At least one recommended, see above | The text | Text |
+| `image` | **At least one**, see above<br>At least one recommended, see above | Image address, or an image node | Absolute URL |
+| `video` | **At least one**, see above<br>At least one recommended, see above | Video | `Clip` or `VideoObject` |
+| `dateModified` | Optional | Last change | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `commentCount` | Optional | How many comments there are | Number |
+| `digitalSourceType` | Optional | Says that a machine wrote it | One of `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
+| `creativeWorkStatus` | Optional | Says that the text was deleted | Only `Deleted` |
 
 ::: details Inside `author`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `name` | Name | **Required** |  |
-| `url` | Address of the page | Recommended | Absolute URL |
+| `name` | **Required** | Name | Text |
+| `url` | Recommended | Address of the page | Absolute URL |
 
 :::
 
 ::: details Inside `interactionStatistic`
 
-| Property | What it is | Level | Format |
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `interactionType` | What is counted: likes, views, follows | **Required** |  |
-| `userInteractionCount` | The number | **Required** | Number |
+| `interactionType` | **Required** | What is counted: likes, views, follows | `Action` |
+| `userInteractionCount` | **Required** | The number | Number |
 
 :::
 
 ::: details Inside `comment`
 
-| Property | What it is | Level | Format |
+- At least one of these is **required**: `text`, `image` or `video` when `creativeWorkStatus` is missing.
+
+| Property | Level | What it is | Value |
 |---|---|---|---|
-| `author` | Who wrote it | **Required** |  |
-| `datePublished` | When it was published | **Required** | Full ISO 8601 date |
-| `dateModified` | Last change | Optional | Full ISO 8601 date |
-| `url` | Address of the page | Optional | Absolute URL |
-| `commentCount` | How many comments there are | Optional | Number |
-| `digitalSourceType` | Says that a machine wrote it | Optional | One of `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
-| `creativeWorkStatus` | Says that the text was deleted | Optional | Only `Deleted` |
-| `text` | The text | **Required**: this or `image`, `video` when `creativeWorkStatus` is missing |  |
-| `image` | Image address, or an image node | **Required**: this or `text`, `video` when `creativeWorkStatus` is missing | Absolute URL |
-| `video` | Video | **Required**: this or `text`, `image` when `creativeWorkStatus` is missing |  |
+| `author` | **Required** | Who wrote it | `Organization` or `Person` |
+| `datePublished` | **Required** | When it was published | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `dateModified` | Optional | Last change | ISO 8601 date with year, month and day, such as `2026-12-28` or `2026-12-28T09:30:00-03:00` |
+| `url` | Optional | Address of the page | Absolute URL |
+| `commentCount` | Optional | How many comments there are | Number |
+| `digitalSourceType` | Optional | Says that a machine wrote it | One of `TrainedAlgorithmicMediaDigitalSource`, `AlgorithmicMediaDigitalSource` |
+| `creativeWorkStatus` | Optional | Says that the text was deleted | Only `Deleted` |
+| `text` | **At least one**, see above | The text | Text |
+| `image` | **At least one**, see above | Image address, or an image node | Absolute URL |
+| `video` | **At least one**, see above | Video | `Clip` or `VideoObject` |
 
 :::
 

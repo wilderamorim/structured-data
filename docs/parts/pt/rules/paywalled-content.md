@@ -1,16 +1,16 @@
 Gerado das regras do perfil `paywalled-content`, que seguem [esta página do Google](https://developers.google.com/search/docs/appearance/structured-data/paywalled-content), conferida em 28/12/2026.
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `isAccessibleForFree` | Se é gratuito para ler ou usar | **Obrigatória** |  |
-| `hasPart` | Os trechos atrás do paywall | Recomendada |  |
+| `isAccessibleForFree` | **Obrigatória** | Se é gratuito para ler ou usar | Verdadeiro ou falso |
+| `hasPart` | Recomendada | Os trechos atrás do paywall | `CreativeWork` |
 
 ::: details Dentro de `hasPart`, quando é `WebPageElement`
 
-| Propriedade | O que é | Nível | Formato |
+| Propriedade | Nível | O que é | Valor |
 |---|---|---|---|
-| `@type` | O tipo do schema.org | Recomendada |  |
-| `isAccessibleForFree` | Se é gratuito para ler ou usar | Recomendada |  |
-| `cssSelector` | Seletor CSS do trecho da página | Recomendada | Seletor de classe, como `.paywall` |
+| `@type` | Recomendada | O tipo do schema.org | Nome de um tipo do schema.org |
+| `isAccessibleForFree` | Recomendada | Se é gratuito para ler ou usar | Verdadeiro ou falso |
+| `cssSelector` | Recomendada | Seletor CSS do trecho da página | Seletor de classe, como `.paywall` |
 
 :::

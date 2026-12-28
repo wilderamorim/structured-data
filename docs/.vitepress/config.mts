@@ -40,6 +40,7 @@ const guide: Group[] = [
     pt: 'Bom saber',
     items: [
       ['security', 'Security', 'Segurança'],
+      ['comparison', 'Compared with other packages', 'Comparação com outros pacotes'],
       ['limitations', 'Limitations', 'Limitações'],
       ['upgrading', 'Upgrading from 0.x', 'Migrar da versão 0.x'],
     ],

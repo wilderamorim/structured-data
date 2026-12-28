@@ -82,6 +82,25 @@ It needs PHP 8.3 and has no other dependencies. Laravel 12 and 13 are supported.
 It does not write meta tags, Open Graph or sitemaps. And no markup improves the position of a page or guarantees a rich
 result: each recipe page says what Google does with that type.
 
+## Compared with other packages
+
+Each one installed and run on 2026-12-28.
+
+| | Structured Data 1.0 | [spatie/schema-org](https://github.com/spatie/schema-org) 5.0.3 | [laravel/head](https://laravel.com/docs/head) 0.4.0 | [laravel-seo](https://github.com/ralphjsmit/laravel-seo) 1.8.3 | [seokit](https://github.com/larament/seokit) 1.7.0 |
+|---|---|---|---|---|---|
+| schema.org 30.1 types with their own class or method, of 921 | 921 | 917 | 19 | 3 | 7 |
+| Checks data against Google's rules | yes | no | no | no | no |
+| Several nodes linked by `@id` | yes | yes | yes | no | no |
+| Meta tags, Open Graph, Twitter cards | no | no | yes | yes | yes |
+| Without Laravel | yes | yes | no | no | no |
+| Requires | PHP 8.3 | PHP 8.4 | PHP 8.3, Laravel 13.17 | PHP 8.2, Laravel 11.11 | PHP 8.3, Laravel 11 |
+| Published by the Laravel team | no | no | yes | no | no |
+
+For the whole `<head>` of a Laravel 13 application, use `laravel/head`. To edit SEO fields per record in the database,
+use `laravel-seo` or `seokit`. If you only need a builder of types and already use `spatie/schema-org`, it does that.
+[The full comparison](https://wilderamorim.github.io/structured-data/guide/comparison) lists what each one does that this
+package does not ([em português](https://wilderamorim.github.io/structured-data/pt/guide/comparison)).
+
 ## In Laravel
 
 ```blade

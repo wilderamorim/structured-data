@@ -11,7 +11,6 @@ namespace ElePHPant\StructuredData;
  */
 final class StructuredData
 {
-
     /**
      * @param array<array-key, mixed>|object|null $data see Recipe::from()
      */
@@ -47,9 +46,25 @@ final class StructuredData
     /**
      * @param array<array-key, mixed>|object|null $data see Recipe::from()
      */
+    public static function website(array|object|null $data = null): Recipes\WebSite
+    {
+        return Recipes\WebSite::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
     public static function organization(array|object|null $data = null): Recipes\Organization
     {
         return Recipes\Organization::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function profilePage(array|object|null $data = null): Recipes\ProfilePage
+    {
+        return Recipes\ProfilePage::from($data);
     }
 
     /**

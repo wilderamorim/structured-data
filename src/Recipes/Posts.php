@@ -22,6 +22,8 @@ use Stringable;
  * Like Commerce, every builder leaves out null and '', never fills in a value, and returns null when nothing is given.
  * An author is a name, a node, a reference, a person or organization recipe, or a model. A comment in a list is a
  * text, a node, or an array with the parameter names of comment().
+ *
+ * @internal
  */
 final class Posts
 {

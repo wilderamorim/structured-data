@@ -11,6 +11,10 @@ description: What the package does not do and the cases where its result may sur
 - Asking Google. The validator applies the documented rules. It does not know if a page was indexed or will have a rich
   result. The [Rich Results Test](https://search.google.com/test/rich-results) is the reference.
 
+## Install size
+
+The package takes about 9 MB on disk, most of it the schema.org types. PHP loads only the classes you use.
+
 ## Dates have to be in ISO 8601
 
 `28/12/2026` is printed as it came and reported as an error. The package does not convert it.

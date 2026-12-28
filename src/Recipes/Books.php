@@ -17,6 +17,8 @@ use Stringable;
  *
  * Every builder leaves out null and '', never fills in a value, and returns null when nothing is given. Arrays are
  * indexed by the parameter names of the builder.
+ *
+ * @internal
  */
 final class Books
 {

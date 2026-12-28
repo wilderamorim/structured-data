@@ -15,3 +15,5 @@
 /Dockerfile         export-ignore
 /phpstan.neon       export-ignore
 /phpunit.xml        export-ignore
+/src/Recipes/README.md export-ignore
+/src/Validation/Rules/README.md export-ignore

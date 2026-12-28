@@ -16,6 +16,8 @@ use Stringable;
  *
  * Every builder leaves out null and '', keeps 0 and false, never fills in a value such as a currency, and returns
  * null when nothing is given.
+ *
+ * @internal apart from priceSpecification(), which the documentation tells you to call
  */
 final class Commerce
 {

@@ -11,6 +11,10 @@ description: O que o pacote não faz e os casos em que o resultado pode surpreen
 - Consultar o Google. O validador aplica as regras documentadas. Ele não sabe se a página foi indexada nem se vai ter
   resultado especial. A referência é o [Teste de pesquisa aprimorada](https://search.google.com/test/rich-results).
 
+## Tamanho da instalação
+
+O pacote ocupa cerca de 9 MB em disco, quase tudo com os tipos do schema.org. O PHP carrega só as classes que você usa.
+
 ## Datas precisam estar em ISO 8601
 
 `28/12/2026` sai como veio e é apontada como erro. O pacote não converte.

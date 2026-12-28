@@ -7,6 +7,7 @@ namespace ElePHPant\StructuredData\Recipes;
 use DateTimeInterface;
 use ElePHPant\StructuredData\Contracts\HasOrganization;
 use ElePHPant\StructuredData\Node;
+use ElePHPant\StructuredData\Recipes\Concerns\CommercePolicies;
 use ElePHPant\StructuredData\Recipes\Concerns\ContactDetails;
 use ElePHPant\StructuredData\Recipes\Concerns\Images;
 use ElePHPant\StructuredData\Recipes\Concerns\InteractionStatistics;
@@ -24,6 +25,7 @@ use Stringable;
  */
 final class Organization extends Recipe
 {
+    use CommercePolicies;
     use ContactDetails;
     use Images;
     use InteractionStatistics;

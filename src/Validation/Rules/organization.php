@@ -19,5 +19,9 @@ return [
             'allowText' => true,
         ],
         'contactPoint' => ['recommended' => ['email', 'telephone']],
+        // Each of these has its own page: return-policy, shipping-policy and loyalty-program.
+        'hasMerchantReturnPolicy' => require __DIR__ . '/shared/return-policy.php',
+        'hasShippingService' => require __DIR__ . '/shared/shipping-service.php',
+        'hasMemberProgram' => require __DIR__ . '/shared/member-program.php',
     ],
 ];

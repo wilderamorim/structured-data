@@ -90,4 +90,28 @@ final class StructuredData
     {
         return Recipes\AggregateRating::from($data);
     }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function merchantReturnPolicy(array|object|null $data = null): Recipes\MerchantReturnPolicy
+    {
+        return Recipes\MerchantReturnPolicy::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function shippingPolicy(array|object|null $data = null): Recipes\ShippingPolicy
+    {
+        return Recipes\ShippingPolicy::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function loyaltyProgram(array|object|null $data = null): Recipes\LoyaltyProgram
+    {
+        return Recipes\LoyaltyProgram::from($data);
+    }
 }

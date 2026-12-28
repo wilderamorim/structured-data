@@ -360,6 +360,8 @@ final class SharedLayerTest extends RecipeTestCase
             static fn(ReflectionMethod $factory): string => 'Has' . ucfirst($factory->getName()),
             (new ReflectionClass(StructuredData::class))->getMethods(ReflectionMethod::IS_PUBLIC),
         );
+        // meta() is not a recipe.
+        $expected = array_values(array_diff($expected, ['HasMeta']));
         // "website" is one word as a method and two as a class.
         $expected = array_map(static fn(string $name): string => $name === 'HasWebsite' ? 'HasWebSite' : $name, $expected);
         sort($contracts);

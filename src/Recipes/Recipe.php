@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ElePHPant\StructuredData\Recipes;
 
 use ElePHPant\StructuredData\Graph;
+use ElePHPant\StructuredData\Meta\Meta;
 use ElePHPant\StructuredData\Node;
 use ElePHPant\StructuredData\Reference;
 use ElePHPant\StructuredData\Validation\Report;
@@ -175,6 +176,15 @@ abstract class Recipe implements Stringable
         }
 
         return Graph::make()->add($main, ...$lifted, ...$extra);
+    }
+
+    /**
+     * The tags of the head element for the page this recipe describes; nothing of it is written otherwise. Each call
+     * gives a new object, so set what you need on the one you render.
+     */
+    public function meta(): Meta
+    {
+        return new Meta($this);
     }
 
     public function validate(?string $profile = null): Report

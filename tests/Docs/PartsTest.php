@@ -43,6 +43,8 @@ final class PartsTest extends TestCase
             static fn(ReflectionMethod $method): string => $method->getName(),
             (new ReflectionClass(StructuredData::class))->getMethods(ReflectionMethod::IS_PUBLIC),
         );
+        // meta() is not a recipe.
+        $methods = array_values(array_diff($methods, ['meta']));
         $documented = array_column(Parts::RECIPES, 0);
         sort($methods);
         sort($documented);

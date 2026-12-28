@@ -106,6 +106,11 @@ final class ServiceProviderTest extends TestCase
         $comment = (string) (new ReflectionClass(Facade::class))->getDocComment();
 
         foreach ((new ReflectionClass(StructuredData::class))->getMethods() as $method) {
+            // meta() is not a recipe.
+            if ($method->getName() === 'meta') {
+                continue;
+            }
+
             $recipe = (string) $method->getReturnType();
             $recipe = substr($recipe, (int) strrpos($recipe, '\\') + 1);
 

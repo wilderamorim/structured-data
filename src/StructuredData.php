@@ -284,4 +284,20 @@ final class StructuredData
     {
         return Recipes\DiscussionForum::from($data);
     }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function mathSolver(array|object|null $data = null): Recipes\MathSolver
+    {
+        return Recipes\MathSolver::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function speakable(array|object|null $data = null): Recipes\Speakable
+    {
+        return Recipes\Speakable::from($data);
+    }
 }

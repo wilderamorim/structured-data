@@ -10,6 +10,7 @@ use ElePHPant\StructuredData\Recipes\Concerns\Authors;
 use ElePHPant\StructuredData\Recipes\Concerns\Breadcrumbs;
 use ElePHPant\StructuredData\Recipes\Concerns\Images;
 use ElePHPant\StructuredData\Recipes\Concerns\Publisher;
+use ElePHPant\StructuredData\Recipes\Concerns\Speakables;
 use ElePHPant\StructuredData\Schema;
 use Stringable;
 
@@ -27,6 +28,7 @@ abstract class ArticleRecipe extends Recipe
     use Breadcrumbs;
     use Images;
     use Publisher;
+    use Speakables;
 
     public const PROFILE = 'article';
 
@@ -81,5 +83,18 @@ abstract class ArticleRecipe extends Recipe
         $url = (string) $url;
 
         return $this->put('mainEntityOfPage', $url === '' ? null : Schema::webPage()->id($url));
+    }
+
+    /**
+     * CSS selectors of the parts to be read aloud (BETA); use this or speakableXPath().
+     */
+    public function speakable(string|Stringable|null ...$cssSelectors): static
+    {
+        return $this->selectors('cssSelector', ...$cssSelectors);
+    }
+
+    public function speakableXPath(string|Stringable|null ...$xPaths): static
+    {
+        return $this->selectors('xPath', ...$xPaths);
     }
 }

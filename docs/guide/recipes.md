@@ -16,7 +16,7 @@ use ElePHPant\StructuredData\StructuredData;
 
 $product = StructuredData::product()
     ->name('Runner One')
-    ->offer(price: 399.90, currency: 'BRL', availability: 'InStock');
+    ->offer(price: 399.90, priceCurrency: 'BRL', availability: 'InStock');
 
 echo $product;
 ```
@@ -43,7 +43,7 @@ wrong key throws an `InvalidArgumentException`, so a typo does not go unnoticed.
 ```php
 $product = StructuredData::product([
     'name' => 'Runner One',
-    'offer' => ['price' => 399.90, 'currency' => 'BRL', 'availability' => 'InStock'],
+    'offer' => ['price' => 399.90, 'priceCurrency' => 'BRL', 'availability' => 'InStock'],
 ]);
 ```
 
@@ -64,7 +64,7 @@ final class Shoe implements HasProduct
     {
         return [
             'name' => $this->name,
-            'offer' => ['price' => $this->price, 'currency' => 'BRL', 'availability' => 'InStock'],
+            'offer' => ['price' => $this->price, 'priceCurrency' => 'BRL', 'availability' => 'InStock'],
         ];
     }
 }
@@ -84,7 +84,7 @@ Every recipe has a contract in `ElePHPant\StructuredData\Contracts`, named after
 echo StructuredData::product()
     ->name('Sticker')
     ->description(null)
-    ->offer(price: 0, currency: 'BRL');
+    ->offer(price: 0, priceCurrency: 'BRL');
 ```
 
 ```json

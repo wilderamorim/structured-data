@@ -1,7 +1,7 @@
 | Método | Argumentos |
 |---|---|
 | `applicantLocationRequirements()` | `places`, um ou mais |
-| `baseSalary()` | `value`, `currency`, `unit`, `min`, `max` |
+| `baseSalary()` | `value`, `currency`, `unitText`, `minValue`, `maxValue` |
 | `breadcrumb()` | `trail` |
 | `datePosted()` | `date` |
 | `description()` | `description` |
@@ -13,7 +13,7 @@
 | `hiringOrganization()` | `name`, `sameAs`, `logo` |
 | `id()` | `id` |
 | `identifier()` | `value`, `name` |
-| `jobLocation()` | `streetAddress`, `locality`, `region`, `postalCode`, `country`; chame de novo para incluir outro |
+| `jobLocation()` | `streetAddress`, `addressLocality`, `addressRegion`, `postalCode`, `addressCountry`; chame de novo para incluir outro |
 | `remote()` | `remote` |
 | `title()` | `title` |
 | `url()` | `url` |

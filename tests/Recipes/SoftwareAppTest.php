@@ -42,8 +42,8 @@ final class SoftwareAppTest extends RecipeTestCase
 
     public function testAFreeAppNeedsNoCurrency(): void
     {
-        $free = StructuredData::softwareApp(['name' => 'A', 'offer' => ['price' => 0], 'review' => ['rating' => 5, 'author' => 'Ann']]);
-        $paid = StructuredData::softwareApp(['name' => 'A', 'offer' => ['price' => '2'], 'review' => ['rating' => 5, 'author' => 'Ann']]);
+        $free = StructuredData::softwareApp(['name' => 'A', 'offer' => ['price' => 0], 'review' => ['ratingValue' => 5, 'author' => 'Ann']]);
+        $paid = StructuredData::softwareApp(['name' => 'A', 'offer' => ['price' => '2'], 'review' => ['ratingValue' => 5, 'author' => 'Ann']]);
 
         self::assertStringContainsString('"price":0}', $free->toJson());
         self::assertNotContains('missing_recommended offers.priceCurrency', self::warnings($free->validate()));

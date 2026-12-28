@@ -16,7 +16,7 @@ $event = StructuredData::event()
     ->performer('Banda Compasso', 'PerformingGroup')
     ->offer(
         price: 80,
-        currency: 'BRL',
+        priceCurrency: 'BRL',
         availability: 'InStock',
         url: 'https://example.com/events/night-run/tickets',
         validFrom: '2026-12-01T10:00:00-03:00',

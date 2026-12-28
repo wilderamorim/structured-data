@@ -20,6 +20,6 @@ $recipe = StructuredData::recipe()
     ->step('Blend the carrots, eggs and oil.', 'Blend', 'https://example.com/recipes/carrot-cake#blend')
     ->step('Mix in the sugar and the flour.', 'Mix', 'https://example.com/recipes/carrot-cake#mix')
     ->step('Bake for 40 minutes at 180 °C.', 'Bake', 'https://example.com/recipes/carrot-cake#bake')
-    ->aggregateRating(4.9, ratingCount: 210, best: 5, worst: 1);
+    ->aggregateRating(4.9, ratingCount: 210, bestRating: 5, worstRating: 1);
 
 echo $recipe;

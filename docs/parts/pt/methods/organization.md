@@ -1,6 +1,6 @@
 | Método | Argumentos |
 |---|---|
-| `address()` | `streetAddress`, `locality`, `region`, `postalCode`, `country`; chame de novo para incluir outro |
+| `address()` | `streetAddress`, `addressLocality`, `addressRegion`, `postalCode`, `addressCountry`; chame de novo para incluir outro |
 | `agentInteractionStatistic()` | `action`, `count`; chame de novo para incluir outro |
 | `alternateName()` | `names`, um ou mais |
 | `contactPoint()` | `telephone`, `email`, `contactType`; chame de novo para incluir outro |
@@ -20,7 +20,7 @@
 | `merchantReturnPolicy()` | `policies`, um ou mais |
 | `naics()` | `code` |
 | `name()` | `name` |
-| `numberOfEmployees()` | `value`, `min`, `max` |
+| `numberOfEmployees()` | `value`, `minValue`, `maxValue` |
 | `sameAs()` | `urls`, um ou mais |
 | `shippingPolicy()` | `policies`, um ou mais |
 | `taxId()` | `id` |

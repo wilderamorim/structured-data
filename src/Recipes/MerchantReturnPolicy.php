@@ -145,16 +145,16 @@ final class MerchantReturnPolicy extends Recipe
      */
     #[Repeatable]
     public function seasonalOverride(
-        string|BackedEnum|null $category = null,
+        string|BackedEnum|null $returnPolicyCategory = null,
         DateTimeInterface|Stringable|string|null $startDate = null,
         DateTimeInterface|Stringable|string|null $endDate = null,
-        int|float|string|null $days = null,
+        int|float|string|null $merchantReturnDays = null,
     ): static {
         return $this->append('returnPolicySeasonalOverride', Commerce::filled(Schema::merchantReturnPolicySeasonalOverride(), [
-            'returnPolicyCategory' => Commerce::term($category),
+            'returnPolicyCategory' => Commerce::term($returnPolicyCategory),
             'startDate' => $startDate,
             'endDate' => $endDate,
-            'merchantReturnDays' => $days,
+            'merchantReturnDays' => $merchantReturnDays,
         ]));
     }
 

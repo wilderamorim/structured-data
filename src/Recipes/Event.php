@@ -74,20 +74,20 @@ final class Event extends Recipe
      *
      * @param string|object|null $name the name of the venue, or a Place node, a reference, a local business recipe or
      *                                 a model
-     * @param string|null $country ISO 3166-1 alpha-2 code
+     * @param string|null $addressCountry ISO 3166-1 alpha-2 code
      */
     public function location(
         string|object|null $name = null,
         ?string $streetAddress = null,
-        ?string $locality = null,
-        ?string $region = null,
+        ?string $addressLocality = null,
+        ?string $addressRegion = null,
         ?string $postalCode = null,
-        ?string $country = null,
+        ?string $addressCountry = null,
     ): static {
         $this->links('location');
 
         if (is_object($name)) {
-            if ($streetAddress !== null || $locality !== null || $region !== null || $postalCode !== null || $country !== null) {
+            if ($streetAddress !== null || $addressLocality !== null || $addressRegion !== null || $postalCode !== null || $addressCountry !== null) {
                 throw new InvalidArgumentException('location() takes an object alone.');
             }
 
@@ -106,10 +106,10 @@ final class Event extends Recipe
             'name' => $name,
             'address' => self::filled(Schema::postalAddress(), [
                 'streetAddress' => $streetAddress,
-                'addressLocality' => $locality,
-                'addressRegion' => $region,
+                'addressLocality' => $addressLocality,
+                'addressRegion' => $addressRegion,
                 'postalCode' => $postalCode,
-                'addressCountry' => $country,
+                'addressCountry' => $addressCountry,
             ]),
         ]));
     }

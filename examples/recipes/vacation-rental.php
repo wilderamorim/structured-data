@@ -26,7 +26,7 @@ $rental = StructuredData::vacationRental()
     ->amenity('wifi')
     ->amenity('petsAllowed', false)
     ->amenity('parkingType', 'Free')
-    ->aggregateRating(4.8, reviewCount: 31, best: 5, worst: 1)
-    ->review(5, 'Carlos Prado', datePublished: '2026-10-02', body: 'Clean and close to everything.');
+    ->aggregateRating(4.8, reviewCount: 31, bestRating: 5, worstRating: 1)
+    ->review(5, 'Carlos Prado', datePublished: '2026-10-02', reviewBody: 'Clean and close to everything.');
 
 echo $rental;

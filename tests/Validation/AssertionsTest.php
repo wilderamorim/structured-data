@@ -124,7 +124,7 @@ final class AssertionsTest extends TestCase
 
     public function testARecipeIsValidatedByItsOwnProfile(): void
     {
-        $product = StructuredData::product()->name('Lamp')->merchantListing()->review(rating: 5, author: 'Ana');
+        $product = StructuredData::product()->name('Lamp')->merchantListing()->review(ratingValue: 5, author: 'Ana');
 
         $this->expectException(AssertionFailedError::class);
         $this->expectExceptionMessage('merchant-listing');

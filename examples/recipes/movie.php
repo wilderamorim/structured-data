@@ -8,7 +8,7 @@ $movie = StructuredData::movie()
     ->image('https://example.com/images/the-long-run-6x9.jpg')
     ->dateCreated('2025-08-14')
     ->director('Marina Couto')
-    ->aggregateRating(4.2, ratingCount: 340, best: 5, worst: 1)
-    ->review(4, 'Carlos Prado', best: 5, worst: 1, datePublished: '2025-08-20');
+    ->aggregateRating(4.2, ratingCount: 340, bestRating: 5, worstRating: 1)
+    ->review(4, 'Carlos Prado', bestRating: 5, worstRating: 1, datePublished: '2025-08-20');
 
 echo $movie;

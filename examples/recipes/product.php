@@ -12,13 +12,13 @@ $product = StructuredData::product()
     ->gtin13('7891234567895')
     ->offer(
         price: 399.90,
-        currency: 'BRL',
+        priceCurrency: 'BRL',
         availability: 'InStock',
         url: 'https://example.com/shoes/runner-one',
         priceValidUntil: '2027-01-31',
-        condition: 'NewCondition',
+        itemCondition: 'NewCondition',
         shipping: [
-            'rate' => 19.90, 'currency' => 'BRL', 'country' => 'BR',
+            'rate' => 19.90, 'currency' => 'BRL', 'addressCountry' => 'BR',
             'minHandlingDays' => 0, 'maxHandlingDays' => 1, 'minTransitDays' => 2, 'maxTransitDays' => 6,
         ],
         returns: [
@@ -26,8 +26,8 @@ $product = StructuredData::product()
             'returnMethod' => 'ReturnByMail', 'returnFees' => 'FreeReturn',
         ],
     )
-    ->aggregateRating(4.6, reviewCount: 89, best: 5, worst: 1)
-    ->review(5, 'Carlos Prado', body: 'Comfortable from the first run.', datePublished: '2026-11-20')
+    ->aggregateRating(4.6, reviewCount: 89, bestRating: 5, worstRating: 1)
+    ->review(5, 'Carlos Prado', reviewBody: 'Comfortable from the first run.', datePublished: '2026-11-20')
     // The product is bought on this page, so ask for the stricter rules.
     ->merchantListing();
 

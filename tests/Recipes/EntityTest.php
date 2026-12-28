@@ -20,9 +20,9 @@ final class EntityTest extends RecipeTestCase
             ->telephone('+47-99-999-9999')
             ->address(
                 streetAddress: 'Rue Improbable 99',
-                locality: 'Paris',
-                country: 'FR',
-                region: 'Ile-de-France',
+                addressLocality: 'Paris',
+                addressCountry: 'FR',
+                addressRegion: 'Ile-de-France',
                 postalCode: '75001',
             )
             ->vatId('FR12345678901')
@@ -76,7 +76,7 @@ final class EntityTest extends RecipeTestCase
             ->alternateName('Ex', 'EC')
             ->legalName('Example SA')
             ->contactPoint(telephone: '+47-99-999-9900', email: 'support@example.com', contactType: 'Customer Service')
-            ->numberOfEmployees(min: 100, max: 999)
+            ->numberOfEmployees(minValue: 100, maxValue: 999)
             ->taxId('1')
             ->duns('2')
             ->leiCode('3')
@@ -95,7 +95,7 @@ final class EntityTest extends RecipeTestCase
     public function testEmptyPartsCreateNoNode(): void
     {
         $organization = StructuredData::organization()
-            ->address(streetAddress: '', country: null)
+            ->address(streetAddress: '', addressCountry: null)
             ->contactPoint()
             ->numberOfEmployees();
 
@@ -140,7 +140,7 @@ final class EntityTest extends RecipeTestCase
     {
         self::assertSame(
             '{"@context":"https://schema.org","@type":"Organization"}',
-            StructuredData::organization(['numberOfEmployees' => ['value' => '', 'min' => '', 'max' => '']])->toJson(),
+            StructuredData::organization(['numberOfEmployees' => ['value' => '', 'minValue' => '', 'maxValue' => '']])->toJson(),
         );
         self::assertSame(
             '{"@context":"https://schema.org","@type":"Organization"}',

@@ -17,7 +17,7 @@ $feed = StructuredData::bookFeed()
             'read' => [
                 'url' => 'https://example.com/buy/9787543321724',
                 'platforms' => ['DesktopWebPlatform', 'AndroidPlatform', 'IOSPlatform'],
-                'offers' => [['category' => 'purchase', 'price' => 59.90, 'currency' => 'BRL', 'regions' => ['BR']]],
+                'offers' => [['category' => 'purchase', 'price' => 59.90, 'priceCurrency' => 'BRL', 'regions' => ['BR']]],
             ],
         ]],
     );

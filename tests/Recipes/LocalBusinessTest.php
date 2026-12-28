@@ -64,7 +64,7 @@ final class LocalBusinessTest extends RecipeTestCase
     /** The department example: a store with its pharmacy, which keeps its own hours and telephone. */
     public function testRendersGoogleDepartmentExample(): void
     {
-        $address = ['streetAddress' => '1600 Saratoga Ave', 'locality' => 'San Jose', 'region' => 'CA', 'postalCode' => '95129', 'country' => 'US'];
+        $address = ['streetAddress' => '1600 Saratoga Ave', 'addressLocality' => 'San Jose', 'addressRegion' => 'CA', 'postalCode' => '95129', 'addressCountry' => 'US'];
         $pharmacy = StructuredData::localBusiness()
             ->type('Pharmacy')
             ->image(...self::PHOTOS)
@@ -245,7 +245,7 @@ final class LocalBusinessTest extends RecipeTestCase
         $model = new class implements HasLocalBusiness {
             public function toLocalBusiness(): array
             {
-                return ['name' => 'Padaria', 'address' => ['streetAddress' => 'Praça 28 de Setembro, 1', 'locality' => 'Visconde do Rio Branco', 'region' => 'MG', 'country' => 'BR']];
+                return ['name' => 'Padaria', 'address' => ['streetAddress' => 'Praça 28 de Setembro, 1', 'addressLocality' => 'Visconde do Rio Branco', 'addressRegion' => 'MG', 'addressCountry' => 'BR']];
             }
         };
 

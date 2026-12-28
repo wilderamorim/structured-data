@@ -83,10 +83,10 @@ final class PolicyTest extends RecipeTestCase
             ->description('US and Canada: Free 2-day shipping for orders over $29.99.')
             ->fulfillmentType('FulfillmentTypeDelivery')
             ->handlingTime(0, 1, cutoffTime: '14:30:00-07:00', businessDays: array_slice($week, 0, 5))
-            ->condition(country: ['US', 'CA'], minOrderValue: 0, maxOrderValue: 29.99, currency: 'USD', rate: 3.49, minTransitDays: 1, maxTransitDays: 2, businessDays: $week)
-            ->condition(country: ['US', 'CA'], minOrderValue: 30, currency: 'USD', rate: 0, minTransitDays: 1, maxTransitDays: 1, businessDays: $week)
-            ->condition(country: 'MX', minOrderValue: 0, maxOrderValue: 49.99, currency: 'USD', doesNotShip: true)
-            ->condition(country: 'MX', minOrderValue: 50, currency: 'USD', orderPercentage: 0.10, minTransitDays: 2, maxTransitDays: 3, businessDays: $week);
+            ->condition(addressCountry: ['US', 'CA'], minOrderValue: 0, maxOrderValue: 29.99, currency: 'USD', rate: 3.49, minTransitDays: 1, maxTransitDays: 2, businessDays: $week)
+            ->condition(addressCountry: ['US', 'CA'], minOrderValue: 30, currency: 'USD', rate: 0, minTransitDays: 1, maxTransitDays: 1, businessDays: $week)
+            ->condition(addressCountry: 'MX', minOrderValue: 0, maxOrderValue: 49.99, currency: 'USD', doesNotShip: true)
+            ->condition(addressCountry: 'MX', minOrderValue: 50, currency: 'USD', orderPercentage: 0.10, minTransitDays: 2, maxTransitDays: 3, businessDays: $week);
         $organization = StructuredData::organization()->shippingPolicy($policy);
 
         $days = static fn(int $count): string => json_encode(array_map(

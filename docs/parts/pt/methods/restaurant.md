@@ -1,8 +1,8 @@
 | Método | Argumentos |
 |---|---|
 | `acceptsReservations()` | `reservations` |
-| `address()` | `streetAddress`, `locality`, `region`, `postalCode`, `country`; chame de novo para incluir outro |
-| `aggregateRating()` | `value`, `ratingCount`, `reviewCount`, `best`, `worst` |
+| `address()` | `streetAddress`, `addressLocality`, `addressRegion`, `postalCode`, `addressCountry`; chame de novo para incluir outro |
+| `aggregateRating()` | `ratingValue`, `ratingCount`, `reviewCount`, `bestRating`, `worstRating` |
 | `alternateName()` | `names`, um ou mais |
 | `breadcrumb()` | `trail` |
 | `closedOn()` | `days`, `validFrom`, `validThrough`; chame de novo para incluir outro |
@@ -21,7 +21,7 @@
 | `open24Hours()` | `days` |
 | `openingHours()` | `days`, `opens`, `closes`, `validFrom`, `validThrough`; chame de novo para incluir outro |
 | `priceRange()` | `range` |
-| `review()` | `rating`, `author`, `best`, `worst`, `name`, `body`, `datePublished`, `pros`, `cons`; chame de novo para incluir outro |
+| `review()` | `ratingValue`, `author`, `bestRating`, `worstRating`, `name`, `reviewBody`, `datePublished`, `pros`, `cons`; chame de novo para incluir outro |
 | `sameAs()` | `urls`, um ou mais |
 | `servesCuisine()` | `cuisines`, um ou mais |
 | `shippingPolicy()` | `policies`, um ou mais |

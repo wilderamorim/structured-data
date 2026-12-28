@@ -26,10 +26,10 @@ trait Offers
 {
     /**
      * @param int|float|string|object|null $price 0 for something free, or an Offer node or a reference
-     * @param string|null $currency ISO 4217 code, such as "BRL"
+     * @param string|null $priceCurrency ISO 4217 code, such as "BRL"
      * @param string|BackedEnum|null $availability such as "InStock"
      * @param DateTimeInterface|Stringable|string|null $priceValidUntil a string has to be ISO 8601
-     * @param string|BackedEnum|null $condition such as "NewCondition"
+     * @param string|BackedEnum|null $itemCondition such as "NewCondition"
      * @param int|float|string|null $listPrice the price before a sale, shown struck through
      * @param Node|list<Node|null>|null $priceSpecification see Commerce::priceSpecification()
      * @param object|array<array-key, mixed>|null $shipping the arguments of Commerce::shippingDetails(), a node or a
@@ -39,11 +39,11 @@ trait Offers
     #[Repeatable(scalarItems: false)]
     public function offer(
         int|float|string|object|null $price = null,
-        ?string $currency = null,
+        ?string $priceCurrency = null,
         string|BackedEnum|null $availability = null,
         ?string $url = null,
         DateTimeInterface|Stringable|string|null $priceValidUntil = null,
-        string|BackedEnum|null $condition = null,
+        string|BackedEnum|null $itemCondition = null,
         int|float|string|null $listPrice = null,
         Node|array|null $priceSpecification = null,
         object|array|null $shipping = null,
@@ -53,7 +53,7 @@ trait Offers
     ): static {
         if ($price instanceof Node || $price instanceof Reference) {
             $others = [
-                $currency, $availability, $url, $priceValidUntil, $condition, $listPrice, $priceSpecification, $shipping,
+                $priceCurrency, $availability, $url, $priceValidUntil, $itemCondition, $listPrice, $priceSpecification, $shipping,
                 $returns, $validFrom, $validThrough,
             ];
 
@@ -71,15 +71,15 @@ trait Offers
         $specifications = array_values(array_filter(is_array($priceSpecification) ? $priceSpecification : [$priceSpecification]));
 
         if ($listPrice !== null && $listPrice !== '') {
-            $specifications[] = Commerce::priceSpecification($listPrice, $currency, 'StrikethroughPrice');
+            $specifications[] = Commerce::priceSpecification($listPrice, $priceCurrency, 'StrikethroughPrice');
         }
 
         return $this->append('offers', Commerce::filled(Schema::offer(), [
             'url' => $url,
-            'itemCondition' => Commerce::term($condition),
+            'itemCondition' => Commerce::term($itemCondition),
             'availability' => Commerce::term($availability),
             'price' => $price,
-            'priceCurrency' => $currency,
+            'priceCurrency' => $priceCurrency,
             'priceValidUntil' => $priceValidUntil,
             'validFrom' => $validFrom,
             'validThrough' => $validThrough,

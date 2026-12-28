@@ -58,13 +58,13 @@ final class Organization extends Recipe
      */
     public function numberOfEmployees(
         int|string|null $value = null,
-        int|string|null $min = null,
-        int|string|null $max = null,
+        int|string|null $minValue = null,
+        int|string|null $maxValue = null,
     ): static {
         return $this->put('numberOfEmployees', self::filled(Schema::quantitativeValue(), [
             'value' => $value,
-            'minValue' => $min,
-            'maxValue' => $max,
+            'minValue' => $minValue,
+            'maxValue' => $maxValue,
         ]));
     }
 

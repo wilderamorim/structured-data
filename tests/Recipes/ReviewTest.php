@@ -94,7 +94,7 @@ final class ReviewTest extends RecipeTestCase
         $model = new class implements HasReview {
             public function toReview(): array
             {
-                return ['rating' => ['value' => '4', 'best' => null], 'author' => 'Ann', 'pros' => ['A', '', 'B'], 'reviewBody' => ''];
+                return ['rating' => ['ratingValue' => '4', 'bestRating' => null], 'author' => 'Ann', 'pros' => ['A', '', 'B'], 'reviewBody' => ''];
             }
         };
 

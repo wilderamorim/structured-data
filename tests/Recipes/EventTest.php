@@ -124,7 +124,7 @@ final class EventTest extends RecipeTestCase
 
     public function testTypeAndPlaceFromARecipe(): void
     {
-        $venue = StructuredData::localBusiness()->type('EventVenue')->name('Cine Brasil')->address('Rua A, 1', 'Ubá', 'MG', country: 'BR')->url('https://site.com/');
+        $venue = StructuredData::localBusiness()->type('EventVenue')->name('Cine Brasil')->address('Rua A, 1', 'Ubá', 'MG', addressCountry: 'BR')->url('https://site.com/');
         $event = StructuredData::event(['type' => 'MusicEvent', 'name' => 'Show', 'startDate' => '2027-01-10', 'location' => $venue, 'performer' => ['Ana', 'Bia']]);
 
         self::assertSame('MusicEvent', self::at($event, '@graph.0.@type'));
@@ -135,7 +135,7 @@ final class EventTest extends RecipeTestCase
 
     public function testLocationFromAnArray(): void
     {
-        $event = StructuredData::event(['location' => ['name' => 'Ginásio', 'locality' => 'Ubá', 'country' => 'BR']]);
+        $event = StructuredData::event(['location' => ['name' => 'Ginásio', 'addressLocality' => 'Ubá', 'addressCountry' => 'BR']]);
 
         self::assertSame('Ubá', self::at($event, 'location.address.addressLocality'));
     }

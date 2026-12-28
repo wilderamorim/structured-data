@@ -1,14 +1,14 @@
 | Método | Argumentos |
 |---|---|
 | `adultContent()` | `adult` |
-| `aggregateOffer()` | `lowPrice`, `highPrice`, `currency`, `offerCount` |
-| `aggregateRating()` | `value`, `ratingCount`, `reviewCount`, `best`, `worst` |
+| `aggregateOffer()` | `lowPrice`, `highPrice`, `priceCurrency`, `offerCount` |
+| `aggregateRating()` | `ratingValue`, `ratingCount`, `reviewCount`, `bestRating`, `worstRating` |
 | `alternateName()` | `names`, um ou mais |
 | `audience()` | `gender`, `minAge`, `maxAge` |
 | `brand()` | `brand` |
 | `breadcrumb()` | `trail` |
 | `category()` | `categories`, um ou mais |
-| `certification()` | `name`, `issuedBy`, `identification`, `rating`, `best`, `worst`; chame de novo para incluir outro |
+| `certification()` | `name`, `issuedBy`, `identification`, `ratingValue`, `bestRating`, `worstRating`; chame de novo para incluir outro |
 | `color()` | `color` |
 | `description()` | `description` |
 | `gtin()` | `gtin` |
@@ -26,9 +26,9 @@
 | `model3d()` | `url` |
 | `mpn()` | `mpn` |
 | `name()` | `name` |
-| `offer()` | `price`, `currency`, `availability`, `url`, `priceValidUntil`, `condition`, `listPrice`, `priceSpecification`, `shipping`, `returns`, `validFrom`, `validThrough`; chame de novo para incluir outro |
+| `offer()` | `price`, `priceCurrency`, `availability`, `url`, `priceValidUntil`, `itemCondition`, `listPrice`, `priceSpecification`, `shipping`, `returns`, `validFrom`, `validThrough`; chame de novo para incluir outro |
 | `pattern()` | `pattern` |
-| `review()` | `rating`, `author`, `best`, `worst`, `name`, `body`, `datePublished`, `pros`, `cons`; chame de novo para incluir outro |
+| `review()` | `ratingValue`, `author`, `bestRating`, `worstRating`, `name`, `reviewBody`, `datePublished`, `pros`, `cons`; chame de novo para incluir outro |
 | `size()` | `size`, `group`, `system` |
 | `sku()` | `sku` |
 | `url()` | `url` |

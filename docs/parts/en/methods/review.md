@@ -11,6 +11,6 @@
 | `name()` | `name` |
 | `pros()` | `statements`, one or more |
 | `publisher()` | `name`, `url`, `logo` |
-| `rating()` | `value`, `best`, `worst` |
+| `rating()` | `ratingValue`, `bestRating`, `worstRating` |
 | `reviewBody()` | `body` |
 | `url()` | `url` |

@@ -13,7 +13,7 @@ $organization = StructuredData::organization()
     ->address('Av. Paulista, 1000', 'São Paulo', 'SP', '01310-100', 'BR')
     ->contactPoint('+55-11-5550-0101', 'support@example.com', 'customer support')
     ->foundingDate('2015-03-01')
-    ->numberOfEmployees(min: 10, max: 50)
+    ->numberOfEmployees(minValue: 10, maxValue: 50)
     ->sameAs('https://www.instagram.com/example', 'https://www.linkedin.com/company/example');
 
 echo $organization;

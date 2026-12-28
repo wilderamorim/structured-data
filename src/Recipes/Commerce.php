@@ -60,29 +60,29 @@ final class Commerce
      * @internal
      */
     public static function rating(
-        int|float|string|null $value = null,
-        int|float|string|null $best = null,
-        int|float|string|null $worst = null,
+        int|float|string|null $ratingValue = null,
+        int|float|string|null $bestRating = null,
+        int|float|string|null $worstRating = null,
     ): ?Schema\Rating {
-        return self::filled(Schema::rating(), ['ratingValue' => $value, 'bestRating' => $best, 'worstRating' => $worst]);
+        return self::filled(Schema::rating(), ['ratingValue' => $ratingValue, 'bestRating' => $bestRating, 'worstRating' => $worstRating]);
     }
 
     /**
      * @internal
      */
     public static function aggregateRating(
-        int|float|string|null $value = null,
+        int|float|string|null $ratingValue = null,
         int|float|string|null $ratingCount = null,
         int|float|string|null $reviewCount = null,
-        int|float|string|null $best = null,
-        int|float|string|null $worst = null,
+        int|float|string|null $bestRating = null,
+        int|float|string|null $worstRating = null,
     ): ?Schema\AggregateRating {
         return self::filled(Schema::aggregateRating(), [
-            'ratingValue' => $value,
+            'ratingValue' => $ratingValue,
             'ratingCount' => $ratingCount,
             'reviewCount' => $reviewCount,
-            'bestRating' => $best,
-            'worstRating' => $worst,
+            'bestRating' => $bestRating,
+            'worstRating' => $worstRating,
         ]);
     }
 
@@ -114,13 +114,13 @@ final class Commerce
     public static function monetaryAmount(
         int|float|string|null $value = null,
         ?string $currency = null,
-        int|float|string|null $min = null,
-        int|float|string|null $max = null,
+        int|float|string|null $minValue = null,
+        int|float|string|null $maxValue = null,
     ): ?Schema\MonetaryAmount {
         return self::filled(Schema::monetaryAmount(), [
             'value' => $value,
-            'minValue' => $min,
-            'maxValue' => $max,
+            'minValue' => $minValue,
+            'maxValue' => $maxValue,
             'currency' => $currency,
         ]);
     }
@@ -129,15 +129,15 @@ final class Commerce
      * @internal
      */
     public static function quantity(
-        int|float|string|null $min = null,
-        int|float|string|null $max = null,
+        int|float|string|null $minValue = null,
+        int|float|string|null $maxValue = null,
         int|float|string|null $value = null,
         ?string $unitCode = null,
     ): ?Schema\QuantitativeValue {
         return self::filled(Schema::quantitativeValue(), [
             'value' => $value,
-            'minValue' => $min,
-            'maxValue' => $max,
+            'minValue' => $minValue,
+            'maxValue' => $maxValue,
             'unitCode' => $unitCode,
         ]);
     }
@@ -150,7 +150,7 @@ final class Commerce
      */
     public static function priceSpecification(
         int|float|string|null $price = null,
-        ?string $currency = null,
+        ?string $priceCurrency = null,
         ?string $priceType = null,
         array|string|null $memberTier = null,
         int|float|string|null $points = null,
@@ -169,7 +169,7 @@ final class Commerce
         return self::filled(Schema::unitPriceSpecification(), [
             'priceType' => self::term($priceType),
             'price' => $price,
-            'priceCurrency' => $currency,
+            'priceCurrency' => $priceCurrency,
             'membershipPointsEarned' => $points,
             'validForMemberTier' => count($tiers) > 1 ? $tiers : $tiers[0] ?? null,
             'referenceQuantity' => $referenceQuantity,
@@ -183,7 +183,7 @@ final class Commerce
      *
      * @param int|float|string|null $rate the cost of shipping, 0 when free
      * @param string|null $currency of the rate, the same as the offer's
-     * @param string|null $country ISO 3166-1 alpha-2 code of the destination
+     * @param string|null $addressCountry ISO 3166-1 alpha-2 code of the destination
      * @param string|Reference|null $service id of the shipping policy of the business, instead of the details
      *
      * @internal
@@ -191,8 +191,8 @@ final class Commerce
     public static function shippingDetails(
         int|float|string|null $rate = null,
         ?string $currency = null,
-        ?string $country = null,
-        ?string $region = null,
+        ?string $addressCountry = null,
+        ?string $addressRegion = null,
         ?string $postalCode = null,
         int|float|string|null $minHandlingDays = null,
         int|float|string|null $maxHandlingDays = null,
@@ -210,8 +210,8 @@ final class Commerce
             'hasShippingService' => is_string($service) ? ($service === '' ? null : new Reference($service)) : $service,
             'shippingRate' => $rate === null || $rate === '' ? null : self::monetaryAmount($rate, $currency),
             'shippingDestination' => self::filled(Schema::definedRegion(), [
-                'addressCountry' => $country,
-                'addressRegion' => $region,
+                'addressCountry' => $addressCountry,
+                'addressRegion' => $addressRegion,
                 'postalCode' => $postalCode,
             ]),
             'deliveryTime' => self::filled(Schema::shippingDeliveryTime(), [

@@ -32,18 +32,18 @@ trait ContactDetails
      * Call it once per address.
      *
      * @param string|Node|null $streetAddress the street, or a whole PostalAddress node
-     * @param string|null $country ISO 3166-1 alpha-2 code
+     * @param string|null $addressCountry ISO 3166-1 alpha-2 code
      */
     #[Repeatable]
     public function address(
         string|Node|null $streetAddress = null,
-        ?string $locality = null,
-        ?string $region = null,
+        ?string $addressLocality = null,
+        ?string $addressRegion = null,
         ?string $postalCode = null,
-        ?string $country = null,
+        ?string $addressCountry = null,
     ): static {
         if ($streetAddress instanceof Node) {
-            if ($locality !== null || $region !== null || $postalCode !== null || $country !== null) {
+            if ($addressLocality !== null || $addressRegion !== null || $postalCode !== null || $addressCountry !== null) {
                 throw new InvalidArgumentException('address() takes a node alone.');
             }
 
@@ -52,10 +52,10 @@ trait ContactDetails
 
         return $this->append('address', self::filled(Schema::postalAddress(), [
             'streetAddress' => $streetAddress,
-            'addressLocality' => $locality,
-            'addressRegion' => $region,
+            'addressLocality' => $addressLocality,
+            'addressRegion' => $addressRegion,
             'postalCode' => $postalCode,
-            'addressCountry' => $country,
+            'addressCountry' => $addressCountry,
         ]));
     }
 

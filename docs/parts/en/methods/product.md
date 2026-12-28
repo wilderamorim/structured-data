@@ -1,14 +1,14 @@
 | Method | Arguments |
 |---|---|
 | `adultContent()` | `adult` |
-| `aggregateOffer()` | `lowPrice`, `highPrice`, `currency`, `offerCount` |
-| `aggregateRating()` | `value`, `ratingCount`, `reviewCount`, `best`, `worst` |
+| `aggregateOffer()` | `lowPrice`, `highPrice`, `priceCurrency`, `offerCount` |
+| `aggregateRating()` | `ratingValue`, `ratingCount`, `reviewCount`, `bestRating`, `worstRating` |
 | `alternateName()` | `names`, one or more |
 | `audience()` | `gender`, `minAge`, `maxAge` |
 | `brand()` | `brand` |
 | `breadcrumb()` | `trail` |
 | `category()` | `categories`, one or more |
-| `certification()` | `name`, `issuedBy`, `identification`, `rating`, `best`, `worst`; call it again to add another |
+| `certification()` | `name`, `issuedBy`, `identification`, `ratingValue`, `bestRating`, `worstRating`; call it again to add another |
 | `color()` | `color` |
 | `description()` | `description` |
 | `gtin()` | `gtin` |
@@ -26,9 +26,9 @@
 | `model3d()` | `url` |
 | `mpn()` | `mpn` |
 | `name()` | `name` |
-| `offer()` | `price`, `currency`, `availability`, `url`, `priceValidUntil`, `condition`, `listPrice`, `priceSpecification`, `shipping`, `returns`, `validFrom`, `validThrough`; call it again to add another |
+| `offer()` | `price`, `priceCurrency`, `availability`, `url`, `priceValidUntil`, `itemCondition`, `listPrice`, `priceSpecification`, `shipping`, `returns`, `validFrom`, `validThrough`; call it again to add another |
 | `pattern()` | `pattern` |
-| `review()` | `rating`, `author`, `best`, `worst`, `name`, `body`, `datePublished`, `pros`, `cons`; call it again to add another |
+| `review()` | `ratingValue`, `author`, `bestRating`, `worstRating`, `name`, `reviewBody`, `datePublished`, `pros`, `cons`; call it again to add another |
 | `size()` | `size`, `group`, `system` |
 | `sku()` | `sku` |
 | `url()` | `url` |

@@ -1,6 +1,6 @@
 | Method | Arguments |
 |---|---|
-| `aggregateRating()` | `value`, `ratingCount`, `reviewCount`, `best`, `worst` |
+| `aggregateRating()` | `ratingValue`, `ratingCount`, `reviewCount`, `bestRating`, `worstRating` |
 | `alternateName()` | `names`, one or more |
 | `author()` | `name`, `url`, `jobTitle`; call it again to add another |
 | `breadcrumb()` | `trail` |
@@ -16,7 +16,7 @@
 | `keywords()` | `keywords`, one or more |
 | `name()` | `name` |
 | `prepTime()` | `time` |
-| `review()` | `rating`, `author`, `best`, `worst`, `name`, `body`, `datePublished`, `pros`, `cons`; call it again to add another |
+| `review()` | `ratingValue`, `author`, `bestRating`, `worstRating`, `name`, `reviewBody`, `datePublished`, `pros`, `cons`; call it again to add another |
 | `section()` | `name`, `steps`; call it again to add another |
 | `step()` | `text`, `name`, `url`, `image`, `video`; call it again to add another |
 | `totalTime()` | `time` |

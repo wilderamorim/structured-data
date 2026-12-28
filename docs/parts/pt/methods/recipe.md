@@ -1,6 +1,6 @@
 | Método | Argumentos |
 |---|---|
-| `aggregateRating()` | `value`, `ratingCount`, `reviewCount`, `best`, `worst` |
+| `aggregateRating()` | `ratingValue`, `ratingCount`, `reviewCount`, `bestRating`, `worstRating` |
 | `alternateName()` | `names`, um ou mais |
 | `author()` | `name`, `url`, `jobTitle`; chame de novo para incluir outro |
 | `breadcrumb()` | `trail` |
@@ -16,7 +16,7 @@
 | `keywords()` | `keywords`, um ou mais |
 | `name()` | `name` |
 | `prepTime()` | `time` |
-| `review()` | `rating`, `author`, `best`, `worst`, `name`, `body`, `datePublished`, `pros`, `cons`; chame de novo para incluir outro |
+| `review()` | `ratingValue`, `author`, `bestRating`, `worstRating`, `name`, `reviewBody`, `datePublished`, `pros`, `cons`; chame de novo para incluir outro |
 | `section()` | `name`, `steps`; chame de novo para incluir outro |
 | `step()` | `text`, `name`, `url`, `image`, `video`; chame de novo para incluir outro |
 | `totalTime()` | `time` |

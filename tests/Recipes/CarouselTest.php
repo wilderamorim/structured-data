@@ -45,7 +45,7 @@ final class CarouselTest extends RecipeTestCase
             ->dateCreated('2024-10-05')
             ->director('Bradley Cooper')
             ->review(5, 'John D.')
-            ->aggregateRating(90, 19141, best: 100);
+            ->aggregateRating(90, 19141, bestRating: 100);
 
         $list = StructuredData::carousel()->items($movie('A Star Is Born', 'a'), $movie('Black Panther', 'b'));
 

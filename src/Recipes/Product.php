@@ -130,13 +130,13 @@ final class Product extends Recipe
     public function aggregateOffer(
         int|float|string|null $lowPrice = null,
         int|float|string|null $highPrice = null,
-        ?string $currency = null,
+        ?string $priceCurrency = null,
         int|float|string|null $offerCount = null,
     ): static {
         return $this->put('offers', Commerce::filled(Schema::aggregateOffer(), [
             'lowPrice' => $lowPrice,
             'highPrice' => $highPrice,
-            'priceCurrency' => $currency,
+            'priceCurrency' => $priceCurrency,
             'offerCount' => $offerCount,
         ]));
     }
@@ -170,22 +170,22 @@ final class Product extends Recipe
     /**
      * Call it once per certification, such as an EU energy label.
      *
-     * @param int|float|string|null $rating a class, such as "A+"
+     * @param int|float|string|null $ratingValue a class, such as "A+"
      */
     #[Repeatable]
     public function certification(
         ?string $name = null,
         ?string $issuedBy = null,
         ?string $identification = null,
-        int|float|string|null $rating = null,
-        int|float|string|null $best = null,
-        int|float|string|null $worst = null,
+        int|float|string|null $ratingValue = null,
+        int|float|string|null $bestRating = null,
+        int|float|string|null $worstRating = null,
     ): static {
         return $this->append('hasCertification', Commerce::filled(Schema::certification(), [
             'issuedBy' => Commerce::filled(Schema::organization(), ['name' => $issuedBy]),
             'name' => $name,
             'certificationIdentification' => $identification,
-            'certificationRating' => Commerce::rating($rating, $best, $worst),
+            'certificationRating' => Commerce::rating($ratingValue, $bestRating, $worstRating),
         ]));
     }
 

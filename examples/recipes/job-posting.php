@@ -11,7 +11,7 @@ $job = StructuredData::jobPosting()
     ->employmentType('FULL_TIME')
     ->hiringOrganization('Example Store', 'https://example.com/', 'https://example.com/logo.png')
     ->jobLocation('Av. Paulista, 1000', 'São Paulo', 'SP', '01310-100', 'BR')
-    ->baseSalary(currency: 'BRL', unit: 'MONTH', min: 7000, max: 9500)
+    ->baseSalary(currency: 'BRL', unitText: 'MONTH', minValue: 7000, maxValue: 9500)
     ->directApply(true);
 
 echo $job;

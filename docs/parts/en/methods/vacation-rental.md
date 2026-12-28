@@ -1,8 +1,8 @@
 | Method | Arguments |
 |---|---|
 | `additionalType()` | `type` |
-| `address()` | `streetAddress`, `locality`, `region`, `postalCode`, `country`; call it again to add another |
-| `aggregateRating()` | `value`, `ratingCount`, `reviewCount`, `best`, `worst` |
+| `address()` | `streetAddress`, `addressLocality`, `addressRegion`, `postalCode`, `addressCountry`; call it again to add another |
+| `aggregateRating()` | `ratingValue`, `ratingCount`, `reviewCount`, `bestRating`, `worstRating` |
 | `alternateName()` | `names`, one or more |
 | `amenity()` | `name`, `value`; call it again to add another |
 | `bathrooms()` | `number` |
@@ -23,7 +23,7 @@
 | `knowsLanguage()` | `languages`, one or more |
 | `name()` | `name` |
 | `occupancy()` | `guests` |
-| `review()` | `rating`, `author`, `best`, `worst`, `name`, `body`, `datePublished`, `pros`, `cons`; call it again to add another |
+| `review()` | `ratingValue`, `author`, `bestRating`, `worstRating`, `name`, `reviewBody`, `datePublished`, `pros`, `cons`; call it again to add another |
 | `rooms()` | `number` |
 | `roomType()` | `type` |
 | `telephone()` | `telephone` |

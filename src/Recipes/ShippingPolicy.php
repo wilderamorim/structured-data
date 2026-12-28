@@ -79,7 +79,7 @@ final class ShippingPolicy extends Recipe
     /**
      * The cost and time for one set of orders. Call it once per set.
      *
-     * @param list<string|null>|string|null $country ISO 3166-1 alpha-2 codes of the destinations
+     * @param list<string|null>|string|null $addressCountry ISO 3166-1 alpha-2 codes of the destinations
      * @param list<string|null>|string|null $originCountry
      * @param string|null $currency of the order values and of the rate
      * @param int|float|string|null $rate the cost of shipping, 0 when free
@@ -89,8 +89,8 @@ final class ShippingPolicy extends Recipe
      */
     #[Repeatable]
     public function condition(
-        array|string|null $country = null,
-        ?string $region = null,
+        array|string|null $addressCountry = null,
+        ?string $addressRegion = null,
         ?string $postalCode = null,
         array|string|null $originCountry = null,
         int|float|string|null $minOrderValue = null,
@@ -123,16 +123,16 @@ final class ShippingPolicy extends Recipe
         ]);
 
         return $this->append('shippingConditions', Commerce::filled(Schema::shippingConditions(), [
-            'shippingDestination' => self::regions($country, $region, $postalCode),
+            'shippingDestination' => self::regions($addressCountry, $addressRegion, $postalCode),
             'shippingOrigin' => self::regions($originCountry),
             'weight' => self::range($minWeight, $maxWeight) ? Commerce::quantity($minWeight, $maxWeight, unitCode: $weightUnit) : null,
             'numItems' => Commerce::quantity($minItems, $maxItems),
             'orderValue' => self::range($minOrderValue, $maxOrderValue)
-                ? Commerce::monetaryAmount(currency: $currency, min: $minOrderValue, max: $maxOrderValue)
+                ? Commerce::monetaryAmount(currency: $currency, minValue: $minOrderValue, maxValue: $maxOrderValue)
                 : null,
             'doesNotShip' => $doesNotShip,
             'shippingRate' => $settings ?? (self::range($rate, $maxRate)
-                ? Commerce::monetaryAmount($rate, $currency, max: $maxRate)
+                ? Commerce::monetaryAmount($rate, $currency, maxValue: $maxRate)
                 : null),
             'transitTime' => Commerce::filled(Schema::servicePeriod(), [
                 'duration' => self::days($minTransitDays, $maxTransitDays, $transitDays),

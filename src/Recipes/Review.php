@@ -34,16 +34,16 @@ final class Review extends Recipe
     private array $notes = [];
 
     /**
-     * @param int|float|string|null $value a number, a fraction such as "6 / 10" or a percentage such as "60%"
-     * @param int|float|string|null $best the top of the scale, 5 when left out
-     * @param int|float|string|null $worst the bottom of the scale, 1 when left out
+     * @param int|float|string|null $ratingValue a number, a fraction such as "6 / 10" or a percentage such as "60%"
+     * @param int|float|string|null $bestRating the top of the scale, 5 when left out
+     * @param int|float|string|null $worstRating the bottom of the scale, 1 when left out
      */
     public function rating(
-        int|float|string|null $value = null,
-        int|float|string|null $best = null,
-        int|float|string|null $worst = null,
+        int|float|string|null $ratingValue = null,
+        int|float|string|null $bestRating = null,
+        int|float|string|null $worstRating = null,
     ): static {
-        return $this->put('reviewRating', Commerce::rating($value, $best, $worst));
+        return $this->put('reviewRating', Commerce::rating($ratingValue, $bestRating, $worstRating));
     }
 
     public function reviewBody(string|Stringable|null $body): static

@@ -1,6 +1,6 @@
 | Method | Arguments |
 |---|---|
-| `condition()` | `country`, `region`, `postalCode`, `originCountry`, `minOrderValue`, `maxOrderValue`, `currency`, `rate`, `maxRate`, `orderPercentage`, `weightPercentage`, `minTransitDays`, `maxTransitDays`, `transitDays`, `businessDays`, `doesNotShip`, `minWeight`, `maxWeight`, `weightUnit`, `minItems`, `maxItems`, `validFrom`, `validThrough`; call it again to add another |
+| `condition()` | `addressCountry`, `addressRegion`, `postalCode`, `originCountry`, `minOrderValue`, `maxOrderValue`, `currency`, `rate`, `maxRate`, `orderPercentage`, `weightPercentage`, `minTransitDays`, `maxTransitDays`, `transitDays`, `businessDays`, `doesNotShip`, `minWeight`, `maxWeight`, `weightUnit`, `minItems`, `maxItems`, `validFrom`, `validThrough`; call it again to add another |
 | `description()` | `description` |
 | `fulfillmentType()` | `type` |
 | `handlingTime()` | `minDays`, `maxDays`, `days`, `cutoffTime`, `businessDays` |

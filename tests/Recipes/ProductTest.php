@@ -29,7 +29,7 @@ final class ProductTest extends RecipeTestCase
             ->sku('0446310786')
             ->mpn('925872')
             ->brand('ACME')
-            ->review(4, 'Fred Benson', best: 5)
+            ->review(4, 'Fred Benson', bestRating: 5)
             ->aggregateRating(4.4, reviewCount: 89)
             ->offer(119.99, 'USD', 'InStock', 'https://example.com/anvil', '2027-11-20', 'UsedCondition')
             ->merchantListing();
@@ -65,7 +65,7 @@ final class ProductTest extends RecipeTestCase
                 '2027-11-20',
                 'NewCondition',
                 shipping: [
-                    'rate' => 3.49, 'currency' => 'USD', 'country' => 'US',
+                    'rate' => 3.49, 'currency' => 'USD', 'addressCountry' => 'US',
                     'minHandlingDays' => 0, 'maxHandlingDays' => 1, 'minTransitDays' => 1, 'maxTransitDays' => 5,
                 ],
             );
@@ -235,8 +235,8 @@ final class ProductTest extends RecipeTestCase
             {
                 return [
                     'name' => 'Anvil', 'sku' => 10, 'gtin' => '', 'brand' => null, 'merchantListing' => true,
-                    'offer' => ['price' => '0', 'currency' => 'BRL', 'availability' => 'OutOfStock'],
-                    'aggregateRating' => ['value' => null, 'ratingCount' => ''],
+                    'offer' => ['price' => '0', 'priceCurrency' => 'BRL', 'availability' => 'OutOfStock'],
+                    'aggregateRating' => ['ratingValue' => null, 'ratingCount' => ''],
                 ];
             }
         };
@@ -265,7 +265,7 @@ final class ProductTest extends RecipeTestCase
                 $price,
                 'USD',
                 'InStock',
-                condition: 'NewCondition',
+                itemCondition: 'NewCondition',
                 shipping: new Reference('#shipping_policy'),
                 returns: new Reference('#return_policy'),
             );
@@ -332,7 +332,7 @@ final class ProductTest extends RecipeTestCase
 
     public function testAListOrMemberPriceIsNotTheActivePrice(): void
     {
-        $listOnly = StructuredData::product()->name('A')->image('https://example.com/a.jpg')->offer(listPrice: 15, currency: 'BRL');
+        $listOnly = StructuredData::product()->name('A')->image('https://example.com/a.jpg')->offer(listPrice: 15, priceCurrency: 'BRL');
         $memberOnly = StructuredData::product()->name('A')->image('https://example.com/a.jpg')
             ->offer(priceSpecification: Commerce::priceSpecification(8, 'BRL', memberTier: '#gold'));
 
@@ -343,7 +343,7 @@ final class ProductTest extends RecipeTestCase
 
         $active = StructuredData::product()->name('A')->image('https://example.com/a.jpg')->merchantListing()->offer(
             listPrice: 15,
-            currency: 'BRL',
+            priceCurrency: 'BRL',
             priceSpecification: Commerce::priceSpecification(10, 'BRL'),
         );
 
@@ -357,7 +357,7 @@ final class ProductTest extends RecipeTestCase
         self::assertSame(['invalid_value offers.price'], self::errors($product->validate()));
         self::assertSame(
             ['invalid_value offers.lowPrice'],
-            self::errors(StructuredData::product()->name('A')->aggregateOffer('a lot', currency: 'BRL')->validate()),
+            self::errors(StructuredData::product()->name('A')->aggregateOffer('a lot', priceCurrency: 'BRL')->validate()),
         );
     }
 

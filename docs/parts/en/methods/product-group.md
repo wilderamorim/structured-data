@@ -1,7 +1,7 @@
 | Method | Arguments |
 |---|---|
 | `adultContent()` | `adult` |
-| `aggregateRating()` | `value`, `ratingCount`, `reviewCount`, `best`, `worst` |
+| `aggregateRating()` | `ratingValue`, `ratingCount`, `reviewCount`, `bestRating`, `worstRating` |
 | `alternateName()` | `names`, one or more |
 | `audience()` | `gender`, `minAge`, `maxAge` |
 | `brand()` | `brand` |
@@ -16,7 +16,7 @@
 | `name()` | `name` |
 | `pattern()` | `pattern` |
 | `productGroupID()` | `id` |
-| `review()` | `rating`, `author`, `best`, `worst`, `name`, `body`, `datePublished`, `pros`, `cons`; call it again to add another |
+| `review()` | `ratingValue`, `author`, `bestRating`, `worstRating`, `name`, `reviewBody`, `datePublished`, `pros`, `cons`; call it again to add another |
 | `url()` | `url` |
 | `variant()` | `variants`, one or more |
 | `variesBy()` | `properties`, one or more |

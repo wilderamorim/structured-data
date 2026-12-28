@@ -136,7 +136,7 @@ final class Books
     public static function offer(
         ?string $category = null,
         int|float|string|null $price = null,
-        ?string $currency = null,
+        ?string $priceCurrency = null,
         array|string|null $regions = null,
         DateTimeInterface|Stringable|string|null $availabilityStarts = null,
         DateTimeInterface|Stringable|string|null $availabilityEnds = null,
@@ -149,7 +149,7 @@ final class Books
         return self::filled(Schema::offer(), [
             'category' => $category,
             'price' => $price,
-            'priceCurrency' => $currency,
+            'priceCurrency' => $priceCurrency,
             'availabilityStarts' => $availabilityStarts,
             'availabilityEnds' => $availabilityEnds,
             'eligibleRegion' => self::oneOrList($countries),
@@ -159,25 +159,25 @@ final class Books
     /**
      * A branch of a library system.
      *
-     * @param string|null $country ISO 3166-1 code
+     * @param string|null $addressCountry ISO 3166-1 code
      */
     public static function branch(
         ?string $id = null,
         ?string $name = null,
         ?string $streetAddress = null,
-        ?string $locality = null,
-        ?string $region = null,
+        ?string $addressLocality = null,
+        ?string $addressRegion = null,
         ?string $postalCode = null,
-        ?string $country = null,
+        ?string $addressCountry = null,
     ): ?Schema\Library {
         $library = self::filled(Schema::library(), [
             'name' => $name,
             'location' => self::filled(Schema::postalAddress(), [
                 'streetAddress' => $streetAddress,
-                'addressLocality' => $locality,
-                'addressRegion' => $region,
+                'addressLocality' => $addressLocality,
+                'addressRegion' => $addressRegion,
                 'postalCode' => $postalCode,
-                'addressCountry' => $country,
+                'addressCountry' => $addressCountry,
             ]),
         ]);
 

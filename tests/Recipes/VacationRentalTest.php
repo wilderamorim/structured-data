@@ -132,7 +132,7 @@ final class VacationRentalTest extends RecipeTestCase
 
         $french = StructuredData::vacationRental()
             ->name('A')->identifier('1')->occupancy(2)->geo(48.85661, 2.35222)->image(...self::photos())
-            ->address(locality: 'Paris', country: 'FR')
+            ->address(addressLocality: 'Paris', addressCountry: 'FR')
             ->review(5, 'Ann', datePublished: '2026-01-01');
 
         self::assertSame(['missing_required review.contentReferenceTime'], self::errors($french->validate()));

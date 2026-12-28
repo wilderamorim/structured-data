@@ -1,6 +1,6 @@
 | Method | Arguments |
 |---|---|
-| `aggregateRating()` | `value`, `ratingCount`, `reviewCount`, `best`, `worst` |
+| `aggregateRating()` | `ratingValue`, `ratingCount`, `reviewCount`, `bestRating`, `worstRating` |
 | `alternateName()` | `names`, one or more |
 | `applicationCategory()` | `category` |
 | `breadcrumb()` | `trail` |
@@ -8,8 +8,8 @@
 | `id()` | `id` |
 | `image()` | `images`, one or more |
 | `name()` | `name` |
-| `offer()` | `price`, `currency`, `availability`, `url`, `priceValidUntil`, `condition`, `listPrice`, `priceSpecification`, `shipping`, `returns`, `validFrom`, `validThrough`; call it again to add another |
+| `offer()` | `price`, `priceCurrency`, `availability`, `url`, `priceValidUntil`, `itemCondition`, `listPrice`, `priceSpecification`, `shipping`, `returns`, `validFrom`, `validThrough`; call it again to add another |
 | `operatingSystem()` | `systems`, one or more |
-| `review()` | `rating`, `author`, `best`, `worst`, `name`, `body`, `datePublished`, `pros`, `cons`; call it again to add another |
+| `review()` | `ratingValue`, `author`, `bestRating`, `worstRating`, `name`, `reviewBody`, `datePublished`, `pros`, `cons`; call it again to add another |
 | `type()` | `types`, one or more |
 | `url()` | `url` |

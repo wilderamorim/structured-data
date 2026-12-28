@@ -75,7 +75,7 @@ final class JobTest extends RecipeTestCase
 
     public function testOtherEducationStaysText(): void
     {
-        $job = self::google(self::posting())->jobLocation(country: 'BR')->educationRequirements('Superior completo');
+        $job = self::google(self::posting())->jobLocation(addressCountry: 'BR')->educationRequirements('Superior completo');
 
         self::assertSame('Superior completo', self::at($job, 'educationRequirements'));
         self::assertSame([], self::errors($job->validate()));
@@ -92,7 +92,7 @@ final class JobTest extends RecipeTestCase
             self::errors($remote()->applicantLocationRequirements($state)->validate()),
         );
         self::assertSame([], self::errors($remote()->applicantLocationRequirements('BR', $state)->validate()));
-        self::assertSame([], self::errors($remote()->applicantLocationRequirements($state)->jobLocation(country: 'BR')->validate()));
+        self::assertSame([], self::errors($remote()->applicantLocationRequirements($state)->jobLocation(addressCountry: 'BR')->validate()));
     }
 
     public function testEducationAndExperience(): void
@@ -136,11 +136,11 @@ final class JobTest extends RecipeTestCase
         );
         self::assertSame(
             ['missing_required jobLocation.address.addressCountry'],
-            self::errors(self::google(self::posting())->jobLocation(locality: 'Ubá', region: 'MG')->validate()),
+            self::errors(self::google(self::posting())->jobLocation(addressLocality: 'Ubá', addressRegion: 'MG')->validate()),
         );
         self::assertSame(
             ['missing_required experienceRequirements', 'missing_required educationRequirements'],
-            self::errors(self::google(self::posting())->jobLocation(country: 'BR')->experienceInPlaceOfEducation(true)->validate()),
+            self::errors(self::google(self::posting())->jobLocation(addressCountry: 'BR')->experienceInPlaceOfEducation(true)->validate()),
         );
     }
 
@@ -154,7 +154,7 @@ final class JobTest extends RecipeTestCase
 
     public function testSalaryRange(): void
     {
-        $job = StructuredData::jobPosting(['baseSalary' => ['currency' => 'BRL', 'unit' => 'MONTH', 'min' => 3000, 'max' => 4500]]);
+        $job = StructuredData::jobPosting(['baseSalary' => ['currency' => 'BRL', 'unitText' => 'MONTH', 'minValue' => 3000, 'maxValue' => 4500]]);
 
         self::assertSame(3000, self::at($job, 'baseSalary.value.minValue'));
         self::assertSame(4500, self::at($job, 'baseSalary.value.maxValue'));
@@ -166,7 +166,7 @@ final class JobTest extends RecipeTestCase
             ->datePosted('18/01/2024')
             ->validThrough(new DateTimeImmutable('2026-12-31'))
             ->employmentType('FULL_TIME', 'CLT')
-            ->jobLocation(country: 'BR')
+            ->jobLocation(addressCountry: 'BR')
             ->baseSalary('R$ 3.000', 'BRL', 'month')
             ->educationRequirements(Schema::educationalOccupationalCredential()->set('credentialCategory', 'Superior'))
             ->with(static fn($node) => $node->set('jobLocationType', 'REMOTE'))
@@ -191,7 +191,7 @@ final class JobTest extends RecipeTestCase
             'title' => 'Atendente',
             'remote' => false,
             'employmentType' => ['FULL_TIME', 'PART_TIME'],
-            'jobLocation' => [['locality' => 'Ubá', 'country' => 'BR'], ['locality' => 'Viçosa', 'country' => 'BR']],
+            'jobLocation' => [['addressLocality' => 'Ubá', 'addressCountry' => 'BR'], ['addressLocality' => 'Viçosa', 'addressCountry' => 'BR']],
             'hiringOrganization' => ['name' => 'Padaria'],
             'applicantLocationRequirements' => null,
         ]);

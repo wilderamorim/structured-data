@@ -45,7 +45,7 @@ use ElePHPant\StructuredData\StructuredData;
 $product = StructuredData::product()
     ->name('Runner One')
     ->image('https://example.com/images/runner-one.jpg')
-    ->offer(price: 399.90, currency: 'BRL', availability: 'InStock');
+    ->offer(price: 399.90, priceCurrency: 'BRL', availability: 'InStock');
 
 echo $product;
 ```

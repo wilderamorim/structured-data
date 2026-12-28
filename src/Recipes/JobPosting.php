@@ -120,20 +120,20 @@ final class JobPosting extends Recipe
      * Where the employee reports to work; call it once per place.
      *
      * @param string|object|null $streetAddress the street, or a Place node, a reference, a local business or a model
-     * @param string|null $country ISO 3166-1 alpha-2 code
+     * @param string|null $addressCountry ISO 3166-1 alpha-2 code
      */
     #[Repeatable]
     public function jobLocation(
         string|object|null $streetAddress = null,
-        ?string $locality = null,
-        ?string $region = null,
+        ?string $addressLocality = null,
+        ?string $addressRegion = null,
         ?string $postalCode = null,
-        ?string $country = null,
+        ?string $addressCountry = null,
     ): static {
         $this->links('jobLocation');
 
         if (is_object($streetAddress)) {
-            if ($locality !== null || $region !== null || $postalCode !== null || $country !== null) {
+            if ($addressLocality !== null || $addressRegion !== null || $postalCode !== null || $addressCountry !== null) {
                 throw new InvalidArgumentException('jobLocation() takes an object alone.');
             }
 
@@ -146,10 +146,10 @@ final class JobPosting extends Recipe
         return $this->append('jobLocation', self::filled(Schema::place(), [
             'address' => self::filled(Schema::postalAddress(), [
                 'streetAddress' => $streetAddress,
-                'addressLocality' => $locality,
-                'addressRegion' => $region,
+                'addressLocality' => $addressLocality,
+                'addressRegion' => $addressRegion,
                 'postalCode' => $postalCode,
-                'addressCountry' => $country,
+                'addressCountry' => $addressCountry,
             ]),
         ]));
     }
@@ -181,26 +181,26 @@ final class JobPosting extends Recipe
      *
      * @param int|float|string|null $value
      * @param string|null $currency ISO 4217 code, such as "BRL"
-     * @param string|null $unit "HOUR", "DAY", "WEEK", "MONTH" or "YEAR"
-     * @param int|float|string|null $min
-     * @param int|float|string|null $max
+     * @param string|null $unitText "HOUR", "DAY", "WEEK", "MONTH" or "YEAR"
+     * @param int|float|string|null $minValue
+     * @param int|float|string|null $maxValue
      */
     public function baseSalary(
         int|float|string|null $value = null,
         ?string $currency = null,
-        ?string $unit = null,
-        int|float|string|null $min = null,
-        int|float|string|null $max = null,
+        ?string $unitText = null,
+        int|float|string|null $minValue = null,
+        int|float|string|null $maxValue = null,
     ): static {
-        $amounts = array_filter([$value, $min, $max], static fn(mixed $amount): bool => $amount !== null && $amount !== '');
+        $amounts = array_filter([$value, $minValue, $maxValue], static fn(mixed $amount): bool => $amount !== null && $amount !== '');
 
         return $this->put('baseSalary', $amounts === [] ? null : self::filled(Schema::monetaryAmount(), [
             'currency' => $currency,
             'value' => self::filled(Schema::quantitativeValue(), [
                 'value' => $value,
-                'minValue' => $min,
-                'maxValue' => $max,
-                'unitText' => $unit,
+                'minValue' => $minValue,
+                'maxValue' => $maxValue,
+                'unitText' => $unitText,
             ]),
         ]));
     }

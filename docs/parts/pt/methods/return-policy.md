@@ -16,5 +16,5 @@
 | `returnPolicyCountry()` | `countries`, um ou mais |
 | `returnShippingFeesAmount()` | `value`, `currency` |
 | `returnWindow()` | `days` |
-| `seasonalOverride()` | `category`, `startDate`, `endDate`, `days`; chame de novo para incluir outro |
+| `seasonalOverride()` | `returnPolicyCategory`, `startDate`, `endDate`, `merchantReturnDays`; chame de novo para incluir outro |
 | `url()` | `url` |

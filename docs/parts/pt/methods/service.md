@@ -1,6 +1,6 @@
 | Método | Argumentos |
 |---|---|
-| `aggregateRating()` | `value`, `ratingCount`, `reviewCount`, `best`, `worst` |
+| `aggregateRating()` | `ratingValue`, `ratingCount`, `reviewCount`, `bestRating`, `worstRating` |
 | `alternateName()` | `names`, um ou mais |
 | `areaServed()` | `areas`, um ou mais |
 | `breadcrumb()` | `trail` |
@@ -9,8 +9,8 @@
 | `id()` | `id` |
 | `image()` | `images`, um ou mais |
 | `name()` | `name` |
-| `offer()` | `price`, `currency`, `availability`, `url`, `priceValidUntil`, `condition`, `listPrice`, `priceSpecification`, `shipping`, `returns`, `validFrom`, `validThrough`; chame de novo para incluir outro |
+| `offer()` | `price`, `priceCurrency`, `availability`, `url`, `priceValidUntil`, `itemCondition`, `listPrice`, `priceSpecification`, `shipping`, `returns`, `validFrom`, `validThrough`; chame de novo para incluir outro |
 | `provider()` | `name`, `url` |
-| `review()` | `rating`, `author`, `best`, `worst`, `name`, `body`, `datePublished`, `pros`, `cons`; chame de novo para incluir outro |
+| `review()` | `ratingValue`, `author`, `bestRating`, `worstRating`, `name`, `reviewBody`, `datePublished`, `pros`, `cons`; chame de novo para incluir outro |
 | `serviceType()` | `type` |
 | `url()` | `url` |

@@ -38,7 +38,7 @@ final class ProductController extends Controller
                 ->url(route('products.show', $product))
                 ->name($product->name)
                 ->image($product->image_url)
-                ->offer(price: $product->price, currency: 'BRL', availability: 'InStock'),
+                ->offer(price: $product->price, priceCurrency: 'BRL', availability: 'InStock'),
             StructuredData::breadcrumb()->trail([
                 'Home' => route('home'),
                 $product->name => null,

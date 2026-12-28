@@ -7,9 +7,9 @@
 | `eventStatus()` | `status` |
 | `id()` | `id` |
 | `image()` | `images`, um ou mais |
-| `location()` | `name`, `streetAddress`, `locality`, `region`, `postalCode`, `country` |
+| `location()` | `name`, `streetAddress`, `addressLocality`, `addressRegion`, `postalCode`, `addressCountry` |
 | `name()` | `name` |
-| `offer()` | `price`, `currency`, `availability`, `url`, `priceValidUntil`, `condition`, `listPrice`, `priceSpecification`, `shipping`, `returns`, `validFrom`, `validThrough`; chame de novo para incluir outro |
+| `offer()` | `price`, `priceCurrency`, `availability`, `url`, `priceValidUntil`, `itemCondition`, `listPrice`, `priceSpecification`, `shipping`, `returns`, `validFrom`, `validThrough`; chame de novo para incluir outro |
 | `organizer()` | `name`, `url`; chame de novo para incluir outro |
 | `performer()` | `name`, `type`; chame de novo para incluir outro |
 | `previousStartDate()` | `dates`, um ou mais |

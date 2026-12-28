@@ -9,6 +9,6 @@ $service = StructuredData::service()
     ->description('New soles and stitching in three business days.')
     ->provider('Example Store', 'https://example.com/')
     ->areaServed('São Paulo', 'Campinas')
-    ->offer(price: 89.90, currency: 'BRL');
+    ->offer(price: 89.90, priceCurrency: 'BRL');
 
 echo $service;

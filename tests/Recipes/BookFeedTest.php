@@ -31,7 +31,7 @@ final class BookFeedTest extends RecipeTestCase
                     'read' => [
                         'url' => 'https://example.com/store/9787543321724',
                         'platforms' => ['DesktopWebPlatform', 'AndroidPlatform'],
-                        'offers' => [['category' => 'purchase', 'price' => 6.99, 'currency' => 'USD', 'regions' => ['US']]],
+                        'offers' => [['category' => 'purchase', 'price' => 6.99, 'priceCurrency' => 'USD', 'regions' => ['US']]],
                     ],
                 ]],
                 'https://en.wikipedia.org/wiki/The_Catcher_in_the_Rye',
@@ -57,10 +57,10 @@ final class BookFeedTest extends RecipeTestCase
                 'id' => 'https://example.com/library/1001',
                 'name' => 'Campbell Library',
                 'streetAddress' => '77 Harrison Ave',
-                'locality' => 'Campbell',
-                'region' => 'CA',
+                'addressLocality' => 'Campbell',
+                'addressRegion' => 'CA',
                 'postalCode' => '95008',
-                'country' => 'US',
+                'addressCountry' => 'US',
             ]],
         )->dateModified('2026-12-28');
 

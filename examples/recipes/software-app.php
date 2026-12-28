@@ -9,6 +9,6 @@ $app = StructuredData::softwareApp()
     ->applicationCategory('SportsApplication')
     ->operatingSystem('Android 14', 'iOS 18')
     ->offer(0, 'BRL')
-    ->aggregateRating(4.7, ratingCount: 2150, best: 5, worst: 1);
+    ->aggregateRating(4.7, ratingCount: 2150, bestRating: 5, worstRating: 1);
 
 echo $app;

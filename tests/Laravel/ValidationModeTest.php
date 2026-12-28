@@ -79,7 +79,7 @@ final class ValidationModeTest extends TestCase
     {
         $this->mode('throw');
         // Fine as a product snippet, but a merchant listing needs an offer and an image.
-        $product = Facade::product()->name('Lamp')->merchantListing()->review(rating: 5, author: 'Ana');
+        $product = Facade::product()->name('Lamp')->merchantListing()->review(ratingValue: 5, author: 'Ana');
         self::assertFalse($product->validate()->passes());
 
         $this->expectException(ValidationException::class);

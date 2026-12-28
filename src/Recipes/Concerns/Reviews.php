@@ -18,7 +18,7 @@ use Stringable;
 trait Reviews
 {
     /**
-     * @param int|float|string|object|null $rating the rating given, or a node, a reference, a recipe or an object with
+     * @param int|float|string|object|null $ratingValue the rating given, or a node, a reference, a recipe or an object with
      *                                             HasReview
      * @param string|object|null $author the reviewer's name, or what author() of a review takes
      * @param array<array-key, string|null>|null $pros only for editorial product reviews
@@ -26,33 +26,33 @@ trait Reviews
      */
     #[Repeatable]
     public function review(
-        int|float|string|object|null $rating = null,
+        int|float|string|object|null $ratingValue = null,
         string|object|null $author = null,
-        int|float|string|null $best = null,
-        int|float|string|null $worst = null,
+        int|float|string|null $bestRating = null,
+        int|float|string|null $worstRating = null,
         ?string $name = null,
-        ?string $body = null,
+        ?string $reviewBody = null,
         DateTimeInterface|Stringable|string|null $datePublished = null,
         ?array $pros = null,
         ?array $cons = null,
     ): static {
         $this->links('review');
 
-        if (is_object($rating)) {
-            if (func_num_args() > 1 && array_filter([$author, $best, $worst, $name, $body, $datePublished, $pros, $cons], static fn(mixed $value): bool => $value !== null) !== []) {
+        if (is_object($ratingValue)) {
+            if (func_num_args() > 1 && array_filter([$author, $bestRating, $worstRating, $name, $reviewBody, $datePublished, $pros, $cons], static fn(mixed $value): bool => $value !== null) !== []) {
                 throw new InvalidArgumentException('review() takes an object alone.');
             }
 
-            return $this->append('review', $this->resolveEntity('review', $rating, [
+            return $this->append('review', $this->resolveEntity('review', $ratingValue, [
                 HasReview::class => Review::class,
             ], [ReviewContract::class]));
         }
 
         $review = Review::make()
             ->name($name)
-            ->reviewBody($body)
+            ->reviewBody($reviewBody)
             ->datePublished($datePublished)
-            ->rating($rating, $best, $worst)
+            ->rating($ratingValue, $bestRating, $worstRating)
             ->author($author)
             ->pros(...array_values($pros ?? []))
             ->cons(...array_values($cons ?? []));

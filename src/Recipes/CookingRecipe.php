@@ -120,7 +120,8 @@ final class CookingRecipe extends Recipe
      *
      * @param string|null $name a short summary, such as "Preheat"
      * @param string|null $url a link to the step on the page
-     * @param object|array<array-key, mixed>|null $video a video or clip of the step
+     * @param object|array<array-key, mixed>|string|null $video a video or clip of the step: its keys, a recipe, a
+     *                                                          node or a model; a text such as a URL is refused
      */
     #[Repeatable]
     public function step(
@@ -128,7 +129,7 @@ final class CookingRecipe extends Recipe
         ?string $name = null,
         ?string $url = null,
         ?string $image = null,
-        object|array|null $video = null,
+        object|array|string|null $video = null,
     ): static {
         return $this->append('recipeInstructions', $this->howToStep($text, $name, $url, $image, $video));
     }
@@ -156,7 +157,7 @@ final class CookingRecipe extends Recipe
                     self::text($step['name'] ?? null),
                     self::text($step['url'] ?? null),
                     self::text($step['image'] ?? null),
-                    is_array($step['video'] ?? null) || is_object($step['video'] ?? null) ? $step['video'] : null,
+                    self::stepVideo($step['video'] ?? null),
                 );
             } elseif (! $step instanceof Node) {
                 $step = $this->howToStep(self::text($step));
@@ -205,14 +206,26 @@ final class CookingRecipe extends Recipe
     }
 
     /**
-     * @param object|array<array-key, mixed>|null $video
+     * @return object|array<array-key, mixed>|string|null
+     */
+    private static function stepVideo(mixed $video): object|array|string|null
+    {
+        if ($video === null || is_object($video) || is_array($video) || is_string($video)) {
+            return $video;
+        }
+
+        throw new InvalidArgumentException(sprintf('step() does not take %s as a video.', get_debug_type($video)));
+    }
+
+    /**
+     * @param object|array<array-key, mixed>|string|null $video
      */
     private function howToStep(
         ?string $text = null,
         ?string $name = null,
         ?string $url = null,
         ?string $image = null,
-        object|array|null $video = null,
+        object|array|string|null $video = null,
     ): ?Schema\HowToStep {
         return self::filled(Schema::howToStep(), [
             'text' => $text,

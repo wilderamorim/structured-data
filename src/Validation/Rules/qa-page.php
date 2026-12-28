@@ -14,7 +14,7 @@ return [
         'mainEntity' => [
             'types' => ['Question'],
             'required' => ['name', 'answerCount'],
-            'recommended' => ['author', 'datePublished'],
+            'recommended' => ['author', 'datePublished', 'text', 'upvoteCount'],
             'numbers' => ['answerCount', 'upvoteCount', 'commentCount'],
             'dates' => ['datePublished', 'dateModified'],
             'recommendedPatterns' => ['digitalSourceType' => $qa['source']],

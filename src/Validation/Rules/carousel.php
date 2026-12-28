@@ -17,8 +17,8 @@ return [
     'types' => ['ItemList'],
     'source' => 'https://developers.google.com/search/docs/appearance/structured-data/carousel',
     'checked' => '2026-12-28',
-    // Catalogs, breadcrumbs and recipe sections are lists too.
-    'when' => [['path' => '@type', 'only' => ['ItemList']]],
+    // Most lists are not carousels, and a carousel cannot be told from them by its properties: it is asked for.
+    'auto' => false,
     'required' => ['itemListElement'],
     'minItems' => ['itemListElement' => 2],
     'nested' => [

@@ -21,7 +21,18 @@ return [
             'oneOf' => [['url', 'item']],
             'numbers' => ['position'],
             'urls' => ['url'],
-            'nested' => ['item' => [['types' => ['Course']] + $course]],
+            // Only courses. A second type next to Course is fine.
+            'conditional' => [[
+                'if' => ['path' => 'item', 'lacksType' => 'Course'],
+                'then' => ['patterns' => ['item.@type' => '~^Course$~D']],
+            ]],
+            'nested' => [
+                'item' => [
+                    // What the carousel page asks of every item on an all-in-one page.
+                    ['required' => ['name', 'url'], 'urls' => ['url']],
+                    ['types' => ['Course']] + $course,
+                ],
+            ],
         ],
     ],
 ];

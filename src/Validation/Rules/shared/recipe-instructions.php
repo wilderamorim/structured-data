@@ -11,7 +11,7 @@ $step = [
     // Instructions may also be plain text.
     'allowText' => true,
     'oneOf' => [['text', 'itemListElement']],
-    'recommended' => ['name', 'image'],
+    'recommended' => ['name', 'image', 'url'],
     'urls' => ['url'],
     'nested' => [
         // HowToDirection and HowToTip.

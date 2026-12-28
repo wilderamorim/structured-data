@@ -9,6 +9,7 @@ use ElePHPant\StructuredData\Schema;
 use ElePHPant\StructuredData\StructuredData;
 use ElePHPant\StructuredData\Validation\Validator;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class CarouselTest extends RecipeTestCase
 {
@@ -172,6 +173,66 @@ final class CarouselTest extends RecipeTestCase
         self::assertSame(
             ['missing_required description', 'missing_required name'],
             self::errors(StructuredData::course()->validate()),
+        );
+    }
+
+    public function testAllInOneCourseListNeedsNameAndUrlOfEveryCourse(): void
+    {
+        $course = static fn(string $name) => StructuredData::course()->name($name)->description('A course.');
+
+        $list = StructuredData::courseList()->items($course('A'), $course('B'), $course('C'));
+
+        self::assertEqualsCanonicalizing([
+            'missing_required itemListElement[0].item.url',
+            'missing_required itemListElement[1].item.url',
+            'missing_required itemListElement[2].item.url',
+        ], self::errors($list->validate()));
+    }
+
+    public function testACourseListOnlyHoldsCourses(): void
+    {
+        $movie = StructuredData::movie()->name('A')->url('https://e.com/#a');
+        $list = StructuredData::courseList()->items('https://e.com/1', 'https://e.com/2', $movie);
+
+        self::assertSame(['invalid_format itemListElement[2].item.@type'], self::errors($list->validate()));
+    }
+
+    public function testACourseWithASecondTypeIsStillACourse(): void
+    {
+        $course = StructuredData::course()->name('A')->description('B.')->url('https://e.com/#a')
+            ->with(static fn($node) => $node->addType('LearningResource'));
+        $list = StructuredData::courseList()->items('https://e.com/1', 'https://e.com/2', $course);
+
+        self::assertSame([], self::errors($list->validate()));
+    }
+
+    #[DataProvider('plainLists')]
+    public function testPlainListsAreNotJudgedAsCarousels(mixed $elements): void
+    {
+        $list = Schema::itemList()->set('name', 'Categories')->set('itemListElement', $elements);
+
+        self::assertSame([], (new Validator())->validate($list)->errors());
+    }
+
+    /**
+     * @return iterable<string, array{mixed}>
+     */
+    public static function plainLists(): iterable
+    {
+        yield 'texts' => [['Shoes', 'Bags']];
+        yield 'named categories' => [[
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Shoes'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Bags'],
+        ]];
+        yield 'one item' => [[['@type' => 'ListItem', 'position' => 1, 'url' => 'https://e.com/a']]];
+    }
+
+    public function testTheCarouselRecipeIsStillJudged(): void
+    {
+        self::assertContains('missing_required itemListElement', self::errors(StructuredData::carousel()->validate()));
+        self::assertContains(
+            'min_items itemListElement',
+            self::errors(StructuredData::carousel()->items('https://e.com/a')->validate()),
         );
     }
 }

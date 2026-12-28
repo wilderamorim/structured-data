@@ -10,6 +10,7 @@ use ElePHPant\StructuredData\Contracts\HasCarousel;
  * Carousel of recipes, movies, restaurants or courses:
  * https://developers.google.com/search/docs/appearance/structured-data/carousel
  *
+ * The recipe validates itself. Inside a Graph, ask for the rules: ->validate('carousel').
  * beta() switches to the rules of the carousel of local businesses, products and events:
  * https://developers.google.com/search/docs/appearance/structured-data/carousels-beta
  */

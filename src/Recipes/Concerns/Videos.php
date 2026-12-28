@@ -16,13 +16,22 @@ use InvalidArgumentException;
 trait Videos
 {
     /**
-     * @param object|array<array-key, mixed>|null $video the keys of the video recipe, a video recipe, a node, a
+     * @param object|array<array-key, mixed>|string|null $video the keys of the video recipe, a video recipe, a node, a
      *                                                    reference or an object with HasVideo
+     *
+     * @throws InvalidArgumentException for anything else, such as the URL of a video file
      */
-    private static function videoNode(string $method, object|array|null $video): Node|Reference|null
+    private static function videoNode(string $method, object|array|string|null $video): Node|Reference|null
     {
-        if ($video === null || $video === []) {
+        if ($video === null || $video === [] || $video === '') {
             return null;
+        }
+
+        if (is_string($video)) {
+            throw new InvalidArgumentException(sprintf(
+                '%s() does not take a text as a video: give its keys, such as ["name" => ..., "contentUrl" => ...].',
+                $method,
+            ));
         }
 
         if ($video instanceof Node || $video instanceof Reference) {

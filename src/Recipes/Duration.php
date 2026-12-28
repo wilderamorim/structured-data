@@ -13,6 +13,9 @@ use DateInterval;
  */
 final class Duration
 {
+    /** Seconds beyond which a float no longer counts them one by one. */
+    private const LIMIT = 1.0e15;
+
     public static function fromSeconds(DateInterval|int|float|string|null $value): ?string
     {
         return self::from($value, 1);
@@ -33,8 +36,8 @@ final class Duration
             return null;
         }
 
-        // Negative numbers are no duration; they are left for validate() to report.
-        if (! is_numeric($value) || $value < 0) {
+        // Negative and absurdly large numbers are no duration; they are left for validate() to report.
+        if (! is_numeric($value) || $value < 0 || (float) $value * $unit > self::LIMIT) {
             return (string) $value;
         }
 

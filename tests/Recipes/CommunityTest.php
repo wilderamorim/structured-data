@@ -145,4 +145,12 @@ final class CommunityTest extends RecipeTestCase
         $this->expectException(InvalidArgumentException::class);
         StructuredData::discussionForum()->comment(replies: [['txt' => 'A']]);
     }
+
+    public function testQuestionRecommendations(): void
+    {
+        $warnings = self::warnings(StructuredData::qaPage()->question('Why?')->answerCount(0)->validate());
+
+        self::assertContains('missing_recommended mainEntity.text', $warnings);
+        self::assertContains('missing_recommended mainEntity.upvoteCount', $warnings);
+    }
 }

@@ -132,4 +132,44 @@ final class CookingRecipeTest extends RecipeTestCase
         $this->expectException(InvalidArgumentException::class);
         StructuredData::recipe()->section('Dough', [['txt' => 'Knead.']]);
     }
+
+    public function testAStepVideoGivenAsTextIsRefused(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('video');
+        StructuredData::recipe()->step(video: 'https://e.com/v.mp4');
+    }
+
+    public function testASectionStepVideoGivenAsTextIsRefused(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('video');
+        StructuredData::recipe()->section('Dough', [['text' => 'Knead.', 'video' => 'https://e.com/v.mp4']]);
+    }
+
+    public function testAnEmptyStepVideoIsLeftOut(): void
+    {
+        $recipe = StructuredData::recipe()->step('Mix.', video: '')->section('Dough', [['text' => 'Knead.', 'video' => '']]);
+
+        self::assertNull(self::at($recipe, 'recipeInstructions.0.video'));
+        self::assertNull(self::at($recipe, 'recipeInstructions.1.itemListElement.video'));
+    }
+
+    public function testStepUrlIsRecommended(): void
+    {
+        $recipe = StructuredData::recipe()->step('Mix.', 'Mix', image: 'https://e.com/a.jpg');
+
+        self::assertContains('missing_recommended recipeInstructions.url', self::warnings($recipe->validate()));
+    }
+
+    public function testAHugeDurationIsReported(): void
+    {
+        $recipe = StructuredData::recipe()->name('A')->image('https://e.com/a.jpg')->cookTime(1e30)->prepTime('1e30');
+
+        self::assertEqualsCanonicalizing(
+            ['invalid_format cookTime', 'invalid_format prepTime'],
+            self::errors($recipe->validate()),
+        );
+        self::assertContains('invalid_format duration', self::errors(StructuredData::video()->duration(INF)->validate()));
+    }
 }

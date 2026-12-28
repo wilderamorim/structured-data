@@ -35,6 +35,27 @@ final class Format
     }
 
     /**
+     * The start of a text, short enough for a message: data from outside may be long and repeated by references.
+     */
+    public static function excerpt(string $text, int $limit = 200): string
+    {
+        if (strlen($text) <= $limit) {
+            return $text;
+        }
+
+        // Never ends in the middle of a UTF-8 character.
+        return preg_replace('~[\xC0-\xFF][\x80-\xBF]*+$~D', '', substr($text, 0, $limit)) . '...';
+    }
+
+    /**
+     * The end of a path that is too long, which is the part that says where the problem is.
+     */
+    public static function path(string $path): string
+    {
+        return strlen($path) <= 500 ? $path : '...' . preg_replace('~^[\x80-\xBF]++~', '', substr($path, -500));
+    }
+
+    /**
      * A URL with a scheme; web URLs also need a host.
      */
     public static function isAbsoluteUrl(string $url): bool

@@ -37,8 +37,7 @@
     "phpunit/phpunit": "^11.5 || ^12.0"
   },
   "suggest": {
-    "ext-dom": "Required to read JSON-LD from HTML",
-    "ext-libxml": "Required to read JSON-LD from HTML"
+    "ext-iconv": "Required to read JSON-LD from pages in charsets other than UTF-8 and Windows-1252"
   },
   "autoload-dev": {
     "psr-4": {

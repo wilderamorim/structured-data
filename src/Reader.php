@@ -4,14 +4,18 @@ declare(strict_types=1);
 
 namespace ElePHPant\StructuredData;
 
-use DOMDocument;
+use ElePHPant\StructuredData\Support\Encoding;
+use ElePHPant\StructuredData\Support\HtmlScanner;
 use JsonException;
 use LengthException;
-use RuntimeException;
+use UnexpectedValueException;
 
 /**
  * Reads the JSON-LD of a page, from this package or from anywhere else. The HTML is treated as untrusted: nothing it
- * points to is fetched or run. Reading HTML needs ext-dom and ext-libxml.
+ * points to is fetched or run, and it is read in one pass.
+ *
+ * A page that is not UTF-8 is converted from the charset it declares, or else from Windows-1252. Charsets other than
+ * those two need ext-iconv.
  *
  * Use Validator::validateHtml() to also be told about the blocks that cannot be read.
  */
@@ -29,14 +33,21 @@ final class Reader
      *
      * @return list<array<array-key, mixed>>
      *
-     * @throws LengthException for input over MAX_BYTES, or a block with too many values to decode
-     * @throws RuntimeException when ext-dom or ext-libxml is missing
+     * @throws LengthException for input over MAX_BYTES, or blocks that together have too many values
+     * @throws UnexpectedValueException for a page whose charset cannot be converted
      */
     public static function fromHtml(string $html): array
     {
         $documents = [];
+        $separators = 0;
 
-        foreach (self::scripts($html) as $json) {
+        foreach (self::read($html)[0] as $json) {
+            $separators += self::separators($json);
+
+            if ($separators > self::MAX_SEPARATORS) {
+                throw new LengthException('The JSON-LD of the page has too many values.');
+            }
+
             try {
                 array_push($documents, ...self::decode($json));
             } catch (JsonException) {
@@ -48,55 +59,22 @@ final class Reader
     }
 
     /**
-     * The contents of the JSON-LD script elements, as they are in the page.
+     * The contents of the JSON-LD script elements, in UTF-8, and the charset the page was converted from, if it was.
      *
      * @internal
      *
-     * @return list<string>
+     * @return array{list<string>, ?string}
      *
      * @throws LengthException for input over MAX_BYTES
-     * @throws RuntimeException when ext-dom or ext-libxml is missing
+     * @throws UnexpectedValueException for a page whose charset cannot be converted
      */
-    public static function scripts(string $html): array
+    public static function read(string $html): array
     {
-        if (! extension_loaded('dom') || ! extension_loaded('libxml')) {
-            throw new RuntimeException('Reading JSON-LD from HTML needs the PHP extensions ext-dom and ext-libxml.');
-        }
-
         self::assertLength($html);
 
-        // NUL would end the input for libxml.
-        $html = str_replace("\0", "\u{FFFD}", self::withoutBom($html));
+        [$html, $charset] = Encoding::toUtf8($html);
 
-        if (trim($html) === '') {
-            return [];
-        }
-
-        $previous = libxml_use_internal_errors(true);
-
-        try {
-            $page = new DOMDocument();
-            // 1 is HTML_PARSE_RECOVER: without it, any closing tag inside a string ends the script element. Without
-            // PARSEHUGE, what is nested too deeply is silently lost; MAX_BYTES is what bounds the input.
-            $page->loadHTML(self::asUtf8($html), 1 | LIBXML_NONET | LIBXML_PARSEHUGE);
-            $scripts = [];
-
-            foreach ($page->getElementsByTagName('script') as $script) {
-                $type = explode(';', $script->getAttribute('type'))[0];
-
-                if (strtolower(trim($type)) === 'application/ld+json') {
-                    $scripts[] = $script->textContent;
-                }
-            }
-
-            return $scripts;
-        } finally {
-            if (! $previous) {
-                libxml_clear_errors();
-            }
-
-            libxml_use_internal_errors($previous);
-        }
+        return [HtmlScanner::scan($html)['scripts'], $charset];
     }
 
     /**
@@ -113,7 +91,7 @@ final class Reader
     {
         self::assertLength($json);
 
-        if (substr_count($json, ',') + substr_count($json, '{') + substr_count($json, '[') > self::MAX_SEPARATORS) {
+        if (self::separators($json) > self::MAX_SEPARATORS) {
             throw new LengthException('The JSON-LD has too many values.');
         }
 
@@ -141,28 +119,16 @@ final class Reader
         }
     }
 
+    /**
+     * How many values a JSON text may hold, without decoding it.
+     */
+    private static function separators(string $json): int
+    {
+        return substr_count($json, ',') + substr_count($json, '{') + substr_count($json, '[');
+    }
+
     private static function withoutBom(string $text): string
     {
         return str_starts_with($text, "\u{FEFF}") ? substr($text, 3) : $text;
-    }
-
-    /**
-     * libxml takes HTML for ISO-8859-1 unless told otherwise. A page that is not UTF-8 and names its charset is left
-     * to libxml; in any other, the bytes that are not UTF-8 are replaced, as browsers do.
-     */
-    private static function asUtf8(string $html): string
-    {
-        if (preg_match('//u', $html) !== 1) {
-            if (preg_match('~<meta\b[^>]*charset\s*=\s*["\']?\s*(?!utf-?8)[a-z]~i', $html) === 1) {
-                return $html;
-            }
-
-            $html = htmlspecialchars_decode(
-                htmlspecialchars($html, ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8'),
-                ENT_NOQUOTES,
-            );
-        }
-
-        return '<?xml encoding="UTF-8">' . $html;
     }
 }

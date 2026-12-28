@@ -11,19 +11,30 @@ namespace ElePHPant\StructuredData\Validation;
  */
 final class Document
 {
-    /** How many values rules may visit, and how many problems they may report, so that hostile data ends soon. */
+    /** How many values rules may visit, so that hostile data ends soon. */
     private const MAX_MATCHES = 1_000_000;
 
     private const MAX_MATCHES_PER_PATH = 50_000;
 
+    /** The most errors reported, and, counted apart, the most warnings and notices. */
     public const MAX_ISSUES = 20_000;
 
-    /** Whether a limit was reached, so that not everything was checked. */
+    /** No node has this many types; past it, each rule would take too long. */
+    private const MAX_TYPES = 50;
+
+    /** Whether a property was written with the schema.org prefix, which is not interpreted. */
+    public bool $prefixedProperties = false;
+
+    /** Whether not everything was checked. */
     private bool $truncated = false;
+
+    private bool $warningsOmitted = false;
 
     private int $matches = 0;
 
-    private int $issues = 0;
+    private int $errors = 0;
+
+    private int $warnings = 0;
 
     /** @var array<string, array<array-key, mixed>> */
     private array $index = [];
@@ -70,18 +81,36 @@ final class Document
         return $this->truncated;
     }
 
-    /**
-     * Whether one more problem may be reported.
-     */
-    public function takeIssue(): bool
+    public function hasOmittedWarnings(): bool
     {
-        if ($this->issues >= self::MAX_ISSUES) {
-            $this->truncated = true;
+        return $this->warningsOmitted;
+    }
+
+    /**
+     * Whether one more issue of the level may be reported. Running out of errors leaves the data partly checked;
+     * running out of warnings only leaves them out.
+     */
+    public function takeIssue(Level $level): bool
+    {
+        if ($level === Level::Error) {
+            if ($this->errors >= self::MAX_ISSUES) {
+                $this->truncated = true;
+
+                return false;
+            }
+
+            $this->errors++;
+
+            return true;
+        }
+
+        if ($this->warnings >= self::MAX_ISSUES) {
+            $this->warningsOmitted = true;
 
             return false;
         }
 
-        $this->issues++;
+        $this->warnings++;
 
         return true;
     }
@@ -126,6 +155,16 @@ final class Document
         $value = $node[$segment] ?? null;
 
         if ($rest === null) {
+            // Whoever asked goes through the items of a list.
+            if (is_array($value) && array_is_list($value)) {
+                $this->matches += count($value);
+                $this->truncated = $this->truncated || $this->matches > self::MAX_MATCHES;
+
+                if ($this->truncated && $this->matches > self::MAX_MATCHES) {
+                    return [];
+                }
+            }
+
             return [[$prefix . $segment, $value]];
         }
 
@@ -188,7 +227,7 @@ final class Document
         foreach ($values as $key => $value) {
             if ($key === '@type') {
                 $value = preg_replace('~^(?:https?://schema\.org/|schema:)~', '', is_array($value)
-                    ? array_filter($value, is_string(...))
+                    ? array_slice(array_values(array_unique(array_filter($value, is_string(...)))), 0, self::MAX_TYPES)
                     : (is_string($value) ? $value : ''));
             } elseif (is_array($value)) {
                 $value = self::withoutTypePrefix($value);
@@ -208,7 +247,9 @@ final class Document
         $id = $values['@id'] ?? null;
 
         if (is_string($id) && array_diff(array_keys($values), ['@id']) !== []) {
-            $this->index[$id] = ($this->index[$id] ?? []) + $values;
+            // Added in place: a copy for each repetition of an id would take quadratic time.
+            $this->index[$id] ??= [];
+            $this->index[$id] += $values;
         }
 
         foreach ($values as $value) {

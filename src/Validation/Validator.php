@@ -11,7 +11,7 @@ use ElePHPant\StructuredData\Support\Normalizer;
 use InvalidArgumentException;
 use JsonException;
 use LengthException;
-use RuntimeException;
+use UnexpectedValueException;
 
 /**
  * Checks structured data against the vocabulary and against the rule profiles of Google's formats.
@@ -27,6 +27,9 @@ final readonly class Validator
 {
     /** The most JSON values, nested ones included, that are validated from HTML or JSON text. */
     public const MAX_VALUES = 50_000;
+
+    /** Past this many blocks that cannot be read, the others are not listed. */
+    private const MAX_BLOCK_ISSUES = 100;
 
     private Profiles $profiles;
 
@@ -46,7 +49,7 @@ final readonly class Validator
         $forced = $profile === null ? null : $this->profiles->get($profile);
 
         if ($profile !== null && $forced === null) {
-            return new Report([new Issue(Level::Error, 'unknown_profile', '', sprintf('Unknown profile "%s".', $profile))]);
+            return new Report([new Issue(Level::Error, 'unknown_profile', '', sprintf('Unknown profile "%s".', Format::excerpt($profile)))]);
         }
 
         try {
@@ -88,35 +91,53 @@ final readonly class Validator
             $issues[] = new Issue(Level::Error, 'too_many_issues', '', 'Not everything was checked: there is too much to check.');
         }
 
+        if ($document->hasOmittedWarnings()) {
+            $issues[] = new Issue(Level::Notice, 'warnings_omitted', '', sprintf(
+                'Only the first %d warnings and notices are listed.',
+                Document::MAX_ISSUES,
+            ));
+        }
+
+        if ($document->prefixedProperties) {
+            $issues[] = new Issue(Level::Notice, 'prefixed_property', '', 'Properties written with a "schema:" or '
+                . '"schema.org/" prefix are not interpreted: they are read as unknown ones.');
+        }
+
         return new Report(self::unique($issues));
     }
 
     /**
      * Validates all the JSON-LD of a page as one document, reporting the blocks that cannot be read.
      *
-     * A page without JSON-LD gets the "no_json_ld" notice, which is not an error.
+     * A page without JSON-LD gets the "no_json_ld" notice, which is not an error, and a page that is not UTF-8 the
+     * "converted_encoding" one.
      *
      * @param string|null $profile the profile to apply to the top-level nodes of its types
-     *
-     * @throws RuntimeException when ext-dom or ext-libxml is missing
      */
     public function validateHtml(string $html, ?string $profile = null): Report
     {
         try {
-            $blocks = Reader::scripts($html);
+            [$blocks, $charset] = Reader::read($html);
         } catch (LengthException $exception) {
             return new Report([new Issue(Level::Error, 'input_too_large', '', $exception->getMessage())]);
+        } catch (UnexpectedValueException $exception) {
+            return new Report([new Issue(Level::Error, 'unsupported_encoding', '', $exception->getMessage())]);
         }
 
+        $notices = $charset === null ? [] : [new Issue(Level::Notice, 'converted_encoding', '', sprintf(
+            'The page is not UTF-8; it was read as %s.',
+            $charset,
+        ))];
+
         if ($blocks === []) {
-            $notice = new Issue(Level::Notice, 'no_json_ld', '', 'No JSON-LD found in the HTML.');
+            $notices[] = new Issue(Level::Notice, 'no_json_ld', '', 'No JSON-LD found in the HTML.');
             // An unknown profile is a mistake even when there is nothing to apply it to.
             $issues = $profile === null ? [] : $this->validate([], $profile)->issues();
 
-            return new Report([$notice, ...$issues]);
+            return new Report([...$notices, ...$issues]);
         }
 
-        return $this->validateBlocks($blocks, 'script[%d]', $profile);
+        return new Report([...$notices, ...$this->validateBlocks($blocks, 'script[%d]', $profile)->issues()]);
     }
 
     /**
@@ -140,6 +161,11 @@ final readonly class Validator
         $values = 0;
 
         foreach ($blocks as $position => $json) {
+            // One issue past the limit is enough to know that there are more.
+            if (count($issues) > self::MAX_BLOCK_ISSUES) {
+                break;
+            }
+
             try {
                 $found = Reader::decode($json);
             } catch (LengthException $exception) {
@@ -171,6 +197,11 @@ final readonly class Validator
             }
 
             array_push($documents, ...$found);
+        }
+
+        if (count($issues) > self::MAX_BLOCK_ISSUES) {
+            $issues = array_slice($issues, 0, self::MAX_BLOCK_ISSUES);
+            $issues[] = new Issue(Level::Error, 'too_many_issues', '', 'There are more blocks that cannot be read.');
         }
 
         if ($documents !== []) {
@@ -248,17 +279,17 @@ final readonly class Validator
         if ($omitted) {
             $issues[] = new Issue(Level::Notice, 'supporting_node', rtrim($prefix, '.'), sprintf(
                 'Recommendations for this %s are not listed because another node refers to it; validate it on its own to see them.',
-                implode(', ', Types::of($node)),
+                Format::excerpt(implode(', ', Types::of($node))),
             ));
         }
 
-        array_push($issues, ...NodeInspector::inspect($node, $prefix));
+        array_push($issues, ...NodeInspector::inspect($node, $prefix, $document));
 
         // What another profile would require is only worth knowing when the main one does not already ask for it.
         $reported = array_map(static fn(Issue $issue): string => $issue->path, $issues);
 
         foreach ($others as $profile) {
-            foreach (RuleEvaluator::evaluate($profile, $node, $document, $prefix) as $issue) {
+            foreach (RuleEvaluator::evaluate($profile, $node, $document, $prefix, secondary: true) as $issue) {
                 if ($issue->level === Level::Error && ! in_array($issue->path, $reported, true)) {
                     $reported[] = $issue->path;
                     $issues[] = new Issue(Level::Notice, $issue->code, $issue->path, sprintf(

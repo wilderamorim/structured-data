@@ -17,16 +17,24 @@ final class RuleEvaluator
     private function __construct(
         private readonly Document $document,
         private readonly Profile $profile,
+        private readonly bool $secondary,
     ) {}
 
     /**
      * @param array<array-key, mixed> $node
      *
+     * @param bool $secondary whether only the errors are wanted, to be told as notices
+     *
      * @return list<Issue>
      */
-    public static function evaluate(Profile $profile, array $node, Document $document, string $prefix): array
-    {
-        $evaluator = new self($document, $profile);
+    public static function evaluate(
+        Profile $profile,
+        array $node,
+        Document $document,
+        string $prefix,
+        bool $secondary = false,
+    ): array {
+        $evaluator = new self($document, $profile, $secondary);
         $evaluator->apply($profile->rules, $node, $prefix);
 
         foreach ($profile->notices as $notice) {
@@ -233,7 +241,7 @@ final class RuleEvaluator
                         '"%s" has to be a number greater than %s: "%s".',
                         $found,
                         $limit,
-                        is_scalar($value) ? (string) $value : get_debug_type($value),
+                        Format::excerpt(is_scalar($value) ? (string) $value : get_debug_type($value)),
                     ));
                 }
             }
@@ -245,7 +253,7 @@ final class RuleEvaluator
                     $this->add(Level::Error, 'invalid_value', $found, sprintf(
                         '"%s" has to be a number: "%s".',
                         $found,
-                        is_scalar($value) ? (string) $value : get_debug_type($value),
+                        Format::excerpt(is_scalar($value) ? (string) $value : get_debug_type($value)),
                     ));
                 }
             }
@@ -280,7 +288,7 @@ final class RuleEvaluator
                     $this->add($level, 'invalid_format', $found, sprintf(
                         '"%s" is not in the expected format: "%s".',
                         $found,
-                        is_scalar($value) ? (string) $value : get_debug_type($value),
+                        Format::excerpt(is_scalar($value) ? (string) $value : get_debug_type($value)),
                     ));
                 }
             }
@@ -320,7 +328,12 @@ final class RuleEvaluator
 
     private function keep(Issue $issue): void
     {
-        if ($this->document->takeIssue()) {
+        // What a secondary profile finds is reported, if at all, as a notice: it must not use up the errors.
+        if ($this->secondary && $issue->level !== Level::Error) {
+            return;
+        }
+
+        if ($this->document->takeIssue($this->secondary ? Level::Notice : $issue->level)) {
             $this->issues[] = $issue;
         }
     }

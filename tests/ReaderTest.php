@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace ElePHPant\StructuredData\Tests;
 
+use ElePHPant\StructuredData\Graph;
 use ElePHPant\StructuredData\Reader;
 use ElePHPant\StructuredData\Schema;
+use ElePHPant\StructuredData\StructuredData;
 use ElePHPant\StructuredData\Validation\Issue;
 use ElePHPant\StructuredData\Validation\Profile;
 use ElePHPant\StructuredData\Validation\Profiles;
@@ -15,7 +17,6 @@ use LengthException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
-use RuntimeException;
 
 final class ReaderTest extends TestCase
 {
@@ -60,13 +61,101 @@ final class ReaderTest extends TestCase
         self::assertSame('Acme', Reader::fromHtml($html)[0]['name'] ?? null);
     }
 
-    public function testReadsAccentsFromPagesThatAreNotUtf8(): void
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function encodings(): iterable
     {
-        $latin1 = '<meta charset="iso-8859-1">' . self::script("{\"name\":\"Jo\xE3o\"}");
-        $stray = "<p>\xE9</p>" . self::script('{"name":"João"}');
+        $block = static fn(string $name): string => self::script('{"@type":"Thing","name":"' . $name . '"}');
 
-        self::assertSame('João', Reader::fromHtml($latin1)[0]['name'] ?? null);
-        self::assertSame('João', Reader::fromHtml($stray)[0]['name'] ?? null);
+        yield 'UTF-8 declared as latin 1' => ['<meta charset="iso-8859-1">' . $block('João €')];
+        yield 'UTF-8 declared as windows-1252' => ['<meta http-equiv=Content-Type content="text/html; charset=windows-1252">' . $block('João €')];
+        yield 'latin 1' => ['<meta charset="iso-8859-1">' . $block("Jo\xE3o \x80")];
+        yield 'undeclared' => [$block("Jo\xE3o \x80")];
+        yield 'declared UTF-8 with a stray byte' => ["<meta charset=utf-8><p>\xE9 é</p>" . $block("João \x80")];
+        yield 'another charset' => ['<meta charset="iso-8859-15">' . $block("Jo\xE3o \xA4")];
+    }
+
+    #[DataProvider('encodings')]
+    public function testKeepsAccentsInAnyEncoding(string $html): void
+    {
+        self::assertSame('João €', Reader::fromHtml($html)[0]['name'] ?? null);
+
+        $report = (new Validator())->validateHtml($html);
+
+        self::assertSame(
+            preg_match('//u', $html) === 1 ? [] : ['converted_encoding '],
+            array_values(array_filter(self::summary($report), static fn(string $line): bool => str_contains($line, 'encoding'))),
+        );
+        self::assertStringNotContainsString("\u{FFFD}", (string) $report);
+    }
+
+    public function testRefusesACharsetItCannotConvert(): void
+    {
+        $html = "<meta charset=klingon>\xE9" . self::script(self::ORGANIZATION);
+
+        self::assertSame(['unsupported_encoding '], self::summary((new Validator())->validateHtml($html)));
+    }
+
+    /**
+     * @return iterable<string, array{string, int}>
+     */
+    public static function tokens(): iterable
+    {
+        $block = self::script(self::ORGANIZATION);
+
+        yield 'comment' => ['<!--' . $block . '-->', 0];
+        yield 'comment closed with a bang' => ['<!-- --!>' . $block, 1];
+        yield 'empty comment' => ['<!-->' . $block . '<!--->' . $block, 2];
+        yield 'comment left open' => ['<!-- ' . $block, 0];
+        yield 'bogus comment' => ['<!DOCTYPE x><?php x ?>< !x></ x>' . $block, 1];
+        yield 'textarea' => ['<textarea>' . $block . '</textarea>' . $block, 1];
+        yield 'title' => ['<title>' . $block . '</TITLE >' . $block, 1];
+        yield 'style' => ['<style>a::after{content:"<!--"}</style>' . $block, 1];
+        yield 'script' => ['<script>var a = "<!--", b = "-->";</script>' . $block, 1];
+        yield 'script writing a script' => ['<script><!--document.write("<script></script>")--></script>' . $block, 1];
+        yield 'quoted greater than' => ['<a title="<script type=application/ld+json>">x</a>' . $block, 1];
+        yield 'quote in an end tag' => ['<p></p title=">' . $block . '">' . $block, 1];
+        yield 'less than in text' => ['1 < 2 <3' . $block, 1];
+        yield 'entity in the type' => ['<script type="application/ld&#43;json">{"a":1}</script>', 1];
+        yield 'the first type wins' => ['<script type=text/plain type=application/ld+json>{"a":1}</script>', 0];
+        yield 'slash between attributes' => ['<script/type="application/ld+json">{"a":1}</script>', 1];
+        yield 'tag left open' => ['<script type="application/ld+json"', 0];
+        yield 'block left open' => ['<script type="application/ld+json">{"a":1}', 1];
+        yield 'similar end tag' => ['<script type="application/ld+json">{"a":"</scripts>"}</script>', 1];
+    }
+
+    #[DataProvider('tokens')]
+    public function testReadsTheMarkupAsABrowserDoes(string $html, int $blocks): void
+    {
+        self::assertCount($blocks, Reader::fromHtml($html));
+    }
+
+    /**
+     * Built in the test, so that the other tests do not carry them in memory.
+     *
+     * @return iterable<string, array{string, int, string}> a piece of markup, how often it is repeated, what goes first
+     */
+    public static function slow(): iterable
+    {
+        yield 'attributes' => [' a', 2_000_000, '<p'];
+        yield 'distinct attributes' => [' data-x=1', 600_000, '<p'];
+        yield 'open comments' => ['<!--', 1_000_000, ''];
+        yield 'open metas' => ['<meta ', 1_000_000, "\xE9"];
+        yield 'open quotes' => ['<a b="', 1_000_000, ''];
+        yield 'open scripts' => ['<script><!--<script>', 200_000, ''];
+        yield 'deep' => ['<div>', 1_000_000, ''];
+    }
+
+    #[DataProvider('slow')]
+    public function testTakesLinearTime(string $piece, int $times, string $before): void
+    {
+        $html = $before . str_repeat($piece, $times);
+        $start = hrtime(true);
+
+        Reader::fromHtml($html);
+
+        self::assertLessThan(3.0, (hrtime(true) - $start) / 1e9);
     }
 
     public function testIgnoresWhatIsNotAJsonLdScript(): void
@@ -84,7 +173,7 @@ final class ReaderTest extends TestCase
 
     public function testKeepsMarkupAndAccentsInsideStrings(): void
     {
-        $text = '<p>Vaga <b>ótima</b></p> <!--<script> 😀';
+        $text = '<p>Vaga <b>ótima</b></p> <!-- x --> 😀';
         $html = self::script('{"@type":"Thing","description":"' . $text . '"}');
 
         self::assertSame($text, Reader::fromHtml($html)[0]['description'] ?? null);
@@ -244,41 +333,140 @@ final class ReaderTest extends TestCase
         self::assertLessThan(20_000, count($report->issues()));
     }
 
-    public function testAReportCutShortNeverPasses(): void
+    #[RunInSeparateProcess]
+    public function testLeavingWarningsOutNeverFailsTheReport(): void
     {
-        $validator = new Validator(new Profiles(Profile::fromArray('list', [
-            'types' => ['ItemList'],
-            'nested' => ['itemListElement' => ['recommended' => ['name']]],
-            'source' => 'https://example.com/list',
-            'checked' => '2026-12-28',
-        ])));
         $items = array_fill(0, 25_000, ['@type' => 'ListItem', 'position' => 1]);
-        $report = $validator->validate(['@type' => 'ItemList', 'itemListElement' => $items]);
+        $report = self::listValidator()->validate(['@type' => 'ItemList', 'itemListElement' => $items]);
 
-        self::assertSame(['too_many_issues '], self::summary(new Report($report->errors())));
+        self::assertTrue($report->passes());
         self::assertCount(20_000, $report->warnings());
-    }
-
-    public function testNeverLoadsWhatThePagePointsTo(): void
-    {
-        $previous = libxml_use_internal_errors(false);
-        $html = '<!DOCTYPE html SYSTEM "http://192.0.2.1/x.dtd"><img src="http://192.0.2.1/x">'
-            . self::script(self::ORGANIZATION);
-
-        self::assertCount(1, Reader::fromHtml($html));
-        self::assertFalse(libxml_use_internal_errors($previous));
+        self::assertSame(['warnings_omitted '], self::summary(new Report($report->notices())));
     }
 
     #[RunInSeparateProcess]
-    public function testExplainsThatExtDomIsMissing(): void
+    public function testErrorsAreStillFoundAfterTheWarningsRanOut(): void
     {
-        // Shadows the built-in function for the namespace of the reader, in this process only.
-        eval('namespace ElePHPant\StructuredData; function extension_loaded(string $name): bool { return false; }');
+        $items = array_fill(0, 25_000, ['@type' => 'ListItem', 'position' => 1]);
+        $items[] = ['@type' => 'ListItem'];
+        $report = self::listValidator()->validate(['@type' => 'ItemList', 'itemListElement' => $items]);
 
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('ext-dom');
+        self::assertSame(['missing_required itemListElement[25000].position'], self::summary(new Report($report->errors())));
+    }
 
-        Reader::fromHtml('<p></p>');
+    #[RunInSeparateProcess]
+    public function testStopsAfterTooManyErrors(): void
+    {
+        $items = array_fill(0, 25_000, ['@type' => 'ListItem']);
+        $errors = self::listValidator()->validate(['@type' => 'ItemList', 'itemListElement' => $items])->errors();
+
+        self::assertCount(20_001, $errors);
+        self::assertSame('too_many_issues', $errors[20_000]->code);
+    }
+
+    #[RunInSeparateProcess]
+    public function testTheChecksOfEveryNodeHaveTheSameLimits(): void
+    {
+        $node = ['@type' => 'Thing'];
+
+        for ($i = 0; $i < 25_000; $i++) {
+            $node['unknown' . $i] = 1;
+        }
+
+        $report = (new Validator())->validate($node);
+
+        self::assertTrue($report->passes());
+        self::assertCount(20_000, $report->warnings());
+        self::assertContains('warnings_omitted ', self::summary($report));
+
+        $errors = (new Validator())->validate(['@type' => 'Thing', 'url' => array_fill(0, 25_000, '/x')])->errors();
+
+        self::assertCount(20_001, $errors);
+    }
+
+    public function testAThousandOrdinaryProductsPass(): void
+    {
+        $graph = Graph::make();
+
+        for ($i = 0; $i < 1000; $i++) {
+            $graph->add(StructuredData::product()
+                ->name('Product ' . $i)
+                ->image('https://example.com/' . $i . '.jpg')
+                ->offer(10, 'BRL')
+                ->node()->id('https://example.com/' . $i));
+        }
+
+        $report = $graph->validate();
+
+        self::assertSame([], $report->errors());
+    }
+
+    public function testMessagesAndPathsDoNotCarryWholeValues(): void
+    {
+        $long = str_repeat('é', 50_000);
+        $references = array_fill(0, 2000, ['@id' => '#x']);
+        $report = (new Validator())->validate(['@graph' => [
+            ['@type' => 'Product', 'name' => 'a', 'offers' => $references],
+            ['@type' => 'Offer', '@id' => '#x', 'price' => $long, 'priceCurrency' => $long, 'url' => $long,
+                'priceValidUntil' => $long, 'availability' => $long],
+            ['@type' => $long, $long => ['url' => '/' . $long]],
+        ]], 'merchant-listing');
+
+        self::assertFalse($report->passes());
+
+        foreach ($report->issues() as $issue) {
+            self::assertLessThan(700, strlen($issue->message), $issue->code);
+            self::assertLessThan(700, strlen($issue->path), $issue->code);
+            self::assertSame(1, preg_match('//u', $issue->message . $issue->path), $issue->code);
+        }
+    }
+
+    public function testPrefixedPropertiesAreToldApart(): void
+    {
+        $report = (new Validator())->validateJson('{"@type":"Thing","schema:name":"a","https://schema.org/url":"b"}');
+
+        self::assertSame(['prefixed_property '], self::summary(new Report($report->notices())));
+    }
+
+    public function testManyUnreadableBlocksAreNotAllReported(): void
+    {
+        $report = (new Validator())->validateHtml(str_repeat(self::script('x'), 100_000));
+
+        self::assertCount(101, $report->issues());
+        self::assertSame('too_many_issues', $report->issues()[100]->code);
+    }
+
+    public function testManyTypesOnOneNodeAreNotAllRead(): void
+    {
+        $node = ['@type' => array_map(static fn(int $i): string => 'T' . $i, range(1, 20_000))];
+
+        for ($i = 0; $i < 5000; $i++) {
+            $node['property' . $i] = 1;
+        }
+
+        $start = hrtime(true);
+
+        self::assertTrue((new Validator())->validate($node)->passes());
+        self::assertLessThan(3.0, (hrtime(true) - $start) / 1e9);
+    }
+
+    public function testRefusesMoreValuesThanCanBeHeldAcrossBlocks(): void
+    {
+        $block = self::script('{"a":[' . str_repeat('1,', 1000) . '1]}');
+
+        $this->expectException(LengthException::class);
+
+        Reader::fromHtml(str_repeat($block, 300));
+    }
+
+    private static function listValidator(): Validator
+    {
+        return new Validator(new Profiles(Profile::fromArray('list', [
+            'types' => ['ItemList'],
+            'nested' => ['itemListElement' => ['required' => ['position'], 'recommended' => ['name']]],
+            'source' => 'https://example.com/list',
+            'checked' => '2026-12-28',
+        ])));
     }
 
     private static function script(string $json): string

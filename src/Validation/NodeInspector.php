@@ -29,17 +29,23 @@ final class NodeInspector
      *
      * @return list<Issue>
      */
-    public static function inspect(array $node, string $prefix): array
+    public static function inspect(array $node, string $prefix, Document $document): array
     {
         $issues = [];
         $types = Types::of($node);
         $unknown = array_filter($types, static fn(string $type): bool => ! Types::isKnown($type));
 
+        $keep = static function (Issue $issue) use (&$issues, $document): void {
+            if ($document->takeIssue($issue->level)) {
+                $issues[] = $issue;
+            }
+        };
+
         foreach ($unknown as $type) {
-            $issues[] = new Issue(Level::Warning, 'unknown_type', $prefix . '@type', sprintf(
+            $keep(new Issue(Level::Warning, 'unknown_type', $prefix . '@type', sprintf(
                 'Type "%s" is not in the schema.org vocabulary.',
-                $type,
-            ));
+                Format::excerpt($type),
+            )));
         }
 
         foreach ($node as $property => $value) {
@@ -49,29 +55,37 @@ final class NodeInspector
                 continue;
             }
 
-            if ($types !== [] && $unknown === [] && ! self::isKnownProperty($types, $property)) {
-                $issues[] = new Issue(Level::Warning, 'unknown_property', $prefix . $property, sprintf(
-                    'Property "%s" is not defined for %s.',
-                    $property,
-                    implode(', ', $types),
-                ));
+            if (preg_match('~^(?:https?://schema\.org/|schema:)~', $property) === 1) {
+                $document->prefixedProperties = true;
             }
 
-            foreach (Document::items($value, $prefix . $property) as [$path, $item]) {
+            $name = Format::excerpt($property);
+
+            if ($types !== [] && $unknown === [] && ! self::isKnownProperty($types, $property)) {
+                $keep(new Issue(Level::Warning, 'unknown_property', Format::path($prefix . $name), sprintf(
+                    'Property "%s" is not defined for %s.',
+                    $name,
+                    Format::excerpt(implode(', ', $types)),
+                )));
+            }
+
+            foreach (Document::items($value, $prefix . $name) as [$path, $item]) {
+                $path = Format::path($path);
+
                 if (is_array($item)) {
-                    array_push($issues, ...self::inspect($item, $path . '.'));
+                    array_push($issues, ...self::inspect($item, $path . '.', $document));
                 } elseif (is_float($item) && ! is_finite($item)) {
-                    $issues[] = new Issue(Level::Error, 'unsupported_value', $path, sprintf(
+                    $keep(new Issue(Level::Error, 'unsupported_value', $path, sprintf(
                         '"%s" is not a finite number, which JSON cannot hold.',
                         $path,
-                    ));
+                    )));
                 } elseif (in_array($property, self::DATE_PROPERTIES, true) && ! Format::isDate($item, partial: true)) {
-                    $issues[] = self::invalidDate($path, $item);
+                    $keep(self::invalidDate($path, $item));
                 } elseif (
                     in_array($property, self::URL_PROPERTIES, true)
                     && is_string($item) && ! Format::isAbsoluteUrl($item)
                 ) {
-                    $issues[] = self::invalidUrl($path, $item);
+                    $keep(self::invalidUrl($path, $item));
                 }
             }
         }
@@ -84,7 +98,7 @@ final class NodeInspector
         return new Issue(Level::Error, 'invalid_date', $path, sprintf(
             '"%s" is not an ISO 8601 date: "%s".',
             $path,
-            is_scalar($value) ? (string) $value : get_debug_type($value),
+            Format::excerpt(is_scalar($value) ? (string) $value : get_debug_type($value)),
         ), $profile?->name, $profile?->source);
     }
 
@@ -93,7 +107,7 @@ final class NodeInspector
         return new Issue(Level::Error, 'invalid_url', $path, sprintf(
             '"%s" is not an absolute URL: "%s".',
             $path,
-            $value,
+            Format::excerpt($value),
         ), $profile?->name, $profile?->source);
     }
 

@@ -252,4 +252,12 @@ final class StructuredData
     {
         return Recipes\CourseList::from($data);
     }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function dataset(array|object|null $data = null): Recipes\Dataset
+    {
+        return Recipes\Dataset::from($data);
+    }
 }

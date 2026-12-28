@@ -83,8 +83,19 @@ without an id it stays nested. Accept models only through their `Has*` contract,
 | `SameAs` | `sameAs()` |
 | `InteractionStatistics` | `interactionStatistic()`, `agentInteractionStatistic()` |
 | `ContactDetails` | `email()`, `telephone()`, `address()`, `contactPoint()` |
+| `Offers` | `offer()` |
+| `ProductDetails` | `brand()`, `color()`, `material()`, `pattern()`, `category()`, `audience()`, `adultContent()` |
+| `Ratings` | `aggregateRating()` |
+| `Reviews` | `review()` |
+| `ItemReviewed` | `itemReviewed()` |
+| `CommercePolicies` | `merchantReturnPolicy()`, `shippingPolicy()`, `loyaltyProgram()` |
 
 `url()`, `id()`, `node()`, `with()`, `graph()`, `validate()` and the rendering methods come from `Recipe`.
+
+## Nested commerce nodes
+
+`Commerce` builds the nodes that setters and `with()` need: `shippingDetails()`, `priceSpecification()`, `rating()`,
+`monetaryAmount()`, `quantity()` and others.
 
 ## Extra nodes
 

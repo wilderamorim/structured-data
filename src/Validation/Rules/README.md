@@ -45,6 +45,8 @@ return [
 
 `types`, `source` and `checked` are mandatory; everything else is optional.
 
+Rules that several profiles use live in `shared/`; those files are fragments, not profiles.
+
 ## Which profile applies
 
 - Only top-level nodes get profiles. A nested node follows the `nested` rules of the node that contains it.

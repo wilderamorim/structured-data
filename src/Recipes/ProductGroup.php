@@ -62,24 +62,26 @@ final class ProductGroup extends Recipe
     }
 
     /**
-     * Call it once per variant.
+     * The variants, one or several. Each is a Product recipe, node, model or array, or only the URL of a variant
+     * described on another page.
      *
-     * @param object|array<array-key, mixed>|string|null $variant a Product recipe, node, model or array, or only the
-     *                                                             URL of a variant described on another page
+     * @param object|array<array-key, mixed>|string|null ...$variants
      */
-    public function variant(object|array|string|null $variant): static
+    public function variant(object|array|string|null ...$variants): static
     {
-        if (is_string($variant)) {
-            return $this->append('hasVariant', Commerce::filled(Schema::product(), ['url' => $variant]));
+        foreach ($variants as $variant) {
+            if (is_string($variant)) {
+                $variant = Commerce::filled(Schema::product(), ['url' => $variant]);
+            } elseif (is_array($variant)) {
+                $variant = $variant === [] ? null : Product::from($variant);
+            }
+
+            $this->append('hasVariant', $variant === null ? null : $this->resolveEntity('variant', $variant, [
+                HasProduct::class => Product::class,
+            ], [ProductContract::class]));
         }
 
-        if (is_array($variant)) {
-            $variant = $variant === [] ? null : Product::from($variant);
-        }
-
-        return $this->append('hasVariant', $variant === null ? null : $this->resolveEntity('variant', $variant, [
-            HasProduct::class => Product::class,
-        ], [ProductContract::class]));
+        return $this;
     }
 
     protected function profile(): string

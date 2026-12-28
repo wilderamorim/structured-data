@@ -310,10 +310,10 @@ final class ProductTest extends RecipeTestCase
 
     public function testReportsMissingGroupValues(): void
     {
-        $group = StructuredData::productGroup()
-            ->variesBy('weight')
-            ->variant('https://example.com/coat/green')
-            ->variant(['offer' => ['price' => 1]]);
+        $group = StructuredData::productGroup([
+            'variesBy' => ['weight'],
+            'variant' => ['https://example.com/coat/green', ['offer' => ['price' => 1]]],
+        ]);
 
         self::assertSame(
             ['missing_required name', 'invalid_format variesBy', 'missing_one_of hasVariant[1].name|hasVariant[1].url'],

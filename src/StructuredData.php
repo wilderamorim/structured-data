@@ -19,4 +19,20 @@ final class StructuredData
     {
         return Recipes\Breadcrumb::from($data);
     }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function organization(array|object|null $data = null): Recipes\Organization
+    {
+        return Recipes\Organization::from($data);
+    }
+
+    /**
+     * @param array<array-key, mixed>|object|null $data see Recipe::from()
+     */
+    public static function person(array|object|null $data = null): Recipes\Person
+    {
+        return Recipes\Person::from($data);
+    }
 }

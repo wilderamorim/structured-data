@@ -104,15 +104,42 @@ final class QaPage extends Recipe
      * Call it once per comment on the question.
      *
      * @param string|object|null $author
+     * @param array<array-key, mixed>|null $replies each one a text or an array with the parameters of this method
+     * @param object|array<array-key, mixed>|null $video
      */
     #[Repeatable]
     public function comment(
         ?string $text = null,
         string|object|null $author = null,
         DateTimeInterface|Stringable|string|null $datePublished = null,
+        ?string $url = null,
+        ?string $image = null,
+        object|array|null $video = null,
+        ?array $replies = null,
+        int|float|string|null $likes = null,
+        int|float|string|null $upvotes = null,
         ?string $authorUrl = null,
+        ?string $creativeWorkStatus = null,
+        DateTimeInterface|Stringable|string|null $dateModified = null,
+        ?string $digitalSourceType = null,
+        int|float|string|null $commentCount = null,
     ): static {
-        return $this->answerWith('comment', Posts::comment($text, $author, $datePublished, authorUrl: $authorUrl));
+        return $this->answerWith('comment', Posts::comment(
+            $text,
+            $author,
+            $datePublished,
+            $url,
+            $image,
+            $video,
+            $replies,
+            $likes,
+            $upvotes,
+            $authorUrl,
+            $creativeWorkStatus,
+            $dateModified,
+            $digitalSourceType,
+            $commentCount,
+        ));
     }
 
     /**

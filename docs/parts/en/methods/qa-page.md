@@ -4,7 +4,7 @@
 | `answerCount()` | `answers` |
 | `author()` | `name`, `url` |
 | `breadcrumb()` | `trail` |
-| `comment()` | `text`, `author`, `datePublished`, `authorUrl`; call it again to add another |
+| `comment()` | `text`, `author`, `datePublished`, `url`, `image`, `video`, `replies`, `likes`, `upvotes`, `authorUrl`, `creativeWorkStatus`, `dateModified`, `digitalSourceType`, `commentCount`; call it again to add another |
 | `commentCount()` | `comments` |
 | `dateModified()` | `date` |
 | `datePublished()` | `date` |

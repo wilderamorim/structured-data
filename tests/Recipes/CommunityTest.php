@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 namespace ElePHPant\StructuredData\Tests\Recipes;
 
+use ElePHPant\StructuredData\Recipes\DiscussionForum;
+use ElePHPant\StructuredData\Recipes\QaPage;
 use ElePHPant\StructuredData\Schema;
 use ElePHPant\StructuredData\StructuredData;
 use ElePHPant\StructuredData\Validation\Validator;
 use InvalidArgumentException;
+use ReflectionMethod;
+use ReflectionParameter;
 
 final class CommunityTest extends RecipeTestCase
 {
@@ -152,5 +156,21 @@ final class CommunityTest extends RecipeTestCase
 
         self::assertContains('missing_recommended mainEntity.text', $warnings);
         self::assertContains('missing_recommended mainEntity.upvoteCount', $warnings);
+    }
+
+    public function testCommentTakesTheSameArgumentsOnQuestionsAndForums(): void
+    {
+        $arguments = ['Nice', 'Ann', '2024-03-01T09:46:02+02:00', 'https://example.com/c1'];
+        $page = StructuredData::qaPage()->comment(...$arguments);
+        $post = StructuredData::discussionForum()->comment(...$arguments);
+
+        self::assertSame('https://example.com/c1', self::at($page, 'mainEntity.comment.url'));
+        self::assertSame(self::at($post, 'comment'), self::at($page, 'mainEntity.comment'));
+
+        $names = static fn(string $class): array => array_map(
+            static fn(ReflectionParameter $parameter): string => $parameter->getName(),
+            (new ReflectionMethod($class, 'comment'))->getParameters(),
+        );
+        self::assertSame($names(DiscussionForum::class), $names(QaPage::class));
     }
 }

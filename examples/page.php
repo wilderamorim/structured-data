@@ -30,7 +30,8 @@ $page = StructuredData::blogPost()
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title><?= htmlspecialchars($post['title']) ?></title>
+    <?= $page->meta()->siteName('Example Blog') ?>
+
     <?= $page ?>
 
 </head>

@@ -58,6 +58,9 @@ Open `http://localhost:5173/structured-data/`.
 The test suite runs the PHP code of every page. A `json`, `html` or `text` block after a `php` block has to be what that
 code prints. The rules are in `tests/Docs/MarkdownPage.php`.
 
+The build also writes a Markdown copy of each page, `llms.txt` and `llms-full.txt` (`docs/.vitepress/llms.mts`). It stops
+when a page is missing in the sidebar or a link points to nothing.
+
 `docs/parts` is written by `composer docs`: the property tables come from the rules, and the JSON from
 `examples/recipes`. Do not edit it by hand.
 

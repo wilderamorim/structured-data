@@ -7,6 +7,7 @@ namespace ElePHPant\StructuredData\Laravel;
 use BadMethodCallException;
 use Closure;
 use ElePHPant\StructuredData\Graph;
+use ElePHPant\StructuredData\Meta\Meta;
 use ElePHPant\StructuredData\Node;
 use ElePHPant\StructuredData\Recipes;
 use ElePHPant\StructuredData\Reference;
@@ -16,12 +17,14 @@ use ElePHPant\StructuredData\Validation\Issue;
 use ElePHPant\StructuredData\Validation\Level;
 use ElePHPant\StructuredData\Validation\Report;
 use ElePHPant\StructuredData\Validation\ValidationException;
+use InvalidArgumentException;
 use Psr\Log\LoggerInterface;
 use Stringable;
 use Throwable;
 
 /**
- * The structured data of the current page: what is added is rendered by @structuredData, as one graph.
+ * The structured data of the current page: what is added is rendered by @structuredData, as one graph. Its head tags,
+ * set with meta(), are apart and rendered by @metaTags.
  *
  * It also has one method for each recipe of StructuredData, such as article(); calling one adds nothing to the page.
  * Use it through the facade, which documents them.
@@ -34,12 +37,15 @@ final class PageGraph implements Stringable
     /** @var list<Node|Recipes\Recipe<covariant Node>> */
     private array $items = [];
 
+    private ?Meta $head = null;
+
     /**
      * @param array<array-key, mixed> $organization values for Organization::from()
      * @param array<array-key, mixed> $website values for WebSite::from()
      * @param string $validation "off", "log" or "throw"
      * @param Closure(): LoggerInterface $logger
      * @param Closure(): ?string $nonce the Content Security Policy nonce of the request
+     * @param (Closure(): Meta)|null $defaults new head tags with what the configuration says
      */
     public function __construct(
         private readonly array $organization,
@@ -47,6 +53,7 @@ final class PageGraph implements Stringable
         private readonly string $validation,
         private readonly Closure $logger,
         private readonly Closure $nonce,
+        private readonly ?Closure $defaults = null,
     ) {}
 
     /**
@@ -91,6 +98,28 @@ final class PageGraph implements Stringable
     public function website(array|object|null $data = null): Recipes\WebSite
     {
         return Recipes\WebSite::from($data ?? self::filled($this->website));
+    }
+
+    /**
+     * The head tags of the page, the same object during the whole request. A recipe is what the page is about, read
+     * when the tags are rendered and never changed; an array is indexed by method name of Meta. What was set before
+     * stays.
+     *
+     * @param Recipes\Recipe<covariant Node>|array<array-key, mixed>|null $data
+     *
+     * @throws InvalidArgumentException for an array with an unknown key or a value its method cannot take
+     */
+    public function meta(Recipes\Recipe|array|null $data = null): Meta
+    {
+        $this->head ??= $this->defaults === null ? new Meta() : ($this->defaults)();
+
+        if ($data instanceof Recipes\Recipe) {
+            $this->head->about($data);
+        } elseif ($data !== null) {
+            MetaData::fill($this->head, $data);
+        }
+
+        return $this->head;
     }
 
     /**

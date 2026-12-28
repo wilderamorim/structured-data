@@ -171,6 +171,9 @@ It takes HTML, a JSON text, a node, a graph or a recipe, which is checked with i
 JSON-LD fails. In Laravel, give it the content of a
 response: `self::assertValidStructuredData($this->get('/shoes/runner-one')->getContent())`.
 
+The [meta tags](./meta-tags#in-your-tests) have assertions of their own: `assertValidMeta()`, `assertMetaTag()` and
+`assertNoMetaTag()`.
+
 ## What no validator can tell you
 
 That the data matches what the page shows, that the reviews are real, or that Google will show the result. The general

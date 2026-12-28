@@ -1,5 +1,5 @@
 ---
-description: A facade, a diretiva Blade, a configuração, models como entrada e o comando que valida uma página.
+description: A facade, as diretivas Blade, as tags do head, a configuração, models como entrada e o comando que valida uma página.
 ---
 
 # Laravel
@@ -184,6 +184,185 @@ echo StructuredData::toJson();
 
 `StructuredData::publisher()` devolve a mesma organização, para dizer quem publica um artigo.
 
+## Tags do head
+
+Título, descrição, canonical, Open Graph e Twitter podem sair da mesma receita. Coloque `@metaTags` no layout, no lugar do
+elemento `<title>`:
+
+```blade
+<head>
+    <meta charset="utf-8">
+    @metaTags
+    @structuredData
+</head>
+```
+
+E diga no controller sobre o que é a página:
+
+```php
+use ElePHPant\StructuredData\Laravel\Facades\StructuredData;
+
+$page = StructuredData::blogPost($post);
+
+StructuredData::add($page);
+StructuredData::meta($page);
+
+echo StructuredData::meta();
+```
+
+```html
+<title>My first marathon</title>
+<meta name="author" content="Ann Lee">
+<link rel="canonical" href="http://localhost/posts/1">
+<meta property="og:title" content="My first marathon">
+<meta property="og:type" content="article">
+<meta property="og:url" content="http://localhost/posts/1">
+<meta property="article:published_time" content="2026-12-10T09:00:00+00:00">
+<meta property="article:author" content="http://localhost/authors/3">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="My first marathon">
+```
+
+<!-- php
+app()->forgetScopedInstances();
+-->
+
+- `add()` cuida dos dados estruturados e `meta()`, das tags. Um não muda o outro.
+- `StructuredData::meta()` devolve o mesmo objeto durante a requisição inteira, então qualquer parte da aplicação pode
+  ajustar: `StructuredData::meta()->noindex()`.
+- Uma página sem receita informa um array, cujas chaves são os [métodos](./meta-tags#ajustar):
+
+```php
+use ElePHPant\StructuredData\Laravel\Facades\StructuredData;
+
+StructuredData::meta([
+    'title' => 'Search',
+    'description' => 'Every article of the site.',
+    'noindex' => true,
+    'image' => ['url' => 'https://example.com/images/search.jpg', 'alt' => 'A magnifying glass'],
+]);
+```
+
+<!-- php
+PHPUnit\Framework\Assert::assertStringContainsString('<meta name="robots" content="noindex">', (string) StructuredData::meta());
+PHPUnit\Framework\Assert::assertStringContainsString('<title>Search</title>', Illuminate\Support\Facades\Blade::render('@metaTags'));
+app()->forgetScopedInstances();
+-->
+
+A diretiva recebe o mesmo argumento, como em `@metaTags($page)` ou `@metaTags(['title' => 'Search'])`.
+
+### Valores do site inteiro
+
+A chave `meta` da configuração guarda o que é igual em todas as páginas. Tudo nela é opcional e começa vazio:
+
+```php
+// config/structured-data.php
+return [
+    // ...
+
+    'meta' => [
+        'site_name' => 'Example Store',
+        'locale' => 'en_US',
+        'title_format' => '{title} | Example Store',
+        'description' => 'Running shoes and gear.',
+        'image' => ['url' => '/images/share.jpg', 'width' => 1200, 'height' => 630, 'alt' => 'Example Store'],
+        'twitter' => ['site' => '@example', 'creator' => null],
+        'verification' => ['google' => 'abc123'],
+        'canonical' => ['current_url' => false, 'keep_query' => ['page']],
+    ],
+];
+```
+
+<!-- php
+config(['structured-data.meta' => $returned['meta'], 'app.url' => 'https://example.com']);
+app()->forgetScopedInstances();
+-->
+
+```php
+echo StructuredData::meta(['title' => 'Contact']);
+```
+
+```html
+<title>Contact | Example Store</title>
+<meta name="description" content="Running shoes and gear.">
+<meta property="og:title" content="Contact">
+<meta property="og:image" content="https://example.com/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Example Store">
+<meta property="og:description" content="Running shoes and gear.">
+<meta property="og:site_name" content="Example Store">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact">
+<meta name="twitter:description" content="Running shoes and gear.">
+<meta name="twitter:image" content="https://example.com/images/share.jpg">
+<meta name="twitter:image:alt" content="Example Store">
+<meta name="twitter:site" content="@example">
+<meta name="google-site-verification" content="abc123">
+```
+
+- O que a página ou a receita diz vence a configuração.
+- `description` e `image` são para as páginas que não têm. Um caminho em `image` vira um endereço com o `APP_URL`. Uma
+  imagem informada no código fica como você escreveu, então use `asset()` ou `Storage::disk('public')->url()`, que dão um
+  endereço absoluto. O `Storage::url()` do disco `local`, o padrão, dá um caminho como `/storage/share.jpg`, que as prévias
+  de link não conseguem abrir.
+- `verification` aceita `google`, `bing`, `yandex`, `pinterest` e `facebook`. Qualquer outra chave é usada como nome da
+  tag.
+- Um `title_format` sem `{title}` é ignorado e vai para o log. Desligue numa página com `withoutTitleFormat()`.
+
+Se você publicou a configuração da versão 1.0, ela funciona sem a chave `meta`. Acrescente quando quiser esses valores.
+
+::: warning Só a facade lê a configuração
+`StructuredData::meta($page)` tem os valores do site. `$page->meta()` e a classe
+`ElePHPant\StructuredData\StructuredData` não conhecem o Laravel e dão só o que a receita diz.
+:::
+
+### O endereço atual como canonical
+
+O endereço canonical vem da `url` da receita ou de `url()`. Para usar o endereço da requisição quando nenhum dos dois
+existe, ligue `canonical.current_url`. A query string fica de fora, menos os parâmetros em `keep_query`: assim, a página 2
+de uma lista mantém `?page=2`, e um endereço com `utm_source` não vira outra página.
+
+Duas coisas para saber antes de ligar:
+
+- **O Laravel tira a barra do fim** do endereço. Se os seus terminam com barra, informe o endereço com `url()`.
+- **O host vem da requisição**, e quem escolhe é o cliente. Liste os hosts do seu site, ou uma página num cache
+  compartilhado poderia ficar com o endereço de outra pessoa. No `bootstrap/app.php`, acrescente a chamada dentro do
+  `withMiddleware()` que você já tem:
+
+<!-- php
+$application = app();
+-->
+
+```php
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Middleware;
+
+return Application::configure(basePath: dirname(__DIR__))
+    // Mantenha o withRouting() e tudo o mais que o seu arquivo já tem.
+    ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustHosts(at: ['^example\.com$']);
+    })
+    ->create();
+```
+
+<!-- php
+// The file above ran: resolving the kernel calls what withMiddleware() registered.
+$returned->make(Illuminate\Contracts\Http\Kernel::class);
+PHPUnit\Framework\Assert::assertContains(
+    Illuminate\Http\Middleware\TrustHosts::class,
+    $returned->make(Illuminate\Contracts\Http\Kernel::class)->getGlobalMiddleware(),
+);
+Illuminate\Container\Container::setInstance($application);
+Illuminate\Support\Facades\Facade::setFacadeApplication($application);
+-->
+
+### Confira as tags
+
+`StructuredData::meta()->validate()` devolve um [relatório](./meta-tags#confira). O modo `validation` abaixo olha só os
+dados estruturados.
+
 ## Validação durante o desenvolvimento
 
 `validation` diz o que acontece quando a página é impressa:
@@ -233,4 +412,5 @@ A diretiva usa o nonce do Vite (`Vite::useCspNonce()`) quando existe um. Para pa
 ## Fora do Blade
 
 `StructuredData::toScript()` devolve o elemento, e `StructuredData::toJson()`, só o JSON.
-[Inertia e Livewire](./inertia-livewire) mostra onde eles entram.
+`StructuredData::meta()` imprime as tags, e o `toArray()` dele devolve como dados. [Inertia e Livewire](./inertia-livewire) e
+[Front-end separado](./separate-frontend) mostram onde entram.

@@ -12,6 +12,10 @@
          displayDetailsOnTestsThatTriggerNotices="true"
          displayDetailsOnTestsThatTriggerWarnings="true"
          beStrictAboutOutputDuringTests="true">
+    <php>
+        <!-- Each Laravel test boots an application, and one reads a file of 10 MB. -->
+        <ini name="memory_limit" value="256M"/>
+    </php>
     <testsuites>
         <testsuite name="StructuredData">
             <directory>tests</directory>

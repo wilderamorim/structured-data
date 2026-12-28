@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ElePHPant\StructuredData;
 
+use ElePHPant\StructuredData\Meta\Meta;
+
 /**
  * The recipes: one entry point for each kind of page.
  *
@@ -11,6 +13,14 @@ namespace ElePHPant\StructuredData;
  */
 final class StructuredData
 {
+    /**
+     * The head tags of a page without a recipe. For one with a recipe, call meta() on it.
+     */
+    public static function meta(): Meta
+    {
+        return new Meta();
+    }
+
     /**
      * @param array<array-key, mixed>|object|null $data see Recipe::from()
      */

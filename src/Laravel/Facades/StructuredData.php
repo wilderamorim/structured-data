@@ -6,6 +6,7 @@ namespace ElePHPant\StructuredData\Laravel\Facades;
 
 use ElePHPant\StructuredData\Graph;
 use ElePHPant\StructuredData\Laravel\PageGraph;
+use ElePHPant\StructuredData\Meta\Meta;
 use ElePHPant\StructuredData\Node;
 use ElePHPant\StructuredData\Recipes;
 use Illuminate\Support\Facades\Facade;
@@ -53,6 +54,8 @@ use Illuminate\Support\Facades\Facade;
  * @method static Recipes\FaqPage faqPage(array<array-key, mixed>|object|null $data = null)
  * @method static Recipes\HowTo howTo(array<array-key, mixed>|object|null $data = null)
  * @method static Recipes\Organization publisher() the configured organization, to give to publisher()
+ * @method static Meta meta(Recipes\Recipe<covariant Node>|array<array-key, mixed>|null $data = null) the head tags of
+ *         the page, rendered by @metaTags
  * @method static PageGraph add(Node|Recipes\Recipe<covariant Node> ...$items)
  * @method static Graph graph()
  * @method static bool isEmpty()

@@ -1,12 +1,15 @@
 {
   "name": "elephpant/structured-data",
-  "description": "Structured data (schema.org JSON-LD) for PHP and Laravel: every type, ready-made recipes and validation against Google's rules.",
+  "description": "Structured data (schema.org JSON-LD) and meta tags (Open Graph, Twitter cards) for PHP and Laravel: every type, ready-made recipes and validation against Google's rules.",
   "keywords": [
     "structured-data",
     "schema.org",
     "json-ld",
     "rich-results",
     "rich-snippets",
+    "meta-tags",
+    "open-graph",
+    "twitter-cards",
     "seo",
     "google",
     "laravel",

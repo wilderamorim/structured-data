@@ -89,3 +89,35 @@
 .vp-doc summary code {
   overflow-wrap: anywhere;
 }
+
+/* Tables that compare packages have seven columns: they fit on a wide screen, and the names of the rows stay in sight on
+   a narrow one. */
+.vp-doc table:has(th:nth-child(7)) {
+  font-size: 13px;
+}
+
+.vp-doc table:has(th:nth-child(7)) :is(th, td) {
+  min-width: 84px;
+  padding: 8px;
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.vp-doc table:has(th:nth-child(7)) th {
+  padding: 8px 6px;
+  font-size: 12px;
+  overflow-wrap: normal;
+}
+
+.vp-doc table:has(th:nth-child(7)) :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  min-width: 132px;
+  max-width: 180px;
+  background-color: var(--vp-c-bg);
+}
+
+.vp-doc table:has(th:nth-child(7)) :is(th, tr:nth-child(2n) td):first-child {
+  background-color: var(--vp-c-bg-soft);
+}

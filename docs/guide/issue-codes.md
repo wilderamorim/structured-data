@@ -50,6 +50,20 @@ A path with bars, such as `review|aggregateRating|offers`, lists the alternative
 | `notice` | Notice | Something about the format, such as where Google shows it. | Nothing. |
 | `supporting_node` | Notice | Recommendations for a node that others point to were left out. | Nothing. Validate that node alone to see them. |
 
+## Head tags
+
+These come from `meta()->validate()`, on the [meta tags](./meta-tags#check-it). It also uses `invalid_url` and
+`missing_recommended`, from the tables above.
+
+| Code | Level | Meaning | How to fix it |
+|---|---|---|---|
+| `missing_image_alt` | Warning | An image has no alternative text. | Say what it shows: `image(url, alt: '...')`, or a `caption` in the `ImageObject` of the recipe. |
+| `invalid_hreflang` | Error | The language code does not exist in the form Google reads. | Write `pt`, `pt-BR` or `x-default`. The country of `en-UK` is `GB`. |
+| `duplicate_hreflang` | Error | One language has two addresses. | Keep one. |
+| `missing_self_hreflang` | Warning | The list of languages does not have this page. | Add it: each version lists itself too. |
+| `invalid_locale` | Warning | `og:locale` is not a language and a country. | Write `pt_BR`. |
+| `type_mismatch` | Warning | There are `article:*` or `profile:*` tags on a page of another type. | Change `type()`, or remove them. |
+
 ## Reading pages and files
 
 | Code | Level | Meaning | How to fix it |

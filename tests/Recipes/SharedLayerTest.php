@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElePHPant\StructuredData\Tests\Recipes;
 
-use ElePHPant\StructuredData\Contracts\HasBlogPosting;
+use ElePHPant\StructuredData\Contracts\HasBlogPost;
 use ElePHPant\StructuredData\Contracts\HasOrganization;
 use ElePHPant\StructuredData\Contracts\HasPerson;
 use ElePHPant\StructuredData\Node;
@@ -80,8 +80,8 @@ final class SharedLayerTest extends RecipeTestCase
 
     public function testFromAnObjectNeedsTheContractOfTheRecipe(): void
     {
-        $model = new class implements HasBlogPosting {
-            public function toBlogPosting(): array
+        $model = new class implements HasBlogPost {
+            public function toBlogPost(): array
             {
                 return ['headline' => 'From a model'];
             }

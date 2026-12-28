@@ -75,14 +75,14 @@ Cada requisição começa vazia, no Octane e nas filas também.
 Escreva o mapeamento no model e passe o model para a receita:
 
 ```php
-use ElePHPant\StructuredData\Contracts\HasBlogPosting;
+use ElePHPant\StructuredData\Contracts\HasBlogPost;
 use Illuminate\Database\Eloquent\Model;
 
-final class Post extends Model implements HasBlogPosting
+final class Post extends Model implements HasBlogPost
 {
     protected $casts = ['published_at' => 'datetime'];
 
-    public function toBlogPosting(): array
+    public function toBlogPost(): array
     {
         return [
             'url' => route('posts.show', $this),

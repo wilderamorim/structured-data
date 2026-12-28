@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElePHPant\StructuredData\Recipes;
 
-use ElePHPant\StructuredData\Contracts\HasBlogPosting;
+use ElePHPant\StructuredData\Contracts\HasBlogPost;
 use ElePHPant\StructuredData\Node;
 use ElePHPant\StructuredData\Schema;
 
@@ -17,7 +17,7 @@ final class BlogPost extends ArticleRecipe
 {
     protected static function contract(): string
     {
-        return HasBlogPosting::class;
+        return HasBlogPost::class;
     }
 
     protected function createNode(): Node

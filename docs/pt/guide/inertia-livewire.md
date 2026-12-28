@@ -36,10 +36,10 @@ final class PostController
 ```
 
 <!-- php
-use ElePHPant\StructuredData\Contracts\HasBlogPosting;
-final class Post implements HasBlogPosting
+use ElePHPant\StructuredData\Contracts\HasBlogPost;
+final class Post implements HasBlogPost
 {
-    public function toBlogPosting(): array
+    public function toBlogPost(): array
     {
         return ['headline' => 'My first marathon'];
     }

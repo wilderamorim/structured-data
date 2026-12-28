@@ -76,14 +76,14 @@ Each request starts empty, on Octane and in queues too.
 Write the mapping in the model and pass the model to the recipe:
 
 ```php
-use ElePHPant\StructuredData\Contracts\HasBlogPosting;
+use ElePHPant\StructuredData\Contracts\HasBlogPost;
 use Illuminate\Database\Eloquent\Model;
 
-final class Post extends Model implements HasBlogPosting
+final class Post extends Model implements HasBlogPost
 {
     protected $casts = ['published_at' => 'datetime'];
 
-    public function toBlogPosting(): array
+    public function toBlogPost(): array
     {
         return [
             'url' => route('posts.show', $this),

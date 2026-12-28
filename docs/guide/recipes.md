@@ -72,7 +72,7 @@ final class Shoe implements HasProduct
 $product = StructuredData::product(new Shoe('Runner One', 399.90));
 ```
 
-Every recipe has a contract in `ElePHPant\StructuredData\Contracts`, named after its type: `HasBlogPosting`,
+Every recipe has a contract in `ElePHPant\StructuredData\Contracts`, named after its type: `HasBlogPost`,
 `HasProduct`, `HasEvent`. A class can implement several.
 
 ## Empty values

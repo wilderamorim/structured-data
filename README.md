@@ -113,12 +113,12 @@ Say once how your model describes itself:
 
 <!-- in Laravel -->
 ```php
-use ElePHPant\StructuredData\Contracts\HasBlogPosting;
+use ElePHPant\StructuredData\Contracts\HasBlogPost;
 use Illuminate\Database\Eloquent\Model;
 
-class Post extends Model implements HasBlogPosting
+class Post extends Model implements HasBlogPost
 {
-    public function toBlogPosting(): array
+    public function toBlogPost(): array
     {
         return [
             'headline' => $this->title,

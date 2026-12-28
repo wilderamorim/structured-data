@@ -50,7 +50,11 @@ final class ConfiguredMeta
                 continue;
             }
 
-            $tokens = array_filter(array_map(self::text(...), is_array($tokens) ? $tokens : [$tokens]));
+            $tokens = array_filter(
+                array_map(self::text(...), is_array($tokens) ? $tokens : [$tokens]),
+                // "0" is a token too.
+                static fn(?string $token): bool => $token !== null,
+            );
             $meta->name(self::VERIFICATION[$service] ?? $service, $tokens);
         }
 

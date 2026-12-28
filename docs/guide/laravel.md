@@ -305,7 +305,9 @@ echo StructuredData::meta(['title' => 'Contact']);
 
 - What a page or its recipe says wins over the configuration.
 - `description` and `image` are for pages that have none. A path in `image` becomes an address with `APP_URL`. An image
-  given in code stays as you wrote it, so use `asset()` or `Storage::url()`.
+  given in code stays as you wrote it, so use `asset()` or `Storage::disk('public')->url()`, which give an absolute
+  address. `Storage::url()` of the `local` disk, the default one, gives a path such as `/storage/share.jpg`, which link
+  previews cannot open.
 - `verification` accepts `google`, `bing`, `yandex`, `pinterest` and `facebook`. Any other key is used as the name of the
   tag.
 - A `title_format` without `{title}` is ignored and goes to the log. Turn it off on one page with
@@ -330,17 +332,30 @@ Two things to know before you turn it on:
 - **The host comes from the request**, and the client chooses it. List the hosts of your site, or a page in a shared cache
   could have the address of someone else. In `bootstrap/app.php`:
 
+<!-- php
+$application = app();
+-->
+
 ```php
+use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Middleware;
 
-// ->withMiddleware(...)
-$middleware = function (Middleware $middleware): void {
-    $middleware->trustHosts(at: ['^example\.com$']);
-};
+return Application::configure(basePath: dirname(__DIR__))
+    ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustHosts(at: ['^example\.com$']);
+    })
+    ->create();
 ```
 
 <!-- php
-$middleware(new Middleware());
+// The file above ran: resolving the kernel calls what withMiddleware() registered.
+$returned->make(Illuminate\Contracts\Http\Kernel::class);
+PHPUnit\Framework\Assert::assertContains(
+    Illuminate\Http\Middleware\TrustHosts::class,
+    $returned->make(Illuminate\Contracts\Http\Kernel::class)->getGlobalMiddleware(),
+);
+Illuminate\Container\Container::setInstance($application);
+Illuminate\Support\Facades\Facade::setFacadeApplication($application);
 -->
 
 ### Check the tags

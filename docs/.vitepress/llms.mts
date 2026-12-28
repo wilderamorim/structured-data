@@ -112,10 +112,10 @@ function read(source: string, path: string, data: Frontmatter, site: string, kno
       .replace(/^::: (?:tip|info|warning|danger|details)(?: (.+))?$/gm, (_, title?: string) => (title ? `**${title}**\n` : ''))
       .replace(/(!?\[[^\]]*\]\()([^)\s]+)(\))/g, (_, start: string, target: string, end: string) => {
         return start + address(target, path, site, known) + end
-      }),
+      })
+      .replace(/\n{3,}/g, '\n\n'),
   )
     .replace(/^(`{3,}[a-z]*) \[(.+)\]$/gm, '**$2**\n\n$1')
-    .replace(/\n{3,}/g, '\n\n')
     .trim()
 
   const title = /^# (.+)$/m.exec(text)?.[1]

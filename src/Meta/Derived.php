@@ -130,7 +130,7 @@ final class Derived
 
             $name = self::text($author['name'] ?? null);
             // Only the address of a person is a profile.
-            $url = ($author['@type'] ?? null) === 'Person' ? self::text($author['url'] ?? null) : null;
+            $url = in_array('Person', (array) ($author['@type'] ?? null), true) ? self::text($author['url'] ?? null) : null;
 
             if ($name !== null || $url !== null) {
                 $this->authors[] = [$name, $url];

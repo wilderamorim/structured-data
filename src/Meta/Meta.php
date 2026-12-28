@@ -384,6 +384,15 @@ final class Meta implements Stringable
                 if ($directive !== '') {
                     $name = strtolower(trim(explode(':', $directive, 2)[0]));
                     $this->forget('robots');
+
+                    // "none" is "noindex, nofollow": written out, one of the two can be taken back.
+                    if (($name === 'index' || $name === 'follow') && isset($this->robots['none'])) {
+                        unset($this->robots['none']);
+                        $this->robots += ['noindex' => 'noindex', 'nofollow' => 'nofollow'];
+                    } elseif ($name === 'none') {
+                        unset($this->robots['index'], $this->robots['follow']);
+                    }
+
                     unset($this->robots[self::OPPOSITES[$name] ?? '']);
                     $this->robots[$name] = str_contains($directive, ':') ? $directive : $name;
                 }
@@ -619,14 +628,18 @@ final class Meta implements Stringable
     public function toArray(): array
     {
         $tags = $this->extended($this->replaced($this->built()));
-        $seen = [];
+        $used = [];
 
         foreach ($tags as $position => $tag) {
-            $count = $seen[$tag['key']] = ($seen[$tag['key']] ?? 0) + 1;
+            $key = $tag['key'];
 
-            if ($count > 1) {
-                $tags[$position]['key'] .= ':' . $count;
+            // A name written by hand, such as "foo:2", can already have the number.
+            for ($number = 2; isset($used[$key]); $number++) {
+                $key = $tag['key'] . ':' . $number;
             }
+
+            $used[$key] = true;
+            $tags[$position]['key'] = $key;
         }
 
         return $tags;

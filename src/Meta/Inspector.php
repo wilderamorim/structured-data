@@ -50,7 +50,10 @@ final class Inspector
             if (in_array($name, self::ADDRESSES, true) && ($name !== 'alternate' || $hreflang !== null)) {
                 $secure = str_ends_with($name, ':secure_url');
 
-                if (preg_match($secure ? '~^https://[^\s/?#][^\s]*$~iD' : '~^https?://[^\s/?#][^\s]*$~iD', $value) !== 1) {
+                // A host, with or without user and port, and nothing but it before the path.
+                $address = '://(?:[^\s/?#]*@)?(?:\[[^\s/?#\]]+\]|[^\s/?#@:\[\]]+)(?::\d*)?(?:[/?#]\S*)?$~iD';
+
+                if (preg_match(($secure ? '~^https' : '~^https?') . $address, $value) !== 1) {
                     $issues[] = new Issue(Level::Error, 'invalid_url', $name, sprintf(
                         '"%s" is not an absolute %s address.',
                         $value,

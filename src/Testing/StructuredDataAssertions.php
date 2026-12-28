@@ -108,7 +108,12 @@ trait StructuredDataAssertions
         foreach (($subject instanceof Recipe ? $subject->meta() : $subject)->toArray() as $tag) {
             $attributes = $tag['attributes'];
 
-            if (strtolower((string) ($attributes['name'] ?? $attributes['property'] ?? $attributes['rel'] ?? $tag['tag'])) === $key) {
+            $name = $attributes['name'] ?? $attributes['property'] ?? null;
+            $found = $name === null && isset($attributes['rel'])
+                ? self::hasRel((string) $attributes['rel'], $key)
+                : strtolower((string) ($name ?? $tag['tag'])) === $key;
+
+            if ($found) {
                 $values[] = (string) ($attributes['content'] ?? $attributes['href'] ?? $tag['content'] ?? '');
             }
         }
@@ -139,7 +144,7 @@ trait StructuredDataAssertions
                 'meta' => in_array($key, [strtolower($element->getAttribute('name')), strtolower($element->getAttribute('property'))], true)
                     ? $element->getAttribute('content')
                     : null,
-                'link' => strtolower($element->getAttribute('rel')) === $key ? $element->getAttribute('href') : null,
+                'link' => self::hasRel($element->getAttribute('rel'), $key) ? $element->getAttribute('href') : null,
                 // An SVG in the body has titles too.
                 'title' => $key === 'title' && $element->parentNode?->nodeName === 'head' ? $element->textContent : null,
                 default => null,
@@ -151,6 +156,16 @@ trait StructuredDataAssertions
         }
 
         return $values;
+    }
+
+    /**
+     * "rel" is a list of words, as "shortcut icon"; the whole text is found too.
+     */
+    private static function hasRel(string $rel, string $key): bool
+    {
+        $rel = strtolower($rel);
+
+        return $rel === $key || in_array($key, preg_split('~\s+~', $rel, -1, PREG_SPLIT_NO_EMPTY) ?: [], true);
     }
 
     /**

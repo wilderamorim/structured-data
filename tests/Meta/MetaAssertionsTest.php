@@ -28,6 +28,18 @@ final class MetaAssertionsTest extends MetaTestCase
         self::assertValidMeta($post);
     }
 
+    /** "rel" is a list of words separated by spaces. */
+    public function testALinkIsFoundByEachWordOfItsRel(): void
+    {
+        $meta = StructuredData::meta()->link('shortcut icon', '/favicon.ico');
+
+        foreach ([$meta, '<html><head>' . $meta . '</head></html>'] as $subject) {
+            self::assertMetaTag($subject, 'icon', '/favicon.ico');
+            self::assertMetaTag($subject, 'shortcut icon', '/favicon.ico');
+            self::assertNoMetaTag($subject, 'short');
+        }
+    }
+
     public function testAFailingAssertion(): void
     {
         $this->expectException(AssertionFailedError::class);

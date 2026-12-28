@@ -80,6 +80,13 @@ final class MetaTagsTest extends TestCase
         self::assertStringNotContainsString('yandex', $html);
     }
 
+    public function testAVerificationTokenOfZeroIsWritten(): void
+    {
+        $this->meta(['verification' => ['custom-check' => '0']]);
+
+        self::assertStringContainsString('<meta name="custom-check" content="0">', Blade::render('@metaTags'));
+    }
+
     public function testAVerificationListWritesNoTagNamedByNumber(): void
     {
         $this->meta(['verification' => ['loose-token', 'google' => 'g-token']]);

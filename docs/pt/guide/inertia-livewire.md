@@ -61,9 +61,21 @@ então mantenha `<Head :title="post.title" />` (Vue) ou `<Head title={post.title
 
 ::: warning Com renderização no servidor, escolha quem escreve o título
 O Inertia e o `@metaTags` escreveriam, cada um, um `<title>` na primeira resposta. Deixe com o Inertia, usando
-`@metaTags(['withoutTitle' => true])`. Sem renderização no servidor não há nada para mudar: o Inertia troca o título quando
-começa a rodar.
+`@metaTags(['withoutTitle' => true])`.
 :::
+
+Sem renderização no servidor, o Inertia 3 troca o título quando começa a rodar, então não há nada para mudar. O Inertia 2
+só troca um `<title>` marcado com `inertia`: ele acrescenta o dele ao lado do que o `@metaTags` escreveu, e a aba fica com o
+título da primeira página. Com o Inertia 2, escreva você o elemento do título, com esse atributo:
+
+```blade
+<title inertia>{{ collect(\ElePHPant\StructuredData\Laravel\Facades\StructuredData::meta()->toArray())->firstWhere('tag', 'title')['content'] ?? config('app.name') }}</title>
+@inertiaHead
+@metaTags(['withoutTitle' => true])
+@structuredData
+```
+
+Mantenha um `<Head title>` em todas as páginas: sem ele, o Inertia 2 remove o título marcado.
 
 ### Atualizar a cada visita
 
@@ -182,10 +194,12 @@ export default function Show({ post, meta, structuredData }) {
 
 :::
 
-Três detalhes desses componentes importam:
+Quatro detalhes desses componentes importam:
 
 - **O título vai na prop `title`.** O Inertia escapa essa prop e os atributos, mas escreve como está o texto dentro de um
   `<title>` filho.
+- **Use o Inertia 2.3.22 ou mais novo, ou o 3.1 ou mais novo.** Versões anteriores escrevem a prop `title` como está na
+  página renderizada no servidor, e um título com `</title >` pode colocar marcação, inclusive um script, no `head`.
 - **O JSON entra como o texto que chegou.** `toJson()` já é seguro dentro de um elemento `script`. Não decodifique para
   codificar de novo em JavaScript: `JSON.stringify()` não tem essa proteção.
 - **`head-key` é a `key` de cada tag.** É assim que o Inertia troca uma tag em vez de acrescentar outra.

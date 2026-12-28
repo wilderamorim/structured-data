@@ -67,6 +67,17 @@ final class ValidationTest extends MetaTestCase
         $meta->assertValid();
     }
 
+    public function testAnAddressNeedsAHost(): void
+    {
+        foreach (['https://:443', 'http://:80/a', 'https://user@/a', 'https://@'] as $url) {
+            self::assertContains('invalid_url og:url', self::summary(StructuredData::meta()->url($url)->validate()->issues()), $url);
+        }
+
+        foreach (['https://example.com:443', 'http://[::1]:8080/a', 'https://user:pw@example.com', 'https://exemplo.com.br?a=@b'] as $url) {
+            self::assertNotContains('invalid_url og:url', self::summary(StructuredData::meta()->url($url)->validate()->issues()), $url);
+        }
+    }
+
     public function testHreflangProblems(): void
     {
         $meta = StructuredData::meta()

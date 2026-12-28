@@ -61,9 +61,21 @@ so keep `<Head :title="post.title" />` (Vue) or `<Head title={post.title} />` (R
 
 ::: warning With server-side rendering, choose who writes the title
 Inertia and `@metaTags` would both write a `<title>` in the first response. Leave it to Inertia with
-`@metaTags(['withoutTitle' => true])`. Without server-side rendering there is nothing to change: Inertia replaces the
-title when it starts.
+`@metaTags(['withoutTitle' => true])`.
 :::
+
+Without server-side rendering, Inertia 3 replaces the title when it starts, so there is nothing to change. Inertia 2 only
+replaces a `<title>` marked with `inertia`: it adds its own next to the one of `@metaTags`, and the tab keeps the title of
+the first page. With Inertia 2, write the title element yourself, with that attribute:
+
+```blade
+<title inertia>{{ collect(\ElePHPant\StructuredData\Laravel\Facades\StructuredData::meta()->toArray())->firstWhere('tag', 'title')['content'] ?? config('app.name') }}</title>
+@inertiaHead
+@metaTags(['withoutTitle' => true])
+@structuredData
+```
+
+Keep a `<Head title>` in every page: without one, Inertia 2 removes the marked title.
 
 ### Update on every visit
 
@@ -183,10 +195,12 @@ export default function Show({ post, meta, structuredData }) {
 
 :::
 
-Three details of these components matter:
+Four details of these components matter:
 
 - **The title goes in the `title` prop.** Inertia escapes that prop and the attributes, but writes the text inside a
   `<title>` child as it is.
+- **Use Inertia 2.3.22 or later, or 3.1 or later.** Older versions write the `title` prop as it is in the server-rendered
+  page, so a title with `</title >` in it can put markup, a script included, into the head.
 - **The JSON goes in as the text it came.** `toJson()` is already safe inside a script element. Do not decode it and
   encode it again in JavaScript: `JSON.stringify()` does not have that protection.
 - **`head-key` is the `key` of each tag.** That is how Inertia replaces a tag instead of adding another.

@@ -304,7 +304,9 @@ echo StructuredData::meta(['title' => 'Contact']);
 
 - O que a página ou a receita diz vence a configuração.
 - `description` e `image` são para as páginas que não têm. Um caminho em `image` vira um endereço com o `APP_URL`. Uma
-  imagem informada no código fica como você escreveu, então use `asset()` ou `Storage::url()`.
+  imagem informada no código fica como você escreveu, então use `asset()` ou `Storage::disk('public')->url()`, que dão um
+  endereço absoluto. O `Storage::url()` do disco `local`, o padrão, dá um caminho como `/storage/share.jpg`, que as prévias
+  de link não conseguem abrir.
 - `verification` aceita `google`, `bing`, `yandex`, `pinterest` e `facebook`. Qualquer outra chave é usada como nome da
   tag.
 - Um `title_format` sem `{title}` é ignorado e vai para o log. Desligue numa página com `withoutTitleFormat()`.
@@ -328,17 +330,30 @@ Duas coisas para saber antes de ligar:
 - **O host vem da requisição**, e quem escolhe é o cliente. Liste os hosts do seu site, ou uma página num cache
   compartilhado poderia ficar com o endereço de outra pessoa. No `bootstrap/app.php`:
 
+<!-- php
+$application = app();
+-->
+
 ```php
+use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Middleware;
 
-// ->withMiddleware(...)
-$middleware = function (Middleware $middleware): void {
-    $middleware->trustHosts(at: ['^example\.com$']);
-};
+return Application::configure(basePath: dirname(__DIR__))
+    ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustHosts(at: ['^example\.com$']);
+    })
+    ->create();
 ```
 
 <!-- php
-$middleware(new Middleware());
+// The file above ran: resolving the kernel calls what withMiddleware() registered.
+$returned->make(Illuminate\Contracts\Http\Kernel::class);
+PHPUnit\Framework\Assert::assertContains(
+    Illuminate\Http\Middleware\TrustHosts::class,
+    $returned->make(Illuminate\Contracts\Http\Kernel::class)->getGlobalMiddleware(),
+);
+Illuminate\Container\Container::setInstance($application);
+Illuminate\Support\Facades\Facade::setFacadeApplication($application);
 -->
 
 ### Confira as tags

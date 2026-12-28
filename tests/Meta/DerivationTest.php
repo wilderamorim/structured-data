@@ -105,6 +105,15 @@ final class DerivationTest extends MetaTestCase
         self::assertSame([], self::values($meta, 'article:published_time'));
     }
 
+    public function testAPersonWithASecondTypeKeepsTheProfile(): void
+    {
+        $person = StructuredData::person()->name('Ann')->url('https://example.com/ann');
+        $person->node()->addType('Patient');
+        $meta = StructuredData::article()->headline('H')->author($person)->meta();
+
+        self::assertSame(['https://example.com/ann'], self::values($meta, 'article:author'));
+    }
+
     public function testAProfilePageDescribesItsPerson(): void
     {
         $person = StructuredData::person()

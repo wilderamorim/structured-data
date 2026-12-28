@@ -97,6 +97,14 @@ final class MetaTest extends MetaTestCase
         self::assertSame(['none'], self::values(StructuredData::meta()->robots('all')->robots('none'), 'robots'));
     }
 
+    /** "none" is "noindex, nofollow", so taking one of them back keeps the other. */
+    public function testADirectiveTakesBackItsPartOfNone(): void
+    {
+        self::assertSame(['nofollow, index'], self::values(StructuredData::meta()->robots('none')->robots('index'), 'robots'));
+        self::assertSame(['noindex, follow'], self::values(StructuredData::meta()->robots('none')->robots('follow'), 'robots'));
+        self::assertSame(['none'], self::values(StructuredData::meta()->robots('index', 'follow')->robots('none'), 'robots'));
+    }
+
     public function testTheRobotsTagSetByNameReplacesTheDirectives(): void
     {
         self::assertSame([], self::values(StructuredData::meta()->noindex()->name('robots', null), 'robots'));
@@ -269,6 +277,14 @@ final class MetaTest extends MetaTestCase
         self::assertStringContainsString('<link rel="preload" href="/a.woff2" as="font" crossorigin>', $meta->toHtml());
         self::assertStringContainsString('hreflang="pt-BR"', $meta->toHtml());
         self::assertStringContainsString('type="application/rss+xml"', $meta->toHtml());
+    }
+
+    public function testAKeyWrittenByHandDoesNotRepeatANumberedOne(): void
+    {
+        $keys = array_column(StructuredData::meta()->name('foo', ['A', 'B'])->name('foo:2', 'C')->toArray(), 'key');
+
+        self::assertSame(array_values(array_unique($keys)), $keys);
+        self::assertSame(['foo', 'foo:2'], array_slice($keys, 0, 2));
     }
 
     public function testTheArrayFormHasOneUniqueKeyPerTag(): void

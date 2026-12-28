@@ -39,6 +39,7 @@ final class LoyaltyProgram extends Recipe
      * @param string|Node|null $requirement text, or a CreditCard, MonetaryAmount or UnitPriceSpecification node
      * @param string|null $id lets offers and shipping policies point to the tier
      */
+    #[Repeatable]
     public function tier(
         ?string $name = null,
         array|string|null $benefits = null,

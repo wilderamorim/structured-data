@@ -24,6 +24,7 @@ final class Breadcrumb extends Recipe
     /**
      * Adds one step; its position is the order of the calls.
      */
+    #[Repeatable]
     public function item(string|Stringable|null $name = null, string|Stringable|null $url = null): static
     {
         $item = self::filled(Schema::listItem(), ['name' => $name, 'item' => $url]);

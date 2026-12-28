@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-/** @var array{patterns: array<string, string>, urls: list<string>, nested: array<string, mixed>} $details */
+/** @var array{recommendedPatterns: array<string, string>, urls: list<string>, nested: array<string, mixed>} $details */
 $details = require __DIR__ . '/shared/business-details.php';
 
 return [
@@ -13,7 +13,7 @@ return [
     // "aggregateRating" and "review" are only for sites that review other businesses and "department" only for
     // businesses that have departments, so their absence is not reported.
     'recommended' => ['geo', 'openingHoursSpecification', 'priceRange', 'telephone', 'url'],
-    'patterns' => $details['patterns'],
+    'recommendedPatterns' => $details['recommendedPatterns'],
     'urls' => $details['urls'],
     'nested' => $details['nested'] + [
         'department' => ['required' => ['name']] + $details,

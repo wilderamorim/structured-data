@@ -85,6 +85,7 @@ abstract class BusinessRecipe extends Recipe
      * @param DateTimeInterface|Stringable|string|null $validFrom first day of seasonal hours
      * @param DateTimeInterface|Stringable|string|null $validThrough last day of seasonal hours
      */
+    #[Repeatable]
     public function openingHours(
         string|BackedEnum|array|null $days = null,
         ?string $opens = null,
@@ -102,12 +103,17 @@ abstract class BusinessRecipe extends Recipe
     }
 
     /**
-     * Open all day on these days.
+     * Open all day on these days; called without any, every day of the week.
      *
      * @param string|BackedEnum|array<array-key, string|BackedEnum|null>|null $days
      */
     public function open24Hours(string|BackedEnum|array|null $days = null): static
     {
+        // An empty value from a model is not the same as no argument.
+        if (func_num_args() === 0) {
+            $days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+        }
+
         return self::days($days) === null ? $this : $this->openingHours($days, '00:00', '23:59');
     }
 
@@ -118,6 +124,7 @@ abstract class BusinessRecipe extends Recipe
      * @param DateTimeInterface|Stringable|string|null $validFrom
      * @param DateTimeInterface|Stringable|string|null $validThrough
      */
+    #[Repeatable]
     public function closedOn(
         string|BackedEnum|array|null $days = null,
         DateTimeInterface|Stringable|string|null $validFrom = null,
@@ -138,8 +145,7 @@ abstract class BusinessRecipe extends Recipe
      */
     public function department(object|array|null ...$departments): static
     {
-        $this->links('department');
-
+        // Not linked: a department stays inside its business, even with a URL of its own.
         foreach ($departments as $department) {
             $department = is_array($department) ? LocalBusiness::from($department) : $department;
 

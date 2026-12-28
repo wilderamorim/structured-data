@@ -120,6 +120,7 @@ final class Event extends Recipe
      * @param string|object|null $name the name, or a node, a reference, a recipe or a model
      * @param string|null $type only with a name: "Person" (the default) or "PerformingGroup" for a band
      */
+    #[Repeatable]
     public function performer(string|object|null $name = null, ?string $type = null): static
     {
         $this->links('performer');
@@ -146,6 +147,7 @@ final class Event extends Recipe
      * @param string|object|null $name the name of an organization, or a node, a reference, a recipe or a model
      * @param string|null $url only with a name
      */
+    #[Repeatable]
     public function organizer(string|object|null $name = null, ?string $url = null): static
     {
         $this->links('organizer');

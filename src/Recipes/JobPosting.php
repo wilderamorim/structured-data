@@ -21,7 +21,8 @@ use Stringable;
  * Job posting: https://developers.google.com/search/docs/appearance/structured-data/job-posting
  *
  * One job per page, never on a list of jobs. When the job is filled, remove the page or set validThrough() in the past.
- * For a fully remote job call remote() and applicantLocationRequirements().
+ * For a fully remote job call remote() and applicantLocationRequirements() with at least one country; without a
+ * country among them, Google needs a jobLocation(), and validate() reports it as missing.
  *
  * @extends Recipe<Schema\JobPosting>
  */
@@ -30,6 +31,10 @@ final class JobPosting extends Recipe
     use Breadcrumbs;
 
     public const PROFILE = 'job-posting';
+
+    private const CREDENTIAL_CATEGORIES = [
+        'high school', 'associate degree', 'bachelor degree', 'professional certificate', 'postgraduate degree',
+    ];
 
     /**
      * The title of the job only, without company, place or salary.
@@ -117,6 +122,7 @@ final class JobPosting extends Recipe
      * @param string|object|null $streetAddress the street, or a Place node, a reference, a local business or a model
      * @param string|null $country ISO 3166-1 alpha-2 code
      */
+    #[Repeatable]
     public function jobLocation(
         string|object|null $streetAddress = null,
         ?string $locality = null,
@@ -209,12 +215,12 @@ final class JobPosting extends Recipe
 
     /**
      * "high school", "associate degree", "bachelor degree", "professional certificate", "postgraduate degree" or
-     * "no requirements".
+     * "no requirements". Any other text is kept as text.
      */
     public function educationRequirements(string|Node|null ...$requirements): static
     {
         foreach ($requirements as $requirement) {
-            $this->append('educationRequirements', is_string($requirement) && $requirement !== 'no requirements'
+            $this->append('educationRequirements', in_array($requirement, self::CREDENTIAL_CATEGORIES, true)
                 ? self::filled(Schema::educationalOccupationalCredential(), ['credentialCategory' => $requirement])
                 : $requirement);
         }

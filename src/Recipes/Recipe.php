@@ -388,7 +388,7 @@ abstract class Recipe implements Stringable
 
     /**
      * Calls the setter named by a key of from(). An array indexed by parameter names is passed as named arguments,
-     * and a list given to a method with several parameters calls it once per item.
+     * and a list given to a Repeatable method with several parameters calls it once per item.
      *
      * @throws InvalidArgumentException
      */
@@ -418,6 +418,15 @@ abstract class Recipe implements Stringable
                 $this->invoke($method, $value);
 
                 return;
+            }
+
+            if ($value !== [] && $method->getAttributes(Repeatable::class) === []) {
+                throw new InvalidArgumentException(sprintf(
+                    '"%s" of %s takes one set of values, not a list: give them by name, as in ["%s" => ...].',
+                    $key,
+                    static::class,
+                    array_key_first($parameters),
+                ));
             }
 
             foreach ($value as $item) {

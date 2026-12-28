@@ -10,6 +10,7 @@ use ElePHPant\StructuredData\Contracts\HasMerchantReturnPolicy;
 use ElePHPant\StructuredData\Node;
 use ElePHPant\StructuredData\Recipes\Commerce;
 use ElePHPant\StructuredData\Recipes\MerchantReturnPolicy;
+use ElePHPant\StructuredData\Recipes\Repeatable;
 use ElePHPant\StructuredData\Reference;
 use ElePHPant\StructuredData\Schema;
 use ElePHPant\StructuredData\Schema\Contracts\MerchantReturnPolicyContract;
@@ -35,6 +36,7 @@ trait Offers
      *                                                      reference, or a list of them
      * @param object|array<array-key, mixed>|null $returns a return policy recipe, node, reference, model or array
      */
+    #[Repeatable]
     public function offer(
         int|float|string|object|null $price = null,
         ?string $currency = null,

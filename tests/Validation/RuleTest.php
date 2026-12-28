@@ -354,6 +354,33 @@ final class RuleTest extends ValidatorTestCase
         }
     }
 
+    public function testRecommendedPatternsAreWarnings(): void
+    {
+        $rules = ['widget' => ['types' => ['Product'], 'recommendedPatterns' => ['sku' => '~^\\d+$~']]];
+        $report = self::check(Schema::product()->set('sku', 'A'), $rules);
+
+        self::assertTrue($report->passes());
+        self::assertSame(['invalid_format sku'], self::summary($report->warnings()));
+        self::assertSame([], self::check(Schema::product()->set('sku', '1'), $rules)->warnings());
+    }
+
+    public function testLacksTypeHoldsWhenNoValueIsOfTheType(): void
+    {
+        $rules = ['widget' => [
+            'types' => ['JobPosting'],
+            'conditional' => [['if' => ['path' => 'jobLocation', 'lacksType' => 'Place'], 'then' => ['required' => ['title']]]],
+        ]];
+
+        foreach ([null, 'Ubá', ['@type' => 'Person', 'name' => 'Ann']] as $location) {
+            self::assertFalse(self::check(['@type' => 'JobPosting', 'jobLocation' => $location], $rules)->passes());
+        }
+
+        // A subtype counts, and so does a reference to what is not in the data.
+        foreach ([['@type' => 'CivicStructure'], [['@type' => 'Person'], ['@type' => 'Place']], ['@id' => '#elsewhere']] as $location) {
+            self::assertTrue(self::check(['@type' => 'JobPosting', 'jobLocation' => $location], $rules)->passes());
+        }
+    }
+
     public function testAStubGetsNoAutomaticProfile(): void
     {
         $rules = ['widget' => ['types' => ['Product'], 'required' => ['name'], 'stub' => ['isVariantOf', 'url']]];

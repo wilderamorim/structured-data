@@ -12,7 +12,7 @@ use InvalidArgumentException;
 final readonly class Condition
 {
     /**
-     * @param 'present'|'equals'|'only'|'type'|'greaterThan'|'lacksItem' $operator
+     * @param 'present'|'equals'|'only'|'type'|'lacksType'|'greaterThan'|'lacksItem' $operator
      * @param list<mixed> $expected
      */
     private function __construct(
@@ -32,9 +32,9 @@ final readonly class Condition
 
         if (
             ! is_string($path) || $path === '' || count($rest) !== 1
-            || ! in_array($operator, ['present', 'equals', 'only', 'type', 'greaterThan', 'lacksItem'], true)
+            || ! in_array($operator, ['present', 'equals', 'only', 'type', 'lacksType', 'greaterThan', 'lacksItem'], true)
         ) {
-            throw new InvalidArgumentException('a condition needs "path" and one of "present", "equals", "only", "type", "greaterThan" or "lacksItem"');
+            throw new InvalidArgumentException('a condition needs "path" and one of "present", "equals", "only", "type", "lacksType", "greaterThan" or "lacksItem"');
         }
 
         $expected = $rest[$operator];
@@ -82,6 +82,12 @@ final readonly class Condition
 
         if ($this->operator === 'lacksItem') {
             return array_filter($values, fn(mixed $value): bool => $this->qualifies($value, $document)) === [];
+        }
+
+        if ($this->operator === 'lacksType') {
+            // What lies behind an unknown reference may be of the type.
+            return array_filter($values, fn(mixed $value): bool => is_array($value)
+                && ($document->resolve($value) === null || $this->isOfType($value, $document))) === [];
         }
 
         if ($this->operator === 'present') {

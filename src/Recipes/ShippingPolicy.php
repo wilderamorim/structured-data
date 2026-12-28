@@ -87,6 +87,7 @@ final class ShippingPolicy extends Recipe
      * @param string|null $weightUnit "KGM" or "LBR"
      * @param list<string|BackedEnum|null>|string|null $businessDays of the transit
      */
+    #[Repeatable]
     public function condition(
         array|string|null $country = null,
         ?string $region = null,

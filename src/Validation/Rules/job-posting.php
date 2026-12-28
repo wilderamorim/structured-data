@@ -20,7 +20,8 @@ return [
         ['if' => ['path' => 'jobLocationType', 'present' => true], 'then' => [
             'recommended' => ['applicantLocationRequirements'],
             'conditional' => [[
-                'if' => ['path' => 'applicantLocationRequirements', 'present' => false],
+                // "At least one country is required"; states alone need the country of a job location.
+                'if' => ['path' => 'applicantLocationRequirements', 'lacksType' => 'Country'],
                 'then' => ['required' => ['jobLocation']],
             ]],
         ]],

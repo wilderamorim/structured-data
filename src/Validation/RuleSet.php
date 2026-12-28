@@ -13,7 +13,7 @@ final readonly class RuleSet
 {
     public const KEYS = [
         'required', 'requiredExceptLast', 'recommended', 'oneOf', 'recommendedOneOf', 'minItems', 'conditional', 'nested', 'dates', 'urls',
-        'patterns', 'forbidden', 'greaterThan', 'numbers',
+        'patterns', 'recommendedPatterns', 'forbidden', 'greaterThan', 'numbers',
         'allowText',
     ];
 
@@ -30,6 +30,7 @@ final readonly class RuleSet
      * @param list<string> $dates
      * @param list<string> $urls
      * @param array<string, string> $patterns
+     * @param array<string, string> $recommendedPatterns
      * @param list<string> $forbidden
      * @param array<string, int|float> $greaterThan
      * @param list<string> $numbers
@@ -48,6 +49,7 @@ final readonly class RuleSet
         public array $urls,
         public bool $allowText,
         public array $patterns,
+        public array $recommendedPatterns,
         public array $forbidden,
         public array $greaterThan,
         public array $numbers,
@@ -74,16 +76,6 @@ final readonly class RuleSet
             }
 
             $minItems[$path] = $minimum;
-        }
-
-        $patterns = [];
-
-        foreach (self::map($definition, 'patterns') as $path => $pattern) {
-            if (! is_string($pattern) || @preg_match($pattern, '') === false) {
-                throw new InvalidArgumentException('"patterns" maps a path to a regular expression');
-            }
-
-            $patterns[$path] = $pattern;
         }
 
         $greaterThan = [];
@@ -135,7 +127,8 @@ final readonly class RuleSet
             dates: self::strings($definition['dates'] ?? [], 'dates'),
             urls: self::strings($definition['urls'] ?? [], 'urls'),
             allowText: (bool) ($definition['allowText'] ?? false),
-            patterns: $patterns,
+            patterns: self::patterns($definition, 'patterns'),
+            recommendedPatterns: self::patterns($definition, 'recommendedPatterns'),
             forbidden: self::strings($definition['forbidden'] ?? [], 'forbidden'),
             greaterThan: $greaterThan,
             numbers: self::strings($definition['numbers'] ?? [], 'numbers'),
@@ -156,6 +149,26 @@ final readonly class RuleSet
         }
 
         return $demand;
+    }
+
+    /**
+     * @param array<array-key, mixed> $definition
+     *
+     * @return array<string, string>
+     */
+    private static function patterns(array $definition, string $key): array
+    {
+        $patterns = [];
+
+        foreach (self::map($definition, $key) as $path => $pattern) {
+            if (! is_string($pattern) || @preg_match($pattern, '') === false) {
+                throw new InvalidArgumentException(sprintf('"%s" maps a path to a regular expression', $key));
+            }
+
+            $patterns[$path] = $pattern;
+        }
+
+        return $patterns;
     }
 
     /**

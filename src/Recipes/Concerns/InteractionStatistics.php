@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ElePHPant\StructuredData\Recipes\Concerns;
 
+use ElePHPant\StructuredData\Recipes\Repeatable;
 use ElePHPant\StructuredData\Schema;
 
 /**
@@ -14,6 +15,7 @@ trait InteractionStatistics
     /**
      * @param string|null $action "FollowAction", "LikeAction", "BefriendAction" or a full schema.org URL
      */
+    #[Repeatable]
     public function interactionStatistic(?string $action = null, int|string|null $count = null): static
     {
         return $this->counter('interactionStatistic', $action, $count);
@@ -22,6 +24,7 @@ trait InteractionStatistics
     /**
      * What the person or organization did, such as "WriteAction" for the number of posts.
      */
+    #[Repeatable]
     public function agentInteractionStatistic(?string $action = null, int|string|null $count = null): static
     {
         return $this->counter('agentInteractionStatistic', $action, $count);

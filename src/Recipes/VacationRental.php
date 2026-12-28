@@ -34,6 +34,9 @@ final class VacationRental extends Recipe
 
     public const PROFILE = 'vacation-rental';
 
+    /** Features described by a word; without one there is nothing to say. */
+    private const TEXT_AMENITIES = ['internetType', 'parkingType', 'poolType', 'licenseNum'];
+
     /**
      * An identifier of the property that never changes, the same in every language.
      */
@@ -106,6 +109,7 @@ final class VacationRental extends Recipe
      * @param string|null $type such as "King", "Queen", "Double" or "Single"
      * @param int|string|null $number how many beds of this kind
      */
+    #[Repeatable]
     public function bed(?string $type = null, int|string|null $number = null): static
     {
         return $this->place('bed', self::filled(Schema::bedDetails(), ['numberOfBeds' => $number, 'typeOfBed' => $type]), add: true);
@@ -113,10 +117,16 @@ final class VacationRental extends Recipe
 
     /**
      * A feature of the place, in English: "wifi", "pool", "kitchen", or one with a value such as
-     * amenity('parkingType', 'Free'). A null value leaves the feature out.
+     * amenity('parkingType', 'Free'). A null value leaves the feature out, and so does "internetType", "parkingType",
+     * "poolType" or "licenseNum" without a value.
      */
+    #[Repeatable]
     public function amenity(?string $name = null, bool|int|float|string|null $value = true): static
     {
+        if (func_num_args() < 2 && in_array($name, self::TEXT_AMENITIES, true)) {
+            return $this;
+        }
+
         if ($name === null || $name === '' || $value === null || $value === '') {
             return $this;
         }

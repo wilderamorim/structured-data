@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ElePHPant\StructuredData\Recipes\Concerns;
 
 use ElePHPant\StructuredData\Node;
+use ElePHPant\StructuredData\Recipes\Repeatable;
 use ElePHPant\StructuredData\Schema;
 use InvalidArgumentException;
 use Stringable;
@@ -33,6 +34,7 @@ trait ContactDetails
      * @param string|Node|null $streetAddress the street, or a whole PostalAddress node
      * @param string|null $country ISO 3166-1 alpha-2 code
      */
+    #[Repeatable]
     public function address(
         string|Node|null $streetAddress = null,
         ?string $locality = null,
@@ -60,6 +62,7 @@ trait ContactDetails
     /**
      * Call it once per way of contact.
      */
+    #[Repeatable]
     public function contactPoint(?string $telephone = null, ?string $email = null, ?string $contactType = null): static
     {
         return $this->append('contactPoint', self::filled(Schema::contactPoint(), [

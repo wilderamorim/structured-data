@@ -152,6 +152,17 @@ final class VacationRentalTest extends RecipeTestCase
         );
     }
 
+    /** These features are described by a word, so there is nothing to say without one. */
+    public function testATextAmenityWithoutAValueIsLeftOut(): void
+    {
+        $listing = StructuredData::vacationRental()
+            ->amenity('internetType')->amenity('parkingType')->amenity('poolType')->amenity('licenseNum');
+
+        self::assertNull(self::at($listing, 'containsPlace'));
+        self::assertNull(self::at(StructuredData::vacationRental(['amenity' => ['poolType']]), 'containsPlace'));
+        self::assertSame('Free', self::at($listing->amenity('parkingType', 'Free'), 'containsPlace.amenityFeature.value'));
+    }
+
     public function testFromArrays(): void
     {
         $listing = StructuredData::vacationRental([

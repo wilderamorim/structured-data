@@ -9,6 +9,7 @@ use ElePHPant\StructuredData\Contracts\HasPerson;
 use ElePHPant\StructuredData\Node;
 use ElePHPant\StructuredData\Recipes\Organization;
 use ElePHPant\StructuredData\Recipes\Person;
+use ElePHPant\StructuredData\Recipes\Repeatable;
 use ElePHPant\StructuredData\Reference;
 use ElePHPant\StructuredData\Schema;
 use ElePHPant\StructuredData\Schema\Contracts\OrganizationContract;
@@ -26,6 +27,7 @@ trait Authors
      * @param string|null $url the page that identifies the author, only with a name
      * @param string|null $jobTitle only with a name
      */
+    #[Repeatable]
     public function author(string|object|null $name = null, ?string $url = null, ?string $jobTitle = null): static
     {
         $this->links('author');

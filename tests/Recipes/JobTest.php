@@ -58,10 +58,41 @@ final class JobTest extends RecipeTestCase
         $job = self::google(self::posting()->applicantLocationRequirements('USA')->remote()->employmentType('FULL_TIME'))
             ->baseSalary(40.00, 'USD', 'HOUR');
 
-        self::assertSame('TELECOMMUTE', self::at($job, 'jobLocationType'));
-        self::assertSame('Country', self::at($job, 'applicantLocationRequirements.@type'));
-        self::assertSame('USA', self::at($job, 'applicantLocationRequirements.name'));
+        self::assertRenders(sprintf(<<<'JSON'
+            {"@context": "https://schema.org", "@type": "JobPosting", "title": "Software Engineer",
+             "description": %s,
+             "identifier": {"@type": "PropertyValue", "name": "Google", "value": "1234567"},
+             "datePosted": "2024-01-18", "validThrough": "2024-03-18T00:00",
+             "applicantLocationRequirements": {"@type": "Country", "name": "USA"},
+             "jobLocationType": "TELECOMMUTE", "employmentType": "FULL_TIME",
+             "hiringOrganization": {"@type": "Organization", "name": "Google", "sameAs": "https://www.google.com",
+               "logo": "https://www.example.com/images/logo.png"},
+             "baseSalary": {"@type": "MonetaryAmount", "currency": "USD",
+               "value": {"@type": "QuantitativeValue", "value": 40.0, "unitText": "HOUR"}}}
+            JSON, json_encode(self::DESCRIPTION)), $job);
         self::assertSame([], self::errors($job->validate()));
+    }
+
+    public function testOtherEducationStaysText(): void
+    {
+        $job = self::google(self::posting())->jobLocation(country: 'BR')->educationRequirements('Superior completo');
+
+        self::assertSame('Superior completo', self::at($job, 'educationRequirements'));
+        self::assertSame([], self::errors($job->validate()));
+    }
+
+    /** "At least one country is required": states alone only refine a country or a job location. */
+    public function testARemoteJobNeedsACountry(): void
+    {
+        $state = Schema::state()->set('name', 'Minas Gerais, BR');
+        $remote = static fn(): JobPosting => self::google(self::posting())->remote();
+
+        self::assertSame(
+            ['missing_required jobLocation'],
+            self::errors($remote()->applicantLocationRequirements($state)->validate()),
+        );
+        self::assertSame([], self::errors($remote()->applicantLocationRequirements('BR', $state)->validate()));
+        self::assertSame([], self::errors($remote()->applicantLocationRequirements($state)->jobLocation(country: 'BR')->validate()));
     }
 
     public function testEducationAndExperience(): void
@@ -137,7 +168,7 @@ final class JobTest extends RecipeTestCase
             ->employmentType('FULL_TIME', 'CLT')
             ->jobLocation(country: 'BR')
             ->baseSalary('R$ 3.000', 'BRL', 'month')
-            ->educationRequirements('Superior completo')
+            ->educationRequirements(Schema::educationalOccupationalCredential()->set('credentialCategory', 'Superior'))
             ->with(static fn($node) => $node->set('jobLocationType', 'REMOTE'))
             ->applicantLocationRequirements('BR');
 

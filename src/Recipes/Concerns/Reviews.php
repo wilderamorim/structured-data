@@ -6,6 +6,7 @@ namespace ElePHPant\StructuredData\Recipes\Concerns;
 
 use DateTimeInterface;
 use ElePHPant\StructuredData\Contracts\HasReview;
+use ElePHPant\StructuredData\Recipes\Repeatable;
 use ElePHPant\StructuredData\Recipes\Review;
 use ElePHPant\StructuredData\Schema\Contracts\ReviewContract;
 use InvalidArgumentException;
@@ -23,6 +24,7 @@ trait Reviews
      * @param array<array-key, string|null>|null $pros only for editorial product reviews
      * @param array<array-key, string|null>|null $cons only for editorial product reviews
      */
+    #[Repeatable]
     public function review(
         int|float|string|object|null $rating = null,
         string|object|null $author = null,

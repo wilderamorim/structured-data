@@ -62,7 +62,7 @@ final class Event extends Recipe
 - Never fill in a value the caller did not give.
 - `put()` replaces, `append()` accumulates (one value stays a value, several become a list).
 - A method with several parameters is called from an array by parameter name (`'author' => ['name' => 'Ann']`), and once
-  per item for a list. A variadic method receives the list.
+  per item for a list if it has `#[Repeatable]`. Mark the ones that add on each call; the others reject a list. A variadic method receives the list.
 - `filled()` builds a nested node from arguments and returns `null` when all are empty.
 
 ## Entities

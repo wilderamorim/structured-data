@@ -172,6 +172,7 @@ final class Product extends Recipe
      *
      * @param int|float|string|null $rating a class, such as "A+"
      */
+    #[Repeatable]
     public function certification(
         ?string $name = null,
         ?string $issuedBy = null,

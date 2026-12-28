@@ -213,17 +213,8 @@ final class RuleEvaluator
      */
     private function formats(RuleSet $rules, array $node, string $prefix): void
     {
-        foreach ($rules->patterns as $path => $pattern) {
-            foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
-                if (! is_string($value) || preg_match($pattern, $value) !== 1) {
-                    $this->add(Level::Error, 'invalid_format', $found, sprintf(
-                        '"%s" is not in the expected format: "%s".',
-                        $found,
-                        is_scalar($value) ? (string) $value : get_debug_type($value),
-                    ));
-                }
-            }
-        }
+        $this->matching($rules->patterns, $node, $prefix, Level::Error);
+        $this->matching($rules->recommendedPatterns, $node, $prefix, Level::Warning);
 
         foreach ($rules->forbidden as $path) {
             foreach ($this->values($node, $path, $prefix) as [$found]) {
@@ -268,6 +259,25 @@ final class RuleEvaluator
             foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
                 if (is_string($value) && ! Format::isAbsoluteUrl($value)) {
                     $this->issues[] = NodeInspector::invalidUrl($found, $value, $this->profile);
+                }
+            }
+        }
+    }
+
+    /**
+     * @param array<string, string> $patterns
+     * @param array<array-key, mixed> $node
+     */
+    private function matching(array $patterns, array $node, string $prefix, Level $level): void
+    {
+        foreach ($patterns as $path => $pattern) {
+            foreach ($this->values($node, $path, $prefix) as [$found, $value]) {
+                if (! is_string($value) || preg_match($pattern, $value) !== 1) {
+                    $this->add($level, 'invalid_format', $found, sprintf(
+                        '"%s" is not in the expected format: "%s".',
+                        $found,
+                        is_scalar($value) ? (string) $value : get_debug_type($value),
+                    ));
                 }
             }
         }

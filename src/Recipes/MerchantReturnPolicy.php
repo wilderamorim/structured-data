@@ -143,6 +143,7 @@ final class MerchantReturnPolicy extends Recipe
     /**
      * Another policy for a period, such as holidays. Call it once per period.
      */
+    #[Repeatable]
     public function seasonalOverride(
         string|BackedEnum|null $category = null,
         DateTimeInterface|Stringable|string|null $startDate = null,

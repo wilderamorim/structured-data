@@ -94,6 +94,59 @@ final class LocalBusinessTest extends RecipeTestCase
         self::assertSame([], self::errors($store->validate()));
     }
 
+    /** A department with its own page address is still part of the store, and judged the same way. */
+    public function testADepartmentWithAUrlStaysNested(): void
+    {
+        $store = StructuredData::localBusiness()->name('A')->address('Rua A, 1')->url('https://site.com/')
+            ->department(StructuredData::localBusiness()->name('A Pharmacy')->url('https://site.com/pharmacy'));
+
+        self::assertSame('A Pharmacy', self::at($store, 'department.name'));
+        self::assertSame('https://site.com/pharmacy', self::at($store, 'department.url'));
+        self::assertSame([], self::errors($store->validate()));
+    }
+
+    /** A list given to geo() would otherwise call it twice and leave the longitude as the latitude. */
+    public function testAListForASetterThatReplacesIsRejected(): void
+    {
+        $cases = [
+            static fn() => StructuredData::localBusiness(['geo' => [-21.01, -42.83]]),
+            static fn() => StructuredData::vacationRental(['geo' => [-21.01, -42.83]]),
+            static fn() => StructuredData::vacationRental(['floorSize' => [75, 'MTK']]),
+            static fn() => StructuredData::blogPost(['publisher' => ['Acme', 'https://site.com/']]),
+            static fn() => StructuredData::jobPosting(['baseSalary' => [3000, 'BRL', 'MONTH']]),
+        ];
+
+        foreach ($cases as $case) {
+            try {
+                $case();
+                self::fail('A list was accepted');
+            } catch (InvalidArgumentException $exception) {
+                self::assertStringContainsString('list', $exception->getMessage());
+            }
+        }
+
+        self::assertSame('{"@context":"https://schema.org","@type":"LocalBusiness"}', StructuredData::localBusiness(['geo' => []])->toJson());
+    }
+
+    public function testOpen24HoursWithoutDaysIsEveryDay(): void
+    {
+        $business = StructuredData::localBusiness()->open24Hours();
+
+        self::assertSame(
+            ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+            self::at($business, 'openingHoursSpecification.dayOfWeek'),
+        );
+        self::assertSame('23:59', self::at($business, 'openingHoursSpecification.closes'));
+    }
+
+    public function testALongPriceRangeIsOnlyAWarning(): void
+    {
+        $report = StructuredData::localBusiness()->name('A')->address('Rua A, 1')->priceRange(str_repeat('$', 100))->validate();
+
+        self::assertSame([], self::errors($report));
+        self::assertContains('invalid_format priceRange', self::warnings($report));
+    }
+
     public function testReportsMissingValues(): void
     {
         self::assertSame(
@@ -138,7 +191,9 @@ final class LocalBusinessTest extends RecipeTestCase
     {
         $business = StructuredData::localBusiness()
             ->openingHours(null, '', null)
-            ->open24Hours()
+            ->open24Hours(null)
+            ->open24Hours('')
+            ->open24Hours([])
             ->closedOn()
             ->closedOn('', null, '')
             ->department(['telephone' => ''], null)
@@ -155,13 +210,11 @@ final class LocalBusinessTest extends RecipeTestCase
             ->address('Rua A, 1')
             ->openingHours('Segunda', '9h', '18:00', '24/12/2026')
             ->geo('20,5', -41)
-            ->priceRange(str_repeat('$', 100))
             ->department(StructuredData::localBusiness()->name('B')->openingHours('Weekdays', '09:00', '18:00'))
             ->validate();
 
         self::assertSame(
             [
-                'invalid_format priceRange',
                 'invalid_format openingHoursSpecification.dayOfWeek',
                 'invalid_format openingHoursSpecification.opens',
                 'invalid_date openingHoursSpecification.validFrom',

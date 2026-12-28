@@ -80,6 +80,7 @@ These keys work at the top of a file, inside `then` and inside `nested`.
 | `dates` | list of paths | error unless the value is a full ISO 8601 date or date-time |
 | `urls` | list of paths | error for a text value that is not an absolute URL |
 | `patterns` | path => regular expression | error for a value that is not text matching it |
+| `recommendedPatterns` | path => regular expression | the same, as a warning |
 | `forbidden` | list of paths | error for each one that is there |
 | `greaterThan` | path => number | error for a value that is not a number above it |
 | `numbers` | list of paths | error for a value that is not a number |
@@ -129,6 +130,7 @@ path starts at the nested node.
 | `'only' => ['x', 'y']` | there are values and all are among these (`@type` only `VideoGame`) |
 | `'lacksItem' => ['with' => [...], 'without' => [...]]` | no item has all the `with` properties and none of the `without` ones |
 | `'type' => 'Course'` or a list | a value is a node of one of these types, or a subtype |
+| `'lacksType' => 'Country'` or a list | no value is a node of one of these types, or there is no value |
 | `'greaterThan' => 0` | a value is a number, or numeric text, above this one |
 
 ```php

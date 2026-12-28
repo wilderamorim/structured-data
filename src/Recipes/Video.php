@@ -6,17 +6,13 @@ namespace ElePHPant\StructuredData\Recipes;
 
 use DateInterval;
 use DateTimeInterface;
-use ElePHPant\StructuredData\Contracts\HasOrganization;
-use ElePHPant\StructuredData\Contracts\HasPerson;
 use ElePHPant\StructuredData\Contracts\HasVideo;
 use ElePHPant\StructuredData\Node;
 use ElePHPant\StructuredData\Recipes\Concerns\Breadcrumbs;
+use ElePHPant\StructuredData\Recipes\Concerns\Creators;
 use ElePHPant\StructuredData\Recipes\Concerns\InteractionStatistics;
 use ElePHPant\StructuredData\Recipes\Concerns\Names;
 use ElePHPant\StructuredData\Schema;
-use ElePHPant\StructuredData\Schema\Contracts\OrganizationContract;
-use ElePHPant\StructuredData\Schema\Contracts\PersonContract;
-use InvalidArgumentException;
 use Stringable;
 
 /**
@@ -30,6 +26,7 @@ use Stringable;
 final class Video extends Recipe
 {
     use Breadcrumbs;
+    use Creators;
     use InteractionStatistics;
     use Names;
 
@@ -78,32 +75,6 @@ final class Video extends Recipe
     public function embedUrl(string|Stringable|null $url): static
     {
         return $this->put('embedUrl', $url);
-    }
-
-    /**
-     * Call it once per creator.
-     *
-     * @param string|object|null $name the name of a person, or a node, a reference, a recipe or an object with
-     *                                 HasPerson or HasOrganization
-     * @param string|null $url the page of the person, only with a name
-     */
-    #[Repeatable]
-    public function creator(string|object|null $name = null, ?string $url = null): static
-    {
-        $this->links('creator');
-
-        if (is_object($name)) {
-            if ($url !== null) {
-                throw new InvalidArgumentException('creator() takes "url" only with a name.');
-            }
-
-            return $this->append('creator', $this->resolveEntity('creator', $name, [
-                HasPerson::class => Person::class,
-                HasOrganization::class => Organization::class,
-            ], [OrganizationContract::class, PersonContract::class]));
-        }
-
-        return $this->append('creator', self::filled(Schema::person(), ['name' => $name, 'url' => $url]));
     }
 
     /**

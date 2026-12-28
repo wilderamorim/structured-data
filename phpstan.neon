@@ -1,0 +1,11 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+        - build
+        - bin/generate
+        - bin/docs-rules
+        - examples
+        - config
+    tmpDir: .phpstan.cache

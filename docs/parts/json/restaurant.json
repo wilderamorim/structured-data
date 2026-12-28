@@ -1,0 +1,45 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": "https://example.com/cantina#restaurant",
+  "url": "https://example.com/cantina",
+  "name": "Cantina da Praça",
+  "image": "https://example.com/images/cantina.jpg",
+  "telephone": "+55-11-5550-0140",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Praça Central, 8",
+    "addressLocality": "São Paulo",
+    "addressRegion": "SP",
+    "postalCode": "01002-000",
+    "addressCountry": "BR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": -23.54901,
+    "longitude": -46.63402
+  },
+  "servesCuisine": "Italian",
+  "menu": "https://example.com/cantina/menu",
+  "priceRange": "R$ 40-90",
+  "acceptsReservations": "https://example.com/cantina/book",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "18:00",
+      "closes": "01:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "opens": "00:00",
+      "closes": "00:00",
+      "validFrom": "2026-12-24",
+      "validThrough": "2026-12-26"
+    }
+  ]
+}

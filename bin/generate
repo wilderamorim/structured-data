@@ -1,0 +1,48 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use ElePHPant\StructuredData\Build\Generator\Generator;
+use ElePHPant\StructuredData\Build\Generator\Vocabulary;
+
+$root = dirname(__DIR__);
+
+require $root . '/vendor/autoload.php';
+
+$version = '30.1';
+$files = (new Generator(Vocabulary::fromFile($root . '/build/vocabulary/schemaorg-' . $version . '.jsonld', $version)))->files();
+$written = 0;
+$removed = 0;
+
+foreach (['', 'Contracts/', 'Properties/', 'Enums/'] as $directory) {
+    $path = $root . '/src/Schema/' . $directory;
+
+    if (! is_dir($path) && ! mkdir($path, 0o755, true)) {
+        throw new RuntimeException('Cannot create ' . $path);
+    }
+
+    // Only files from an earlier run are removed; anything written by hand stays.
+    foreach (glob($path . '*.php') ?: [] as $file) {
+        $stale = ! isset($files[substr($file, strlen($root . '/src/'))]);
+
+        if ($stale && str_contains((string) file_get_contents($file), Generator::MARKER)) {
+            unlink($file);
+            $removed++;
+        }
+    }
+}
+
+foreach ($files as $path => $contents) {
+    $target = $root . '/src/' . $path;
+
+    if (! is_file($target) || file_get_contents($target) !== $contents) {
+        if (file_put_contents($target, $contents) === false) {
+            throw new RuntimeException('Cannot write ' . $target);
+        }
+
+        $written++;
+    }
+}
+
+printf("%d files generated, %d written, %d removed.\n", count($files), $written, $removed);

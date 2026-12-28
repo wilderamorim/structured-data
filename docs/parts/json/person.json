@@ -1,0 +1,15 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://example.com/authors/ann-lee#person",
+  "url": "https://example.com/authors/ann-lee",
+  "name": "Ann Lee",
+  "jobTitle": "Running coach",
+  "image": "https://example.com/images/ann-lee.jpg",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Example Magazine",
+    "url": "https://example.com/"
+  },
+  "sameAs": "https://www.instagram.com/annlee"
+}

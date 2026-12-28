@@ -1,0 +1,42 @@
+{
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  "title": "PHP developer",
+  "description": "<p>You will build and maintain our online store.</p><ul><li>PHP 8</li><li>MySQL</li></ul>",
+  "identifier": {
+    "@type": "PropertyValue",
+    "name": "Example Store",
+    "value": "JOB-118"
+  },
+  "datePosted": "2026-12-15",
+  "validThrough": "2027-02-15T23:59:00-03:00",
+  "employmentType": "FULL_TIME",
+  "hiringOrganization": {
+    "@type": "Organization",
+    "name": "Example Store",
+    "sameAs": "https://example.com/",
+    "logo": "https://example.com/logo.png"
+  },
+  "jobLocation": {
+    "@type": "Place",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Paulista, 1000",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "postalCode": "01310-100",
+      "addressCountry": "BR"
+    }
+  },
+  "baseSalary": {
+    "@type": "MonetaryAmount",
+    "currency": "BRL",
+    "value": {
+      "@type": "QuantitativeValue",
+      "minValue": 7000,
+      "maxValue": 9500,
+      "unitText": "MONTH"
+    }
+  },
+  "directApply": true
+}

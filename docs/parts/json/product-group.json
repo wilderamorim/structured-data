@@ -1,0 +1,51 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ProductGroup",
+  "@id": "https://example.com/shoes/runner-one#product-group",
+  "url": "https://example.com/shoes/runner-one",
+  "productGroupID": "RUN-ONE",
+  "name": "Runner One",
+  "description": "A light shoe for daily training.",
+  "brand": {
+    "@type": "Brand",
+    "name": "Example"
+  },
+  "variesBy": [
+    "https://schema.org/color",
+    "https://schema.org/size"
+  ],
+  "hasVariant": [
+    {
+      "@type": "Product",
+      "@id": "https://example.com/shoes/runner-one?color=blue&size=41#product",
+      "url": "https://example.com/shoes/runner-one?color=blue&size=41",
+      "name": "Runner One, blue, 41",
+      "sku": "RUN-ONE-B-41",
+      "image": "https://example.com/images/runner-one-blue.jpg",
+      "color": "blue",
+      "size": "41",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "price": 399.9,
+        "priceCurrency": "BRL"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://example.com/shoes/runner-one?color=green&size=42#product",
+      "url": "https://example.com/shoes/runner-one?color=green&size=42",
+      "name": "Runner One, green, 42",
+      "sku": "RUN-ONE-G-42",
+      "image": "https://example.com/images/runner-one-green.jpg",
+      "color": "green",
+      "size": "42",
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+        "price": 419.9,
+        "priceCurrency": "BRL"
+      }
+    }
+  ]
+}

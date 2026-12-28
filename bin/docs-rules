@@ -1,0 +1,39 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use ElePHPant\StructuredData\Build\Docs\Parts;
+
+$root = dirname(__DIR__);
+
+require $root . '/vendor/autoload.php';
+
+$files = (new Parts($root))->files();
+$written = 0;
+$removed = 0;
+
+foreach ($files as $path => $contents) {
+    $target = $root . '/docs/parts/' . $path;
+
+    if (! is_dir(dirname($target)) && ! mkdir(dirname($target), 0o755, true)) {
+        throw new RuntimeException('Cannot create ' . dirname($target));
+    }
+
+    if (! is_file($target) || file_get_contents($target) !== $contents) {
+        if (file_put_contents($target, $contents) === false) {
+            throw new RuntimeException('Cannot write ' . $target);
+        }
+
+        $written++;
+    }
+}
+
+foreach (glob($root . '/docs/parts/{site.json,json/*,*/rules/*,*/methods/*}', GLOB_BRACE) ?: [] as $file) {
+    if (! isset($files[substr($file, strlen($root . '/docs/parts/'))])) {
+        unlink($file);
+        $removed++;
+    }
+}
+
+printf("%d files generated, %d written, %d removed.\n", count($files), $written, $removed);

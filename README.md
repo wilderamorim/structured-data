@@ -1,159 +1,160 @@
-# Structured Data @ElePHPant
+# Structured Data
 
-[![Maintainer](http://img.shields.io/badge/maintainer-@wilderamorim-blue.svg?style=flat-square)](https://twitter.com/WilderAmorim)
-[![Maintainer](http://img.shields.io/badge/maintainer-@sergiodanilojr-blue.svg?style=flat-square)](https://twitter.com/sergiodanilojr)
-[![Source Code](http://img.shields.io/badge/source-wilderamorim/structured-data-blue.svg?style=flat-square)](https://github.com/wilderamorim/structured-data)
-[![PHP from Packagist](https://img.shields.io/packagist/php-v/elephpant/structured-data.svg?style=flat-square)](https://packagist.org/packages/elephpant/structured-data)
-[![Latest Version](https://img.shields.io/github/release/wilderamorim/structured-data.svg?style=flat-square)](https://github.com/wilderamorim/structured-data/releases)
-[![Software License](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE)
-[![Build](https://img.shields.io/scrutinizer/build/g/wilderamorim/structured-data.svg?style=flat-square)](https://scrutinizer-ci.com/g/wilderamorim/structured-data)
-[![Quality Score](https://img.shields.io/scrutinizer/g/wilderamorim/structured-data.svg?style=flat-square)](https://scrutinizer-ci.com/g/wilderamorim/structured-data)
-[![Total Downloads](https://img.shields.io/packagist/dt/elephpant/structured-data.svg?style=flat-square)](https://packagist.org/packages/elephpant/structured-data)
+[![CI](https://github.com/wilderamorim/structured-data/actions/workflows/ci.yml/badge.svg)](https://github.com/wilderamorim/structured-data/actions/workflows/ci.yml)
+[![Latest version](https://img.shields.io/packagist/v/elephpant/structured-data.svg)](https://packagist.org/packages/elephpant/structured-data)
+[![License](https://img.shields.io/badge/license-MIT-0f766e.svg)](LICENSE)
 
-###### Structured Data (schema.org) is a set of extensible schemas makes it easier for webmasters and developers to embed  structured data on their web pages for use by search engines and other applications.
+Structured data tells search engines what a page is about: that this number is a price, that this date is when the
+event starts. This package writes it for PHP and Laravel, as [schema.org](https://schema.org) JSON-LD, and checks it
+against Google's rules.
 
-Dados estruturados (schema.org) é um conjunto de esquemas extensíveis que facilita para webmasters e desenvolvedores incorporar dados estruturados em suas páginas da web para serem usados por mecanismos de pesquisa e outros aplicativos.
+**[Documentation](https://wilderamorim.github.io/structured-data/)** ·
+[Documentação em português](https://wilderamorim.github.io/structured-data/pt/)
 
-### Highlights
+![A person sees a product page. A program reads the same facts with a label on each one.](docs/public/person-and-program.svg)
 
-- Simple installation (Instalação simples)
-- Composer ready and PSR-2 compliant (Pronto para o composer e compatível com PSR-2)
-
-## Installation
-
-Structured Data is available via Composer:
+## In 30 seconds
 
 ```bash
-"elephpant/structured-data": "dev-master"
+composer require elephpant/structured-data
 ```
 
-or run
+```php
+require __DIR__ . '/vendor/autoload.php'; // your framework already does this
+
+use ElePHPant\StructuredData\StructuredData;
+
+$product = StructuredData::product()
+    ->name('Runner One')
+    ->image('https://example.com/images/runner-one.jpg')
+    ->offer(price: 399.90, priceCurrency: 'BRL', availability: 'InStock');
+
+echo $product;
+```
+
+This prints a `<script type="application/ld+json">` element with:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Runner One",
+  "image": "https://example.com/images/runner-one.jpg",
+  "offers": {
+    "@type": "Offer",
+    "availability": "https://schema.org/InStock",
+    "price": 399.9,
+    "priceCurrency": "BRL"
+  }
+}
+```
+
+And this says what is wrong or missing, without inventing it for you:
+
+```php
+echo $product->validate();
+```
+
+```text
+[warning] aggregateRating: Missing recommended property "aggregateRating". (product-snippet)
+[warning] review: Missing recommended property "review". (product-snippet)
+[warning] offers.priceValidUntil: Missing recommended property "priceValidUntil". (product-snippet)
+```
+
+New to the subject? Start with
+[What is structured data?](https://wilderamorim.github.io/structured-data/guide/what-is-structured-data) and then
+[Getting started](https://wilderamorim.github.io/structured-data/guide/getting-started), which has a complete file to
+copy. Without a framework, see [Plain PHP](https://wilderamorim.github.io/structured-data/guide/plain-php).
+
+## What is included
+
+| | |
+|---|---|
+| **39 recipes** | [Products, posts, local businesses, events, jobs, videos and others](https://wilderamorim.github.io/structured-data/guide/choosing-a-recipe). Plain values in, the right nodes out. |
+| **All of schema.org** | [Every type, property and enumeration](https://wilderamorim.github.io/structured-data/guide/any-type) of version 30.1, with autocomplete. |
+| **Validation** | [Google's rules](https://wilderamorim.github.io/structured-data/guide/validation), each with its source page, for your data or for any page. Assertions for PHPUnit and Pest. |
+| **Graphs** | [Several nodes on one page](https://wilderamorim.github.io/structured-data/guide/graph), connected by `@id`. |
+| **Laravel** | [Facade, Blade directive, configuration and an Artisan command](https://wilderamorim.github.io/structured-data/guide/laravel). Optional. |
+| **Safe output** | [Text from users cannot close the script element](https://wilderamorim.github.io/structured-data/guide/security). Supports CSP nonces. |
+
+It needs PHP 8.3 and has no other dependencies. Laravel 12 and 13 are supported.
+
+It does not write meta tags, Open Graph or sitemaps. And no markup improves the position of a page or guarantees a rich
+result: each recipe page says what Google does with that type.
+
+## Compared with other packages
+
+Each one installed and run on 2026-12-28.
+
+| | Structured Data 1.0 | [spatie/schema-org](https://github.com/spatie/schema-org) 5.0.3 | [laravel/head](https://laravel.com/docs/head) 0.4.0 | [laravel-seo](https://github.com/ralphjsmit/laravel-seo) 1.8.3 | [seokit](https://github.com/larament/seokit) 1.7.0 |
+|---|---|---|---|---|---|
+| schema.org 30.1 types with their own class or method, of 921 | 921 | 917 | 19 | 3 | 7 |
+| Checks data against Google's rules | yes | no | no | no | no |
+| Several nodes linked by `@id` | yes | yes | yes | no | no |
+| Meta tags, Open Graph, Twitter cards | no | no | yes | yes | yes |
+| Without Laravel | yes | yes | no | no | no |
+| Requires | PHP 8.3 | PHP 8.4 | PHP 8.3, Laravel 13.17 | PHP 8.2, Laravel 11.11 | PHP 8.3, Laravel 11 |
+| Published by the Laravel team | no | no | yes | no | no |
+
+For the whole `<head>` of a Laravel 13 application, use `laravel/head`. To edit SEO fields per record in the database,
+use `laravel-seo` or `seokit`. If you only need a builder of types and already use `spatie/schema-org`, it does that.
+[The full comparison](https://wilderamorim.github.io/structured-data/guide/comparison) lists what each one does that this
+package does not ([em português](https://wilderamorim.github.io/structured-data/pt/guide/comparison)).
+
+## In Laravel
+
+```blade
+<head>
+    @structuredData
+</head>
+```
+
+Say once how your model describes itself:
+
+<!-- in Laravel -->
+```php
+use ElePHPant\StructuredData\Contracts\HasBlogPost;
+use Illuminate\Database\Eloquent\Model;
+
+class Post extends Model implements HasBlogPost
+{
+    public function toBlogPost(): array
+    {
+        return [
+            'headline' => $this->title,
+            'datePublished' => $this->published_at,
+            'author' => ['name' => $this->author_name],
+        ];
+    }
+}
+```
+
+<!-- php in Laravel
+$post = (new Post())->forceFill(['title' => 'My first marathon', 'published_at' => '2026-12-10', 'author_name' => 'Ann Lee']);
+-->
+And add it to the page in the controller:
+
+<!-- in Laravel -->
+```php
+use ElePHPant\StructuredData\Laravel\Facades\StructuredData;
+
+StructuredData::add(StructuredData::blogPost($post));
+```
+
+Any page can be checked from the terminal:
 
 ```bash
-composer require elephpant/structured-data:dev-master
+php artisan structured-data:validate https://example.com/blog/first-marathon
 ```
 
-## Documentation
+## More
 
-###### For details on how to use, see a sample folder in the component directory. In it you will have an example of use for each class. It works like this:
-
-Para mais detalhes sobre como usar, veja uma pasta de exemplo no diretório do componente. Nela terá um exemplo de uso para cada classe. Ele funciona assim:
-
-#### Start Web Page:
-
-```php
-<?php
-require __DIR__ . "/../vendor/autoload.php";
-use ElePHPant\StructuredData\WebPage;
-
-$webPage = new WebPage();
-$webPage->start(
-    'Wayne Enterprises, Inc.',
-    'Wayne Enterprises is a big, growing multinational company',
-    'https://www.yourdomain.com/wayne-enterprises.jpg',
-    'https://www.dccomics.com',
-    'en-US'
-);
-$webPage->isPartOf(
-    'https://www.yourdomain.com/logo.png',
-    'https://www.yourdomain.com/logo.png'
-);
-$webPage->about(
-    'https://www.yourdomain.com/logo.png'
-);
-$webPage->creator(
-    'https://www.yourdomain.com/logo.png',
-    'Gotham City',
-    'DC',
-    '12345-678',
-    '1007 Mountain Drive',
-    'Bruce Wayne',
-    'https://gravatar.com/avatar', [
-        'https://www.facebook.com/zuck',
-        'https://www.instagram.com/zuck'
-    ]
-);
-```
-
-#### BlogPosting:
-
-```php
-<?php
-require __DIR__ . "/../vendor/autoload.php";
-use ElePHPant\StructuredData\BlogPosting;
-
-/**
- * SINGLE POST EXAMPLE
- */
-$post = new \stdClass();
-$post->title = "It's not who I am underneath but what I do that defines me.";
-$post->slug = "it-s-not-who-i-am-underneath-but-what-i-do-that-defines-me";
-$post->subtitle = "Bruce Wayne, eccentric billionaire. No guns, no killing. Swear to me! I'm Batman";
-$post->content = "<h3>I'm Batman</h3><p>Bats frighten me.</p><p>It's time my enemies shared my dread.</p>";
-$post->post_date = "2020-12-30";
-$post->post_modified = "2020-12-31";
-$post->cover = "images/2020/12/it-s-not-who-i-am-underneath-but-what-i-do-that-defines-me.jpg";
-
-/**
- * Schema: BlogPosting
- * @link https://schema.org/BlogPosting
- */
-$blogPosting = new BlogPosting($webPage);
-$blogPosting->start($post->title, $post->subtitle, $post->content, $post->post_date, $post->post_modified);
-$blogPosting->image("https://www.yourdomain.com/storage/{$post->cover}");
-$blogPosting->mainEntityOfPage("https://www.yourdomain.com/blog/{$post->slug}");
-$blogPosting->publisher('https://www.yourdomain.com/logo.png');
-$blogPosting->author('Bruce Wayne', 'https://gravatar.com/avatar', [
-    'https://www.facebook.com/zuck',
-    'https://www.instagram.com/zuck'
-]);
-```
-
-##### Render JSON:
-
-```php
-<?php echo $blogPosting->render(); // {"@context":"http://schema.org","@type": ...
-```
-
-##### Render JSON-LD auto script tag:
-
-```php
-<?php echo $blogPosting->render(true); // <script type="application/ld+json">{"@context":"http://schema.org","@type": ... </script>
-```
-
-##### Render JSON manually script tag:
-
-```html
-<script type="application/ld+json">
-    <?= $blogPosting->render(); ?> // {"@context":"http://schema.org","@type": ...
-</script>
-```
-
-##### Debug:
-
-```php
-<?php $blogPosting->debug();
-```
-
-## Contributing
-
-Please see [CONTRIBUTING](https://github.com/wilderamorim/structured-data/blob/master/CONTRIBUTING.md) for details.
-
-## Support
-
-###### Security: If you discover any security related issues, please email agencia@uebi.com.br instead of using the issue tracker.
-
-Se você descobrir algum problema relacionado à segurança, envie um e-mail para agencia@uebi.com.br em vez de usar o rastreador de problemas.
-
-Thank you
-
-## Credits
-
-- [Wilder Amorim](https://github.com/wilderamorim) (Developer)
-- [Sérgio Danilo Jr.](https://github.com/sergiodanilojr) (Developer)
-- [Agência Uebi](https://www.uebi.com.br) (Team)
-- [All Contributors](https://github.com/wilderamorim/structured-data/contributors) (This Rock)
+- [Upgrading from 0.x](UPGRADE.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+- [Reporting a vulnerability](SECURITY.md)
 
 ## License
 
-The MIT License (MIT). Please see [License File](https://github.com/wilderamorim/structured-data/blob/master/LICENSE) for more information.
+MIT, by [Wilder Amorim](https://uebi.com.br). See [LICENSE](LICENSE). The generated types derive from the schema.org
+vocabulary, licensed under CC BY-SA 3.0. See [NOTICE.md](NOTICE.md).

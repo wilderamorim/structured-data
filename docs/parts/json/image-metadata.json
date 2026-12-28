@@ -1,0 +1,14 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ImageObject",
+  "contentUrl": "https://example.com/photos/sunset.jpg",
+  "license": "https://example.com/photo-license",
+  "acquireLicensePage": "https://example.com/photos/sunset#buy",
+  "creditText": "Ann Lee / Example Magazine",
+  "copyrightNotice": "2026 Example Magazine",
+  "creator": {
+    "@type": "Person",
+    "name": "Ann Lee",
+    "url": "https://example.com/authors/ann-lee"
+  }
+}

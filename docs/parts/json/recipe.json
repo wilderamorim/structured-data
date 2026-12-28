@@ -1,0 +1,59 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "https://example.com/recipes/carrot-cake#recipe",
+  "url": "https://example.com/recipes/carrot-cake",
+  "name": "Brazilian carrot cake",
+  "description": "Blender carrot cake with chocolate icing.",
+  "image": "https://example.com/images/carrot-cake.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Ann Lee",
+    "url": "https://example.com/authors/ann-lee"
+  },
+  "datePublished": "2026-06-01",
+  "prepTime": "PT20M",
+  "cookTime": "PT40M",
+  "recipeYield": 12,
+  "recipeCategory": "Dessert",
+  "recipeCuisine": "Brazilian",
+  "keywords": "carrot, birthday",
+  "nutrition": {
+    "@type": "NutritionInformation",
+    "calories": "320 calories"
+  },
+  "recipeIngredient": [
+    "3 carrots",
+    "4 eggs",
+    "1 cup of oil",
+    "2 cups of sugar",
+    "2 cups of flour"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "text": "Blend the carrots, eggs and oil.",
+      "name": "Blend",
+      "url": "https://example.com/recipes/carrot-cake#blend"
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Mix in the sugar and the flour.",
+      "name": "Mix",
+      "url": "https://example.com/recipes/carrot-cake#mix"
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Bake for 40 minutes at 180 °C.",
+      "name": "Bake",
+      "url": "https://example.com/recipes/carrot-cake#bake"
+    }
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 4.9,
+    "ratingCount": 210,
+    "bestRating": 5,
+    "worstRating": 1
+  }
+}

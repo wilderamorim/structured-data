@@ -1,0 +1,51 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "Course",
+        "name": "Your first 5K",
+        "description": "Eight weeks of training for people who have never run.",
+        "url": "https://example.com/courses#first-5k",
+        "provider": {
+          "@type": "Organization",
+          "name": "Example Academy",
+          "sameAs": "https://example.com/"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Course",
+        "name": "From 5K to 10K",
+        "description": "Ten weeks to double the distance without injuries.",
+        "url": "https://example.com/courses#5k-to-10k",
+        "provider": {
+          "@type": "Organization",
+          "name": "Example Academy",
+          "sameAs": "https://example.com/"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Course",
+        "name": "Half marathon",
+        "description": "A sixteen week plan for runners who already do 10K.",
+        "url": "https://example.com/courses#half-marathon",
+        "provider": {
+          "@type": "Organization",
+          "name": "Example Academy",
+          "sameAs": "https://example.com/"
+        }
+      }
+    }
+  ]
+}

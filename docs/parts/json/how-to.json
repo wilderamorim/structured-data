@@ -1,0 +1,37 @@
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to clean running shoes",
+  "totalTime": "PT30M",
+  "supply": [
+    {
+      "@type": "HowToSupply",
+      "name": "Mild soap"
+    },
+    {
+      "@type": "HowToSupply",
+      "name": "Water"
+    }
+  ],
+  "tool": {
+    "@type": "HowToTool",
+    "name": "Soft brush"
+  },
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Take out the laces and the insoles.",
+      "name": "Take apart"
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Brush with soap and cold water.",
+      "name": "Wash"
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Let them dry in the shade.",
+      "name": "Dry"
+    }
+  ]
+}

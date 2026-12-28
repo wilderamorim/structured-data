@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.org",
+  "@type": "DataFeed",
+  "dateModified": "2026-12-28T06:00:00Z",
+  "dataFeedElement": {
+    "@type": "Book",
+    "@id": "https://example.com/books/the-long-run",
+    "url": "https://example.com/books/the-long-run",
+    "name": "The Long Run",
+    "author": {
+      "@type": "Person",
+      "name": "Marina Couto"
+    },
+    "workExample": {
+      "@type": "Book",
+      "@id": "https://example.com/books/the-long-run#paperback",
+      "isbn": "9787543321724",
+      "bookFormat": "https://schema.org/Paperback",
+      "inLanguage": "en",
+      "potentialAction": {
+        "@type": "ReadAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://example.com/buy/9787543321724",
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/AndroidPlatform",
+            "https://schema.org/IOSPlatform"
+          ]
+        },
+        "expectsAcceptanceOf": {
+          "@type": "Offer",
+          "category": "purchase",
+          "price": 59.9,
+          "priceCurrency": "BRL",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "BR"
+          }
+        }
+      }
+    }
+  }
+}

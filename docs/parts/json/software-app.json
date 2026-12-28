@@ -1,0 +1,27 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "SoftwareApplication",
+    "MobileApplication"
+  ],
+  "@id": "https://example.com/app#software-application",
+  "url": "https://example.com/app",
+  "name": "Pace",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": [
+    "Android 14",
+    "iOS 18"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "BRL"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 4.7,
+    "ratingCount": 2150,
+    "bestRating": 5,
+    "worstRating": 1
+  }
+}

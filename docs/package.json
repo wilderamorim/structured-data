@@ -1,0 +1,13 @@
+{
+  "name": "structured-data-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev --host",
+    "build": "vitepress build",
+    "preview": "vitepress preview --host"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}

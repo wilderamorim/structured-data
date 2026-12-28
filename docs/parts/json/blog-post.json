@@ -1,0 +1,53 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://example.com/blog/first-marathon#blog-posting",
+      "url": "https://example.com/blog/first-marathon",
+      "headline": "What I learned from my first marathon",
+      "description": "Five months of training, one bad pair of socks and the finish line.",
+      "image": "https://example.com/images/marathon.jpg",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-12",
+      "author": {
+        "@type": "Person",
+        "name": "Ann Lee",
+        "url": "https://example.com/authors/ann-lee"
+      },
+      "publisher": {
+        "@id": "https://example.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://example.com/#organization",
+      "name": "Example Magazine",
+      "url": "https://example.com/",
+      "logo": "https://example.com/logo.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://example.com/blog/first-marathon#breadcrumb-list",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://example.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://example.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What I learned from my first marathon"
+        }
+      ]
+    }
+  ]
+}

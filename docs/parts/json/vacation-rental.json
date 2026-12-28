@@ -1,0 +1,105 @@
+{
+  "@context": "https://schema.org",
+  "@type": "VacationRental",
+  "@id": "https://example.com/stays/beach-house#vacation-rental",
+  "url": "https://example.com/stays/beach-house",
+  "identifier": "house-204",
+  "name": "Beach house for six",
+  "description": "Three bedrooms, 200 meters from the sea.",
+  "additionalType": "House",
+  "brand": {
+    "@type": "Brand",
+    "name": "example-stays"
+  },
+  "image": [
+    "https://example.com/images/house-1.jpg",
+    "https://example.com/images/house-2.jpg",
+    "https://example.com/images/house-3.jpg",
+    "https://example.com/images/house-4.jpg",
+    "https://example.com/images/house-5.jpg",
+    "https://example.com/images/house-6.jpg",
+    "https://example.com/images/house-7.jpg",
+    "https://example.com/images/house-8.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua da Praia, 40",
+    "addressLocality": "Ubatuba",
+    "addressRegion": "SP",
+    "postalCode": "11680-000",
+    "addressCountry": "BR"
+  },
+  "latitude": "-23.43389",
+  "longitude": "-45.07111",
+  "checkinTime": "15:00:00-03:00",
+  "checkoutTime": "11:00:00-03:00",
+  "knowsLanguage": [
+    "pt-BR",
+    "en-US"
+  ],
+  "containsPlace": {
+    "@type": "Accommodation",
+    "additionalType": "EntirePlace",
+    "occupancy": {
+      "@type": "QuantitativeValue",
+      "value": 6
+    },
+    "numberOfBedrooms": 3,
+    "numberOfBathroomsTotal": 2,
+    "numberOfRooms": 6,
+    "floorSize": {
+      "@type": "QuantitativeValue",
+      "value": 140,
+      "unitCode": "MTK"
+    },
+    "bed": [
+      {
+        "@type": "BedDetails",
+        "numberOfBeds": 1,
+        "typeOfBed": "Queen"
+      },
+      {
+        "@type": "BedDetails",
+        "numberOfBeds": 4,
+        "typeOfBed": "Single"
+      }
+    ],
+    "amenityFeature": [
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "wifi",
+        "value": true
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "petsAllowed",
+        "value": false
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "parkingType",
+        "value": "Free"
+      }
+    ]
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 4.8,
+    "reviewCount": 31,
+    "bestRating": 5,
+    "worstRating": 1
+  },
+  "review": {
+    "@type": "Review",
+    "reviewBody": "Clean and close to everything.",
+    "datePublished": "2026-10-02",
+    "reviewRating": {
+      "@type": "Rating",
+      "ratingValue": 5
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Carlos Prado"
+    }
+  }
+}

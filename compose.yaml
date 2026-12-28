@@ -1,0 +1,21 @@
+# Development only. Files are written with the host user; override with UID and GID if yours are not 1000.
+name: structured-data
+
+services:
+  php:
+    build: .
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - .:/app
+
+  docs:
+    image: node:22-alpine
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /app/docs
+    environment:
+      npm_config_cache: /tmp/npm
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+    profiles: [docs]

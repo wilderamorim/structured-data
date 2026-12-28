@@ -261,6 +261,9 @@ final class ValidatorTest extends ValidatorTestCase
             ['required' => 'name'] + $valid,
             ['conditional' => [['then' => []]]] + $valid,
             ['conditional' => [['if' => ['path' => 'name'], 'then' => []]]] + $valid,
+            ['conditional' => [['if' => ['path' => 'name', 'present' => 'false'], 'then' => []]]] + $valid,
+            ['conditional' => [['if' => ['path' => 'price', 'greaterThan' => '0'], 'then' => []]]] + $valid,
+            ['requiredExceptLast' => ['item']] + $valid,
         ] as $definition) {
             try {
                 Profile::fromArray('x', $definition);

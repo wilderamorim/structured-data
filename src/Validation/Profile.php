@@ -42,6 +42,10 @@ final readonly class Profile
             $when = $definition['when'] ?? [];
             $notices = (array) ($definition['notice'] ?? []);
 
+            if ($rules->requiredExceptLast !== []) {
+                throw new InvalidArgumentException('"requiredExceptLast" only works inside "nested"');
+            }
+
             if ($rules->types === []) {
                 throw new InvalidArgumentException('"types" is required');
             }

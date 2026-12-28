@@ -60,6 +60,11 @@ final class NodeInspector
             foreach (Document::items($value, $prefix . $property) as [$path, $item]) {
                 if (is_array($item)) {
                     array_push($issues, ...self::inspect($item, $path . '.'));
+                } elseif (is_float($item) && ! is_finite($item)) {
+                    $issues[] = new Issue(Level::Error, 'unsupported_value', $path, sprintf(
+                        '"%s" is not a finite number, which JSON cannot hold.',
+                        $path,
+                    ));
                 } elseif (in_array($property, self::DATE_PROPERTIES, true) && ! Format::isDate($item, partial: true)) {
                     $issues[] = self::invalidDate($path, $item);
                 } elseif (

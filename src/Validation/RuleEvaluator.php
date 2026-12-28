@@ -39,9 +39,14 @@ final class RuleEvaluator
     /**
      * @param array<array-key, mixed> $node
      */
-    private function apply(RuleSet $rules, array $node, string $prefix): void
+    private function apply(RuleSet $rules, array $node, string $prefix, bool $last = true): void
     {
         $this->presence($rules->required, $node, $prefix, Level::Error, 'required');
+
+        if (! $last) {
+            $this->presence($rules->requiredExceptLast, $node, $prefix, Level::Error, 'required');
+        }
+
         $this->presence($rules->recommended, $node, $prefix, Level::Warning, 'recommended');
 
         foreach ($rules->oneOf as $group) {
@@ -67,15 +72,17 @@ final class RuleEvaluator
 
         foreach ($rules->conditional as [$condition, $then]) {
             if ($condition->matches($node, $this->document)) {
-                $this->apply($then, $node, $prefix);
+                $this->apply($then, $node, $prefix, $last);
             }
         }
 
         foreach ($rules->nested as $path => $sets) {
             foreach ($this->document->lookup($node, $path, $prefix) as [$found, $value]) {
                 if ($value !== null) {
-                    foreach (Document::items($value, $found) as [$itemPath, $item]) {
-                        $this->nested($sets, $item, $itemPath);
+                    $items = Document::items($value, $found);
+
+                    foreach ($items as $position => [$itemPath, $item]) {
+                        $this->nested($sets, $item, $itemPath, $position === count($items) - 1);
                     }
                 }
             }
@@ -85,12 +92,13 @@ final class RuleEvaluator
     /**
      * @param list<RuleSet> $sets
      */
-    private function nested(array $sets, mixed $value, string $path): void
+    private function nested(array $sets, mixed $value, string $path, bool $last): void
     {
         if (! is_array($value)) {
             // Plain text where a node is expected: everything the node would require is missing.
             if (! $sets[0]->allowText) {
-                $this->presence($sets[0]->required, [], $path . '.', Level::Error, 'required');
+                $required = [...$sets[0]->required, ...($last ? [] : $sets[0]->requiredExceptLast)];
+                $this->presence($required, [], $path . '.', Level::Error, 'required');
             }
 
             return;
@@ -103,7 +111,7 @@ final class RuleEvaluator
         }
 
         foreach (self::select($sets, Types::of($value)) as $set) {
-            $this->apply($set, $value, $path . '.');
+            $this->apply($set, $value, $path . '.', $last);
         }
     }
 

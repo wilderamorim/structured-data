@@ -67,6 +67,7 @@ These keys work at the top of a file, inside `then` and inside `nested`.
 | Key | Value | Result |
 |---|---|---|
 | `required` | list of paths | error for each missing one |
+| `requiredExceptLast` | list of paths, only inside `nested` | error for each missing one, on every item of the list but the last |
 | `recommended` | list of paths | warning for each missing one |
 | `oneOf` | list of groups of paths | error when a whole group is missing |
 | `recommendedOneOf` | list of groups of paths | warning when a whole group is missing |
@@ -117,6 +118,20 @@ path starts at the nested node.
 | `'present' => true` / `false` | the path has a value / has none |
 | `'equals' => 'x'` or `['x', 'y']` | a value is identical to one of these |
 | `'type' => 'Course'` or a list | a value is a node of one of these types, or a subtype |
+| `'greaterThan' => 0` | a value is a number, or numeric text, above this one |
+
+```php
+// Breadcrumb: every item needs a URL, except the current page.
+'nested' => ['itemListElement' => ['required' => ['name', 'position'], 'requiredExceptLast' => ['item']]],
+
+// Software app: a currency is only needed for a paid offer.
+'nested' => ['offers' => [
+    'required' => ['price'],
+    'conditional' => [['if' => ['path' => 'price', 'greaterThan' => 0], 'then' => ['required' => ['priceCurrency']]]],
+]],
+```
+
+"Last" means last in list order; a single value that is not a list is the last one.
 
 ## Checks that need no rule
 

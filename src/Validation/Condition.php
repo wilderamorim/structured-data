@@ -12,7 +12,7 @@ use InvalidArgumentException;
 final readonly class Condition
 {
     /**
-     * @param 'present'|'equals'|'type' $operator
+     * @param 'present'|'equals'|'type'|'greaterThan' $operator
      * @param list<mixed> $expected
      */
     private function __construct(
@@ -32,12 +32,20 @@ final readonly class Condition
 
         if (
             ! is_string($path) || $path === '' || count($rest) !== 1
-            || ! in_array($operator, ['present', 'equals', 'type'], true)
+            || ! in_array($operator, ['present', 'equals', 'type', 'greaterThan'], true)
         ) {
-            throw new InvalidArgumentException('a condition needs "path" and one of "present", "equals" or "type"');
+            throw new InvalidArgumentException('a condition needs "path" and one of "present", "equals", "type" or "greaterThan"');
         }
 
         $expected = $rest[$operator];
+
+        if ($operator === 'present' && ! is_bool($expected)) {
+            throw new InvalidArgumentException('"present" takes true or false');
+        }
+
+        if ($operator === 'greaterThan' && ! is_int($expected) && ! is_float($expected)) {
+            throw new InvalidArgumentException('"greaterThan" takes a number');
+        }
 
         return new self($path, $operator, is_array($expected) ? array_values($expected) : [$expected]);
     }
@@ -62,11 +70,17 @@ final readonly class Condition
         }
 
         if ($this->operator === 'present') {
-            return ($values !== []) === (bool) $this->expected[0];
+            return ($values !== []) === $this->expected[0];
         }
 
         foreach ($values as $value) {
-            if ($this->operator === 'equals' ? in_array($value, $this->expected, true) : $this->isOfType($value, $document)) {
+            $holds = match ($this->operator) {
+                'equals' => in_array($value, $this->expected, true),
+                'greaterThan' => is_numeric($value) && $value > $this->expected[0],
+                'type' => $this->isOfType($value, $document),
+            };
+
+            if ($holds) {
                 return true;
             }
         }

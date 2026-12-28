@@ -12,13 +12,14 @@ use InvalidArgumentException;
 final readonly class RuleSet
 {
     public const KEYS = [
-        'required', 'recommended', 'oneOf', 'recommendedOneOf', 'minItems', 'conditional', 'nested', 'dates', 'urls',
+        'required', 'requiredExceptLast', 'recommended', 'oneOf', 'recommendedOneOf', 'minItems', 'conditional', 'nested', 'dates', 'urls',
         'allowText',
     ];
 
     /**
      * @param list<string> $types types this set is restricted to, for nested values
      * @param list<string> $required
+     * @param list<string> $requiredExceptLast
      * @param list<string> $recommended
      * @param list<list<string>> $oneOf
      * @param list<list<string>> $recommendedOneOf
@@ -31,6 +32,7 @@ final readonly class RuleSet
     private function __construct(
         public array $types,
         public array $required,
+        public array $requiredExceptLast,
         public array $recommended,
         public array $oneOf,
         public array $recommendedOneOf,
@@ -94,6 +96,7 @@ final readonly class RuleSet
         return new self(
             types: self::types($definition['types'] ?? []),
             required: self::strings($definition['required'] ?? [], 'required'),
+            requiredExceptLast: self::strings($definition['requiredExceptLast'] ?? [], 'requiredExceptLast'),
             recommended: self::strings($definition['recommended'] ?? [], 'recommended'),
             oneOf: self::groups($definition, 'oneOf'),
             recommendedOneOf: self::groups($definition, 'recommendedOneOf'),
@@ -111,7 +114,7 @@ final readonly class RuleSet
      */
     public function demand(): int
     {
-        $demand = count($this->required) + count($this->oneOf);
+        $demand = count($this->required) + count($this->requiredExceptLast) + count($this->oneOf);
 
         foreach ($this->nested as $sets) {
             foreach ($sets as $set) {

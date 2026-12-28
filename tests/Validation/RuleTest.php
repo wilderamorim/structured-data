@@ -201,4 +201,62 @@ final class RuleTest extends ValidatorTestCase
 
         self::assertSame(['invalid_url itemListElement[1].item'], self::summary(self::check($list, $rules)->errors()));
     }
+
+    public function testRequiredOnEveryItemButTheLast(): void
+    {
+        $rules = ['crumbs' => [
+            'types' => ['BreadcrumbList'],
+            'nested' => ['itemListElement' => ['required' => ['name'], 'requiredExceptLast' => ['item']]],
+        ]];
+        $list = Schema::breadcrumbList()->set('itemListElement', [
+            ['name' => 'a', 'item' => 'https://example.com/a'],
+            ['name' => 'b'],
+            ['name' => 'c'],
+        ]);
+
+        self::assertSame(['missing_required itemListElement[1].item'], self::summary(self::check($list, $rules)->errors()));
+
+        $list->set('itemListElement', ['name' => 'only']);
+        self::assertSame([], self::check($list, $rules)->errors());
+
+        $list->set('itemListElement', ['text', ['name' => 'b']]);
+        self::assertSame(
+            ['missing_required itemListElement[0].name', 'missing_required itemListElement[0].item'],
+            self::summary(self::check($list, $rules)->errors()),
+        );
+    }
+
+    public function testConditionOnAPositiveNumber(): void
+    {
+        $rules = ['app' => ['types' => ['SoftwareApplication'], 'nested' => ['offers' => [
+            'required' => ['price'],
+            'conditional' => [['if' => ['path' => 'price', 'greaterThan' => 0], 'then' => ['required' => ['priceCurrency']]]],
+        ]]]];
+
+        foreach ([0, '0', '0.00', 'free'] as $price) {
+            $node = Schema::softwareApplication()->set('offers', ['price' => $price]);
+            self::assertSame([], self::check($node, $rules)->errors(), (string) $price);
+        }
+
+        foreach ([1, 0.5, '9.90'] as $price) {
+            $node = Schema::softwareApplication()->set('offers', [['price' => 0], ['price' => $price]]);
+            self::assertSame(
+                ['missing_required offers[1].priceCurrency'],
+                self::summary(self::check($node, $rules)->errors()),
+                (string) $price,
+            );
+        }
+    }
+
+    public function testNumbersThatJsonCannotHold(): void
+    {
+        $node = Schema::product()
+            ->set('name', NAN)
+            ->set('offers', [Schema::offer()->set('price', INF), Schema::offer()->set('price', -INF)]);
+
+        self::assertSame(
+            ['unsupported_value name', 'unsupported_value offers[0].price', 'unsupported_value offers[1].price'],
+            self::summary(self::check($node)->errors()),
+        );
+    }
 }

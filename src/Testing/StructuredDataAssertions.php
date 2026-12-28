@@ -21,15 +21,37 @@ trait StructuredDataAssertions
      */
     public static function assertValidStructuredData(Node|Graph|string $subject, ?string $profile = null): void
     {
-        $documents = is_string($subject) ? self::decodeJsonLd($subject) : [$subject];
-        $validator = new Validator();
-        $errors = [];
-
-        foreach ($documents as $document) {
-            array_push($errors, ...$validator->validate($document, $profile)->errors());
-        }
+        // All the blocks of a page are one document: references and the forced profile span them.
+        $data = is_string($subject) ? self::nodes(self::decodeJsonLd($subject)) : $subject;
+        $errors = static::structuredDataValidator()->validate($data, $profile)->errors();
 
         Assert::assertEmpty($errors, "The structured data has errors:\n" . implode("\n", $errors));
+    }
+
+    /**
+     * Override to validate against your own profiles.
+     */
+    protected static function structuredDataValidator(): Validator
+    {
+        return new Validator();
+    }
+
+    /**
+     * A block holds a node, a "@graph" document or a list of them.
+     *
+     * @param list<array<mixed>> $blocks
+     *
+     * @return list<mixed>
+     */
+    private static function nodes(array $blocks): array
+    {
+        $nodes = [];
+
+        foreach ($blocks as $block) {
+            array_push($nodes, ...array_is_list($block) ? $block : [$block]);
+        }
+
+        return $nodes;
     }
 
     /**

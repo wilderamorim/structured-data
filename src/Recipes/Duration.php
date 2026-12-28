@@ -38,7 +38,8 @@ final class Duration
 
         // NaN, negative and absurdly large numbers are no duration; they are left for validate() to report.
         if (! is_numeric($value) || is_nan((float) $value) || $value < 0 || (float) $value * $unit > self::LIMIT) {
-            return (string) $value;
+            // PHP 8.5 warns when NaN is cast to a string.
+            return is_float($value) && is_nan($value) ? 'NAN' : (string) $value;
         }
 
         [$hours, $minutes, $seconds] = self::split((float) $value * $unit);
